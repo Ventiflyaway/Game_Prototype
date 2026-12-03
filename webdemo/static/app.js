@@ -3,11 +3,18 @@ const $ = id => document.getElementById(id);
 const canvas = $('world'), ctx = canvas.getContext('2d', {alpha: false});
 const allowed = new Set(['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight']);
 const held = new Set(), packets = [], frames = [];
+const virtualHeld = new Set();
+let controlsArmed = false, imageId = null, uploading = false, uploadSequence = 0;
 let ws, session = 0, running = false, decoding = false, lastBitmap = null;
 let dx = 0, dy = 0, seq = 0, pointer = null, dropped = 0, painted = 0;
 let targetFps = 16, nextDue = 0, prefilled = false, fpsWindow = performance.now();
 let retryTimer, reconnectDelay = 1000;
 const textDecoder = new TextDecoder();
+const keysNow = () => [...new Set([...held,...virtualHeld])];
+const keyNames = keys => keys.length ? keys.map(k=>k.replace('Key','').replace('Arrow','')).join(' + ') : '—';
+function armControls() { controlsArmed=true; if(document.activeElement!==canvas) canvas.focus(); $('focus-state').textContent='WASD 已启用 · 按住移动'; $('capture-controls').classList.add('armed'); }
+function disarmControls() { controlsArmed=false; release(); $('focus-state').textContent='输入文字时暂停控制，点击画面恢复'; $('capture-controls').classList.remove('armed'); }
+function formRequest(type) { return {type,scene:$('scene').value,prompt:$('prompt').value,...(imageId?{image_id:imageId}:{})}; }
 function status(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
 function overlay(title, message) { $('overlay').classList.remove('hidden'); $('phase-title').textContent = title; $('phase-message').textContent = message; }
 function send(message) { if (ws?.readyState === WebSocket.OPEN && ws.bufferedAmount < 65536) ws.send(JSON.stringify(message)); }
@@ -24,33 +31,59 @@ function clearFrames() {
   canvas.removeAttribute('data-frame-id'); canvas.removeAttribute('data-session');
 }
 function input() {
-  if (running && session) send({type:'input', session, keys:[...held], dx:Math.max(-1200,Math.min(1200,dx)), dy:Math.max(-1200,Math.min(1200,dy)), seq:++seq});
+  $('local-input').textContent = keyNames(keysNow());
+  if (running && session) send({type:'input', session, keys:keysNow(), dx:Math.max(-1200,Math.min(1200,dx)), dy:Math.max(-1200,Math.min(1200,dy)), seq:++seq});
   dx = dy = 0;
 }
-function release() { held.clear(); dx = dy = 0; pointer = null; input(); updateKeys(); }
+function release() { held.clear(); virtualHeld.clear(); dx = dy = 0; pointer = null; input(); updateKeys(); }
 function updateKeys() {
   for (const element of document.querySelectorAll('kbd')) {
     const key = element.textContent;
     const code = ({'←':'ArrowLeft','→':'ArrowRight','↑':'ArrowUp','↓':'ArrowDown'})[key] || `Key${key}`;
-    element.classList.toggle('held', held.has(code) || (key === 'Shift' && (held.has('ShiftLeft') || held.has('ShiftRight'))));
+    const keys = new Set(keysNow());
+    element.classList.toggle('held', keys.has(code) || (key === 'Shift' && (keys.has('ShiftLeft') || keys.has('ShiftRight'))));
   }
 }
 function prepare() { release(); session = 0; clearFrames(); dropped = 0; running = true; overlay('Starting your world…','Loading and warming real inference. This can take about two minutes on the first Start.'); }
-$('start').onclick = () => { prepare(); send({type:'start', scene:$('scene').value, prompt:$('prompt').value}); canvas.focus(); };
-$('reset').onclick = () => { prepare(); send({type:'reset'}); canvas.focus(); };
+$('start').onclick = () => { if(uploading) return; prepare(); send(formRequest('start')); armControls(); };
+$('reset').onclick = () => { if(uploading) return; prepare(); send(formRequest('reset')); armControls(); };
 $('stop').onclick = () => { release(); running = false; session = 0; send({type:'stop'}); clearFrames(); overlay('World stopped.','The model stays loaded for the next session.'); };
+const codeFor = event => allowed.has(event.code) ? event.code : ({w:'KeyW',a:'KeyA',s:'KeyS',d:'KeyD',q:'KeyQ',e:'KeyE',arrowup:'ArrowUp',arrowdown:'ArrowDown',arrowleft:'ArrowLeft',arrowright:'ArrowRight'})[event.key?.toLowerCase()];
 document.addEventListener('keydown', event => {
-  if (!running || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable || !allowed.has(event.code)) return;
-  event.preventDefault(); held.add(event.code); input(); updateKeys();
-});
-document.addEventListener('keyup', event => { if (held.delete(event.code)) { event.preventDefault(); input(); updateKeys(); } });
-window.addEventListener('blur', release);
+  const code = codeFor(event);
+  if (!running || !controlsArmed || event.ctrlKey || event.altKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable || !code) return;
+  event.preventDefault(); held.add(code); input(); updateKeys();
+}, true);
+document.addEventListener('keyup', event => { if (held.delete(codeFor(event))) { event.preventDefault(); input(); updateKeys(); } }, true);
+document.addEventListener('focusin', event => { if(/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable) disarmControls(); });
+window.addEventListener('blur', disarmControls);
 document.addEventListener('visibilitychange', () => { if (document.hidden) release(); });
-canvas.addEventListener('pointerdown', event => { canvas.focus(); canvas.setPointerCapture(event.pointerId); pointer = [event.clientX, event.clientY]; });
+canvas.addEventListener('focus', armControls);
+$('capture-controls').onclick = armControls;
+canvas.addEventListener('pointerdown', event => { armControls(); canvas.setPointerCapture(event.pointerId); pointer = [event.clientX, event.clientY]; });
 canvas.addEventListener('pointermove', event => { if (pointer) { dx += event.clientX-pointer[0]; dy += event.clientY-pointer[1]; pointer = [event.clientX,event.clientY]; } });
 canvas.addEventListener('pointerup', () => { pointer = null; input(); });
 canvas.addEventListener('pointercancel', () => { pointer = null; input(); });
 setInterval(input, 50);
+for(const button of document.querySelectorAll('[data-control]')) {
+  button.addEventListener('pointerdown', event => { event.preventDefault(); if(!running) { status('先点击 Start 开始世界'); return; } armControls(); button.setPointerCapture(event.pointerId); virtualHeld.add(button.dataset.control); button.classList.add('held'); input(); updateKeys(); });
+  const up = () => { virtualHeld.delete(button.dataset.control); button.classList.remove('held'); input(); updateKeys(); };
+  button.addEventListener('pointerup',up); button.addEventListener('pointercancel',up); button.addEventListener('lostpointercapture',up);
+}
+function usePreset() { imageId=null; uploadSequence++; uploading=false; $('start').disabled=ws?.readyState!==WebSocket.OPEN; $('reset').disabled=!running; $('seed-upload').value=''; $('seed-preview').src=`/api/scenes/${$('scene').value}/image`; $('seed-info').textContent=$('scene').value==='starry'?'星空金叶湖 · AI 制作的初始参考图':'预设初始图片 · 下一次 Start / Reset 使用'; $('clear-upload').disabled=true; }
+$('scene').onchange=usePreset; $('clear-upload').onclick=usePreset;
+$('seed-upload').onchange = async () => {
+  const file=$('seed-upload').files[0]; if(!file) return;
+  if(file.size>8*1024*1024) { status('图片超过 8 MiB，请选择较小的 PNG/JPG',true); $('seed-upload').value=''; return; }
+  const requestId=++uploadSequence; uploading=true; $('start').disabled=$('reset').disabled=true; $('seed-info').textContent='正在上传并处理图片…';
+  try {
+    const response=await fetch('/api/images',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});
+    const data=await response.json(); if(!response.ok) throw new Error(data.detail||'Upload failed');
+    if(requestId!==uploadSequence) return;
+    imageId=data.image_id; $('seed-preview').src=data.url; $('seed-info').textContent=`已上传 ${data.original_size.join('×')} → ${data.seed_size.join('×')} · 点击 Start / Reset 应用`; $('clear-upload').disabled=false; status('图片已就绪；预览是实际输入的裁切结果。');
+  } catch(error) { if(requestId===uploadSequence) { $('seed-info').textContent='上传失败，当前初始图保持不变'; status(error.message,true); } }
+  finally { if(requestId===uploadSequence) { uploading=false; $('start').disabled=ws?.readyState!==WebSocket.OPEN; $('reset').disabled=!running; } }
+};
 
 async function decodePackets() {
   if (decoding) return;
@@ -90,7 +123,7 @@ function present(now) {
     $('peak').textContent = `Peak ${m.gpu_peak_allocated_gib.toFixed(1)} · reserved ${m.gpu_reserved_gib.toFixed(1)}`;
     $('resolution').textContent = `${bitmap.width} × ${bitmap.height} stream · ${m.model_width} × ${m.model_height} model`;
     $('chunk').textContent = `CHUNK ${m.chunk} · FRAME ${m.index} · ROLLOUT ${m.rollout}`;
-    const applied = [...new Set([...(m.applied?.held || []),...Object.keys(m.applied?.carried || {})])];
+    const applied = [...new Set([...(m.applied?.held || []),...(m.applied?.latched_taps || []),...Object.keys(m.applied?.carried || {})])];
     const mouseLook = m.applied?.slots?.some(slot=>slot.yaw || slot.pitch);
     $('applied').textContent = applied.length ? `Applied: ${applied.map(k=>k.replace('Key','').replace('Arrow','')).join(' + ')}` : mouseLook ? 'Applied: camera rotation' : 'Camera holding position';
     canvas.dataset.frameId = String(m.frame_id);
@@ -123,6 +156,9 @@ function connect() {
     if (message.type === 'session') { session=message.session; $('reset').disabled=false; $('stop').disabled=false; }
     if (message.type === 'warning') status(message.message,true);
     if (message.type !== 'status') return;
+    if(message.owns_session===false && running && session>0 && message.session>=session) { release(); running=false; session=0; clearFrames(); overlay('当前页面未控制世界','在当前页面点击 Start 即可重新获取控制。'); $('reset').disabled=$('stop').disabled=true; status('当前页面未控制世界；点击 Start 接管'); return; }
+    $('server-input').textContent=keyNames(message.received_keys||[]);
+    if(message.active_prompt) $('active-prompt').textContent=message.active_prompt;
     if (message.phase === 'idle' && !running) { $('reset').disabled=true; $('stop').disabled=true; status(`${message.message} · model loads: ${message.model_loads}`); }
     if (message.session !== session || !running) return;
     status(`${message.message} · model loads: ${message.model_loads} · server queue: ${message.server_buffer} · in flight: ${message.network_inflight}/4 · transport drops: ${message.transport_dropped}`,

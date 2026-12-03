@@ -114,3 +114,53 @@ The visible Windows in-app browser opened the forwarded localhost page and displ
 - The server continues to bind to localhost. Browser ownership rejection, disconnect cleanup and reconnection were exercised. No public inference port was opened.
 
 Machine-readable browser evidence is in `validation/browser-results.json`; a precise backend snapshot is in `validation/browser-engine-health.json`. The original benchmark/headless logs remain separate from these browser readings. No prerecorded or synthetic video is served by the application.
+
+## Reactor template frontend acceptance (2026-12-03)
+
+The feat/reactor-frontend branch retains the reference controller/editor from
+reactor-team/create-reactor-app at 2d7ad165cc45bab166ad4a172050a66a7dca8cd2,
+with its Apache-2.0 notices. The cloud SDK, token route and cloud clip API are
+replaced by our own same-origin WebSocket transport and browser recording.
+An emitted-bundle scan confirms no Reactor API/token endpoints. HTTP and WS
+are served together at the existing localhost port; /legacy remains available.
+
+30 project CPU tests passed locally with loopback access and on the AutoDL
+server. The Next.js production build and its TypeScript checks passed. The
+existing real model generated the new page's displayed frames; no replay source
+was introduced. Original baseline/headless evidence remains above.
+
+Actual visible browser checks:
+
+- Connect and Daylight lake card uploaded its starting image and started the
+  single local model. Initial compilation/warm-up completed before video.
+- Generated frame 948 displayed model-consumed KeyW; frame 1038 displayed actual
+  camera-pose conditioning. Both use per-frame native applied-input metadata.
+- Pause settled at frame 895 and remained there across a separate backend
+  health check. Resume continued the same generated session.
+- A 10-second browser recording was downloaded as WebM. The server's bundled
+  FFmpeg decoded all 69 VP9 frames at 512x286, ending at 9.93 seconds, exit 0.
+- Editing Daylight lake's Base layer persisted an EDITED marker; real text
+  cross-attention conditioning refreshed on the generation owner. At least six
+  live prompt cache updates were observed without reloading the video model.
+- Typical individual HUD snapshots showed 7.3 model FPS, 7-8 playback FPS and
+  10.1 GiB allocated. These are snapshots, not a throughput benchmark. The
+  cumulative drop counter reached 39 during the interactive/background test;
+  the bounded queues continue dropping stale frames when delivery falls behind.
+
+A novel dynamic prompt produced a roughly 23-second chunk interval because T5
+runs on CPU; steady intervals were about 2.2 seconds. This migration preserves
+actual conditioning, not a string-only prompt UI, but does not promise that
+all described actions appear faithfully. The model still needs an initial
+image and still restarts finite rollouts. Attention/KV options are unavailable.
+
+The earlier unreachable old page was an exited Windows SSH forwarding process,
+not a stopped remote service. Restoring the tunnel yielded HTTP 200 and valid
+WebSocket hello/status messages. Keep the tunnel process open while using the
+page. Machine-readable evidence: validation/reactor-browser-results.json.
+
+Final deployment additionally verified warm-up Pause at 0/6 chunks, Resume,
+reconnect, saved scene edits after reload, and Reset followed by Start. The
+new session (6) displayed frame 260 at 7.0 playback FPS / 7.3 model FPS with
+0 drops in that run and model_loads still 1. The earlier extended interaction
+run reached 56 cumulative drops while using/backgrounding the page; that is
+not a zero-drop acceptance claim for the whole test.

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-03",
+  "branch": "feat/reactor-frontend",
+  "template_repository": "https://github.com/reactor-team/create-reactor-app",
+  "template_commit": "2d7ad165cc45bab166ad4a172050a66a7dca8cd2",
+  "backend": "self-hosted AutoDL RTX 4090, LingBot 1.3B; no Reactor cloud calls",
+  "checks": {
+    "project_cpu_tests": 30,
+    "remote_project_cpu_tests": 30,
+    "next_static_build_and_types": "passed"
+  },
+  "observed_browser_checks": {
+    "preset_image_upload_and_start": true,
+    "actual_generated_video": true,
+    "model_consumed_forward": {
+      "displayed_frame": 948,
+      "applied": "KeyW"
+    },
+    "model_consumed_camera_pose": {
+      "displayed_frame": 1038,
+      "applied": "camera pose"
+    },
+    "pause": {
+      "frame_id_held": 895,
+      "paused": true
+    },
+    "resume": true,
+    "layered_scene_editor": true,
+    "live_prompt_cache_refreshes_observed": 6,
+    "record_download": true,
+    "reset_and_reconnect": {
+      "passed": true,
+      "after_reset_session": 6,
+      "after_reset_displayed_frame": 260,
+      "model_loads_after_reset": 1,
+      "generation_fps": 7.3,
+      "playback_fps": 7.0,
+      "drops_in_final_run": 0
+    },
+    "warmup_pause": {
+      "passed": true,
+      "warm_progress_while_paused": 0
+    },
+    "edited_scene_survived_reload": true
+  },
+  "snapshot_not_benchmark": {
+    "generation_fps": 7.3,
+    "playback_fps": 7.9,
+    "gpu_allocated_gib": 10.1,
+    "model_resolution": [
+      832,
+      464
+    ],
+    "stream_resolution": [
+      512,
+      286
+    ],
+    "cumulative_drops_during_interactive_background_test": 56
+  },
+  "recording": {
+    "codec": "VP9",
+    "container": "WebM",
+    "decoded_frames": 69,
+    "decoded_duration_seconds": 9.93,
+    "resolution": [
+      512,
+      286
+    ],
+    "decoder_exit_code": 0
+  },
+  "limitations": [
+    "Novel CPU T5 prompt encoding can stall playback; the first observed dynamic prompt chunk took about 23 seconds versus about 2.2 seconds steady-state.",
+    "Attention/KV controls disabled; finite rollouts still return to their anchor image.",
+    "No automatic text-to-image initialization or model quality/throughput upgrade."
+  ]
+}

@@ -68,17 +68,17 @@ def receive_type(ws, kind):
     raise AssertionError(f'Missing {kind}')
 
 
-def test_start_reset_exclusive_owner_and_disconnect_cleanup():
+def test_start_reset_owner_transfer_and_disconnect_cleanup():
     engine = AdmissionEngine()
     with TestClient(create_app(lambda: engine)) as client:
         with client.websocket_connect('/ws') as first:
             receive_type(first, 'hello')
             first.send_json({'type': 'start', 'scene': 'dragon', 'prompt': 'Test prompt'})
             assert receive_type(first, 'session')['session'] == 1
-            with pytest.raises(WebSocketDisconnect) as rejected:
-                with client.websocket_connect('/ws') as second:
-                    second.receive_json()
-            assert rejected.value.code == 4409
+            # Idle tabs may connect, but do not consume frames or stop the owner's world.
+            with client.websocket_connect('/ws') as second:
+                receive_type(second, 'hello')
+            assert engine.stops == 0
             first.send_json({'type': 'reset'})
             assert receive_type(first, 'session')['session'] == 2
             first.send_json({'type': 'input', 'keys': ['bad']})
@@ -88,6 +88,25 @@ def test_start_reset_exclusive_owner_and_disconnect_cleanup():
         with client.websocket_connect('/ws') as next_owner:
             receive_type(next_owner, 'hello')
     assert engine.closed
+
+
+def test_start_transfers_control_and_old_tab_cannot_stop_new_owner():
+    engine = AdmissionEngine()
+    with TestClient(create_app(lambda: engine)) as client:
+        with client.websocket_connect('/ws') as first, client.websocket_connect('/ws') as second:
+            receive_type(first,'hello'); receive_type(second,'hello')
+            first.send_json({'type':'start'})
+            assert receive_type(first,'session')['session']==1
+            second.send_json({'type':'start'})
+            assert receive_type(second,'session')['session']==2
+            first.send_json({'type':'stop'})
+            first.send_json({'type':'invalid'})
+            receive_type(first,'warning')
+            assert engine.stops==0
+            second.send_json({'type':'stop'})
+            second.send_json({'type':'invalid'})
+            receive_type(second,'warning')
+            assert engine.stops==1
 
 
 def test_foreign_origin_rejected():

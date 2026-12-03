@@ -7,6 +7,7 @@ cache/
 .inductor_cache/
 logs/
 recordings/
+uploads/
 __pycache__/
 .pytest_cache/
 *.pyc
@@ -18,3 +19,10 @@ __pycache__/
 *.pem
 *.key
 !validation/*.json
+
+# Frontend build inputs remain tracked; generated bundles are deployed separately.
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+webdemo/reactor-static/

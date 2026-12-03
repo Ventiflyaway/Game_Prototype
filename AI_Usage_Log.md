@@ -23,3 +23,32 @@
 - No manual student bug-fix claim is made. Students should add their own review, explanation and subsequent work to this log.
 
 Browser end-to-end validation passed: a long live run through chunk 147/rollout 6, real W and Right input conditioning, Reset with the same loaded pipeline, and a new custom-prompt session. The tested runtime prompt and rounded UI evidence are saved in `validation/browser-results.json`; original-engine timings and precise counters remain in separate validation records. No runtime LLM or VLM director was used.
+
+## Reactor frontend branch (2026-12-03)
+
+User requested comparison and reuse of the public Reactor LingBot World 2
+frontend with the existing AutoDL model, without using Reactor paid inference.
+Source template: reactor-team/create-reactor-app at
+2d7ad165cc45bab166ad4a172050a66a7dca8cd2 (Apache-2.0 LICENSE/NOTICE retained).
+The agent adapted the original controller/editor/prompt logic, replaced cloud
+SDK/auth/recording with local transport/browser recording, added validated
+command routing, per-latent camera translation and chunk-boundary text K/V
+refresh, and retained actual GPU/playback counters. No upstream submodule edits.
+
+Earlier uncommitted work is preserved on this branch: image upload validation,
+short-tap input adapter, owner transfer and starry-lake starting reference. That
+reference was generated using OpenAI image generation and is labeled as an
+AI-created seed; it is not evidence of LingBot text-to-image capability. The
+original statement above about no generated seed images described the initial
+milestone only. Uploaded user images and recordings remain excluded from Git.
+
+The old page's later connection failure was traced to an exited local SSH
+forward. The remote backend still returned HTTP 200 with its model loaded.
+The tunnel was restored and localhost health returned HTTP 200. No student
+manual bug fix is claimed by the agent.
+
+Reactor adaptation validation completed: 30 project CPU tests on Windows and
+AutoDL; production build/type checks; actual GPU video and consumed forward/
+camera-pose input; live T5/cross-attention refresh; warm-up and live pause/resume;
+local recording download and full FFmpeg decode (69 frames, 9.93 s); reconnect;
+saved edits after reload; Reset/Start with model_loads remaining 1.

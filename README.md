@@ -1,8 +1,32 @@
 # LingBot-World browser demo
 
-Control a real LingBot-World 2.0 environment from a browser. The model runs on an AutoDL RTX 4090; WebSocket video, keyboard input and a Canvas player connect through a localhost SSH tunnel. No frontend framework is required.
+Control a real LingBot-World 2.0 environment from a browser. The model runs on an AutoDL RTX 4090. This branch adapts the Apache-2.0 Reactor Next.js/React frontend to our local FastAPI/WebSocket backend; it uses no Reactor API key or hosted inference. A static export is served on the same localhost SSH tunnel.
 
 This milestone is the minimum interactive demo for CSC4140. It covers deployment, original-engine validation, camera controls and asynchronous playback. Game objectives, combat, NPCs, reconstruction and final course submission artifacts belong to later milestones.
+
+## Reactor frontend branch
+
+See [FRONTEND_COMPARISON.md](FRONTEND_COMPARISON.md) for the feature comparison
+and [frontend/README.md](frontend/README.md) for source attribution and build
+instructions. Build once with `powershell -File scripts/build_frontend.ps1`
+(Windows), or `npm ci --legacy-peer-deps && npm run build` inside `frontend`
+and copy `out/` contents to `webdemo/reactor-static/` (Linux).
+
+Open http://127.0.0.1:8765, select Connect and click a scene card. The default
+page now uses the adapted Reactor controller. `/legacy` retains the old page.
+Q/E rolls in the new UI; Space jumps and C crouches. Advanced opens the prompt
+inspector, rotation/mouse controls and next-Start seed. Scene pencil buttons
+open the layered prompt editor. Pause/Resume keeps the current generated world.
+Record clip captures the NEXT ten seconds locally (WebM/MP4 by browser).
+
+Live prompt edits refresh actual model text cross-attention at chunk boundaries.
+Previously unseen text takes CPU T5 encoding time and may stall video; it does
+not load a new video model. Attention-window/KV reset options are disabled on
+this backend. Finite rollouts, model quality and transport resolution are unchanged.
+Automatic text-to-image initialization is not implemented.
+
+The benchmark and original-browser evidence below describe the initial legacy
+milestone. New frontend acceptance is recorded separately in DEPLOYMENT.md.
 
 ## Measured on the target GPU
 

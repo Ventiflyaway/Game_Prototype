@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import gc
+import hashlib
 import io
 import json
 import logging
@@ -17,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = Path(os.environ.get('LINGBOT_UPSTREAM', ROOT / 'upstream'))
 DATA = Path(os.environ.get('LINGBOT_DATA_ROOT', ROOT / '.data'))
 SCENES = {'lake': '03', 'wall': '04', 'stonehenge': '01', 'alley': '02', 'castle': '00', 'dragon': '05'}
+STARRY_PROMPT = "An immense blue lake stretches to the horizon beneath a starry night sky. A single tree with golden leaves stands in the water, its crown illuminated by soft heavenly light. Stars and golden light reflect on gentle ripples. A soft wind stirs the leaves."
+SCENES['starry'] = '03'
 KEYS = {'KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ArrowUp', 'ArrowDown',
         'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'}
 
@@ -81,8 +84,14 @@ class Engine:
         self.session = 0
         self.control = None
         self.last_input = 0.0
+        self.received_keys = []
         self.pipe = None
         self.model_loads = 0
+        self.paused = threading.Event()
+        self.desired_prompt = ''
+        self.prompt_updates = 0
+        self.controller_pose = []
+        self.controller_rotation = 5.0
         self.state = {'phase': 'idle', 'message': 'Ready to start', 'session': 0}
         self.thread = threading.Thread(target=self._run, name='model-owner', daemon=False)
         self.thread.start()
@@ -96,7 +105,10 @@ class Engine:
         with self.lock:
             return dict(self.state, session=self.session, model_loads=self.model_loads,
                         server_buffer=self.frames.queue.qsize(), transport_dropped=self.frames.dropped,
-                        jpeg_quality=self.jpeg_quality)
+                        jpeg_quality=self.jpeg_quality,
+                        paused=self.paused.is_set(), camera_pose_active=bool(self.controller_pose),
+                        received_keys=self.received_keys if time.monotonic()-self.last_input < 1.5 else [],
+                        input_seq=getattr(self.control, 'seq', 0))
 
     def _command(self, command):
         while True:
@@ -109,29 +121,37 @@ class Engine:
                 except queue.Empty:
                     pass
 
-    def start(self, scene, prompt):
+    def start(self, scene, prompt, image_path=None, seed=42):
         if scene not in SCENES:
             raise ValueError('Unknown scene')
-        if not isinstance(prompt, str) or len(prompt) > 2000:
-            raise ValueError('Prompt must contain at most 2000 characters')
+        if not isinstance(prompt, str) or len(prompt) > 12000:
+            raise ValueError('Prompt must contain at most 12000 characters')
         with self.lock:
             self.session += 1
             session = self.session
             self.cancel.set()
+            self.paused.clear()
+            self.desired_prompt = prompt.strip()
+            self.prompt_updates = 0
+            self.controller_pose = []
             if self.control:
                 self.control.release_all()
             self.frames.clear()
+            self.received_keys = []
             self.state = {'phase': 'starting', 'message': 'Waiting for model owner', 'session': session}
-            self._command((session, scene, prompt.strip()))
+            self._command((session, scene, prompt.strip(), image_path, seed))
             return session
 
     def stop(self):
         with self.lock:
             self.session += 1
             self.cancel.set()
+            self.paused.clear()
+            self.controller_pose = []
             if self.control:
                 self.control.release_all()
             self.control = None
+            self.received_keys = []
             self.frames.clear()
             self.state = {'phase': 'idle', 'message': 'Stopped; model remains loaded', 'session': self.session}
             self._command(None)
@@ -139,15 +159,46 @@ class Engine:
     def input(self, message):
         keys, dx, dy, seq = validate_controls(message)
         with self.lock:
-            if message.get('session') != self.session or self.control is None:
+            if message.get('session') != self.session:
                 return
             self.last_input = time.monotonic()
-            self.control.update(keys, dx, dy, seq=seq)
+            self.received_keys = sorted(set(keys))
+            if self.control is not None:
+                self.control.update(keys, dx, dy, seq=seq)
 
     def release_stale_input(self):
         with self.lock:
             if self.control and time.monotonic() - self.last_input > 1.5:
                 self.control.release_all()
+                self.controller_pose = []
+
+    def update_prompt(self, prompt):
+        with self.lock:
+            self.desired_prompt = prompt
+
+    def set_paused(self, paused):
+        with self.lock:
+            if paused:
+                self.paused.set()
+                if self.control:
+                    self.control.release_all()
+                self.received_keys = []
+                self.controller_pose = []
+            else:
+                self.paused.clear()
+
+    def controller_input(self, keys, pose, rotation):
+        with self.lock:
+            self.last_input = time.monotonic()
+            self.received_keys = keys
+            self.controller_pose, self.controller_rotation = list(pose), rotation
+            if self.control:
+                self.control.update(keys)
+                self.control.set_camera(pose, rotation)
+
+    def heartbeat(self):
+        with self.lock:
+            self.last_input = time.monotonic()
 
     def _build(self):
         from lingbot.play.live import build_pipe
@@ -167,7 +218,7 @@ class Engine:
                 continue
             if command is None or self.shutdown.is_set():
                 continue
-            session, scene, prompt = command
+            session, scene, prompt, image_path, seed = command
             with self.lock:
                 if session != self.session:
                     continue
@@ -183,23 +234,45 @@ class Engine:
                     continue
                 import torch
                 from PIL import Image
-                from lingbot.play.control import InputState
+                from .controls import ResponsiveInputState
                 from lingbot.play.live import LiveSource, output_size
                 path = UPSTREAM / 'examples' / SCENES[scene]
-                image = Image.open(path / 'image.jpg').convert('RGB')
-                prompt = prompt or (path / 'prompt.txt').read_text().strip()
-                control = InputState(mode='hold')
+                seed_path = image_path or (ROOT / 'webdemo/static/assets/starry-lake.jpg' if scene == 'starry' else path / 'image.jpg')
+                image = Image.open(seed_path).convert('RGB')
+                prompt = prompt or ('Explore this scene naturally with coherent camera motion and preserve its appearance.' if image_path else STARRY_PROMPT if scene == 'starry' else (path / 'prompt.txt').read_text().strip())
+                control = ResponsiveInputState(mode='hold')
                 with self.lock:
                     if session != self.session:
                         continue
                     self.control = control
+                    if time.monotonic()-self.last_input < 1.5:
+                        control.update(self.received_keys)
+                        control.set_camera(self.controller_pose, self.controller_rotation)
                     self.last_input = time.monotonic()
                 torch.cuda.reset_peak_memory_stats()
                 width, height = output_size(*image.size)
-                self._set(session, phase='warming', message='Warming compiled pipeline', width=width, height=height)
-                source = LiveSource(self.pipe, image, str(path), prompt, frame_num=361, chunk_size=4,
+                self._set(session, phase='warming', message='Warming compiled pipeline', width=width, height=height,
+                          active_prompt=prompt, prompt_sha256=hashlib.sha256(prompt.encode()).hexdigest(),
+                          seed_source='upload' if image_path else scene,
+                          seed_sha256=hashlib.sha256(Path(seed_path).read_bytes()).hexdigest())
+                from .prompt_updates import LivePromptModel
+                original_model = self.pipe.model
+                self.pipe.model = LivePromptModel(original_model, self.pipe, self, session, prompt)
+                # LiveSource calls this through chunk_gate on the generation thread.
+                def pause_gate():
+                    while self.paused.is_set() and not self.cancel.wait(.1) and session == self.session:
+                        pass
+                source = LiveSource(self.pipe, image, str(path), prompt, frame_num=361, chunk_size=4, seed=seed,
                                     width=width, height=height, loop=True, control=control,
                                     max_chunks_queued=2, pool_chunks=4)
+                source.throttle = pause_gate
+                native_gate = source._chunk_gate
+                def local_gate(chunk_id):
+                    native_gate(chunk_id)
+                    # Upstream's throttle begins only after warm-up. Respect
+                    # Pause during warm-up as well, at the next chunk boundary.
+                    pause_gate()
+                self.pipe.chunk_gate = local_gate
                 finished = threading.Event()
 
                 def encode_frames():
@@ -271,6 +344,8 @@ class Engine:
                     if pump:
                         pump.join()
                     self.pipe.frame_sink = self.pipe.pose_provider = self.pipe.chunk_gate = None
+                if self.pipe is not None and hasattr(self.pipe.model, 'engine'):
+                    self.pipe.model = self.pipe.model.model
                 source = pump = None
                 with self.lock:
                     if session == self.session:
