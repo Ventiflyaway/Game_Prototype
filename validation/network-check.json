@@ -1,0 +1,15 @@
+{
+  "health_ms": {
+    "min": 105.26929999468848,
+    "median": 121.62069999612868,
+    "max": 177.21510003320873
+  },
+  "phases": [
+    "streaming",
+    "streaming",
+    "streaming",
+    "streaming",
+    "streaming"
+  ],
+  "second_browser_close_code": 4409
+}

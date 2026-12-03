@@ -1,0 +1,40 @@
+{
+  "baseline": {
+    "check": "upstream-offline",
+    "wall_seconds": 488.48946499079466,
+    "peak_allocated_bytes": 15320710656,
+    "peak_reserved_bytes": 24532484096
+  },
+  "benchmark": {
+    "check": "upstream-offline",
+    "wall_seconds": 141.34121388569474,
+    "peak_allocated_bytes": 16014902784,
+    "peak_reserved_bytes": 24574427136
+  },
+  "benchmark_summary": [
+    "BENCH_E2E trial 1: 7.23 FPS (interval p50 2214.3 ms, p95 2218.2, p99 2218.8; 5 steady chunks), first frame 93565 ms",
+    "BENCH_E2E preset=fast gpus=1 832x464, 1 rollout: 7.23 FPS, 2.79 MPPS, interval p95 2218.2 ms, first frame 93565 ms (cold: includes compile)"
+  ],
+  "headless": {
+    "check": "upstream-headless",
+    "exit_code": 0,
+    "wall_seconds": 138.6955612450838,
+    "peak_allocated_bytes": 15716821504,
+    "peak_reserved_bytes": 24473763840
+  },
+  "headless_summary": [
+    "PLAY chunks=16 rollouts=0 presented=148 underruns=152 dropped_chunks=0 throttled=0 warmup=111.1s played=20.0s",
+    "PLAY s_per_chunk_median=2.195 -> as-played FPS 7.3 (real time = 16)",
+    "PLAY key->pixel onset p50 2454 ms (n=3) visible p50 2548 ms (n=3) taps=8 lost=0"
+  ],
+  "video": {
+    "decoded_frames": 45,
+    "width": 832,
+    "height": 464,
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "nominal_fps": 16,
+    "duration_seconds": 2.81,
+    "sha256": "9606b318f31f4c92d4bb0c22caa6cf16117e94c98630c244b968fc2a47983b62"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "browser": "Windows Codex in-app browser, visible 440 CSS pixel viewport",
+  "url": "http://127.0.0.1:8765/",
+  "engine": "real LingBot-World pipeline on the remote RTX 4090",
+  "long_run": {
+    "observed_through_chunk": 147,
+    "observed_rollout": 6,
+    "model_loads": 1,
+    "client_dropped_frames": 0,
+    "transport_dropped_frames": 0,
+    "note": "The same explicit Start continued across multiple native automatic rollouts without a reconnect or restart. The run exceeded two minutes of live playback."
+  },
+  "keyboard": {
+    "forward": {"visible_ack": "Applied: W", "chunk": 119, "frame": 10, "rollout": 5},
+    "yaw": {"visible_ack": "Applied: Right", "chunk": 147, "frame": 4, "rollout": 6},
+    "method": "Actual browser key presses held 4500 ms; acknowledgements come from native InputState consumed by the model for that displayed chunk."
+  },
+  "reset": {"new_session": 3, "observed_chunk": 13, "observed_frame": 6, "model_loads": 1, "client_drops": 0, "transport_drops": 0},
+  "custom_prompt": {
+    "text": "A peaceful alpine lake in soft afternoon light, a single leafy tree standing in shallow clear water, distant snow-covered mountains, realistic reflections and natural colors.",
+    "session": 4,
+    "observed_chunk": 51,
+    "observed_frame": 8,
+    "observed_rollout": 2,
+    "frame_id": 824,
+    "playback_fps_snapshot": 8.0,
+    "generation_fps_snapshot": 7.2,
+    "browser_buffer_snapshot": 7,
+    "client_drops": 0,
+    "server_buffer_snapshot": 0,
+    "network_inflight_snapshot": 0,
+    "transport_drops": 0,
+    "model_loads": 1,
+    "gpu_allocated_gib_snapshot": 10.3,
+    "gpu_peak_allocated_gib_snapshot": 14.6,
+    "gpu_reserved_gib_snapshot": 17.6,
+    "stream_size": [512, 286],
+    "model_size": [832, 464]
+  },
+  "metric_note": "Browser FPS and memory snapshots are rounded UI readings, not long-run statistical aggregates. Original steady-state benchmark results are recorded separately."
+}

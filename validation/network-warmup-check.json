@@ -1,0 +1,15 @@
+{
+  "health_ms": {
+    "min": 108.32970001501963,
+    "median": 131.61440001567826,
+    "max": 165.5449999962002
+  },
+  "phases": [
+    "warming",
+    "warming",
+    "warming",
+    "warming",
+    "warming"
+  ],
+  "second_browser_close_code": 4409
+}

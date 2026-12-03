@@ -1,0 +1,331 @@
+[2026-12-03 18:30:42,035] INFO: Generation job args: Namespace(preset='fast', bench=False, bench_e2e=False, trials=1, warmup=0, task='i2v-1.3B', size='480*832', frame_num=49, chunk_size=4, ckpt_dir='/root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast', assets_dir='/root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-14b-causal-fast', offload_model=False, t5_cpu=True, decoder_gpu=None, ulysses_size=1, dit_fsdp=False, t5_fsdp=False, save_file='/root/autodl-tmp/lingbot-demo/recordings/baseline.mp4', save_dir='output', prompt='A serene lakeside scene with a lone tree standing in calm water, surrounded by distant snow-capped mountains under a bright blue sky with drifting white clouds — gentle ripples reflect the tree and sky, creating a tranquil, meditative atmosphere.', image='examples/03/image.jpg', action_path='examples/03', base_seed=42, sample_shift=5.0, local_attn_size=18, sink_size=6, max_attention_size=None)
+[2026-12-03 18:30:42,265] INFO: loading /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-14b-causal-fast/Wan2.1_VAE.pth
+[2026-12-03 18:30:42,875] INFO: Fused decoder on cuda:0 (compile=max-autotune-no-cudagraphs)
+[2026-12-03 18:30:42,875] INFO: Loading WanModelFast from /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast
+[2026-12-03 18:30:42,875] INFO: config.json not found in /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast; building WanModelFast from the task config and loading safetensors weights.
+There are modules in WanModelFast that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[2026-12-03 18:30:44,852] INFO: FP8 rowwise enabled on 420 of 420 Linear layers
+[2026-12-03 18:30:44,853] INFO: Inductor: multi_kernel=1, coordinate_descent_tuning, realize_reads_threshold=8
+[2026-12-03 18:30:45,701] INFO: torch.compile enabled (mode=1)
+[2026-12-03 18:30:45,873] INFO: Generating video ...
+[2026-12-03 18:30:46,111] INFO: loading /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-14b-causal-fast/models_t5_umt5-xxl-enc-bf16.pth
+  0%|          | 0/3 [00:00<?, ?it/s]AUTOTUNE convolution(1x16x3x58x104, 384x16x3x3x3)
+strides: [289536, 1, 96512, 1664, 16], [432, 1, 144, 48, 16]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_4 0.0276 ms 100.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_0 0.0317 ms 87.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_3 0.0317 ms 87.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_5 0.0317 ms 87.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_1 0.0338 ms 81.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_6 0.0388 ms 71.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_2 0.0635 ms 43.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+  convolution 0.0901 ms 30.7% 
+SingleProcess AUTOTUNE benchmarking takes 0.2015 seconds and 0.0003 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x3x58x104, 384x384x3x3x3)
+strides: [6948864, 1, 2316288, 39936, 384], [10368, 1, 3456, 1152, 384]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_11 0.3932 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  convolution 0.4209 ms 93.4% 
+  triton_convolution3d_7 0.5714 ms 68.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_12 0.5868 ms 67.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_8 0.6031 ms 65.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_10 0.6113 ms 64.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_13 0.6298 ms 62.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_9 1.6138 ms 24.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3476 seconds and 0.0002 seconds precompiling for 8 choices
+E1203 18:34:02.623000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:02.623000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:02.623000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+E1203 18:34:02.698000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:02.698000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:02.698000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+E1203 18:34:02.821000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:02.821000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:02.821000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+AUTOTUNE addmm(6032x1152, 6032x384, 384x1152)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.float16, torch.float16, torch.float16
+  triton_mm_28 0.0461 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_31 0.0461 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_35 0.0481 ms 95.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_37 0.0492 ms 93.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_32 0.0502 ms 91.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_34 0.0512 ms 90.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_27 0.0532 ms 86.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=2, num_warps=4
+  triton_mm_38 0.0532 ms 86.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  bias_addmm 0.0553 ms 83.3% 
+  triton_mm_30 0.0553 ms 83.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 0.4603 seconds and 0.0002 seconds precompiling for 21 choices
+E1203 18:34:03.039000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:03.039000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:03.039000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+E1203 18:34:03.106000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:03.106000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 147456 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:03.106000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+E1203 18:34:03.217000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:03.217000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] No valid triton configs. OutOfMemoryError: out of resource: triton_mm Required: 131072 Hardware limit:101376 Reducing block sizes or `num_stages` may help.. 
+E1203 18:34:03.217000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+AUTOTUNE addmm(6032x384, 6032x384, 384x384)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.float16, torch.float16, torch.float16
+  triton_mm_47 0.0195 ms 100.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=8
+  triton_mm_51 0.0225 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_53 0.0225 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_54 0.0225 ms 86.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  bias_addmm 0.0236 ms 82.6% 
+  triton_mm_49 0.0246 ms 79.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_50 0.0246 ms 79.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_56 0.0266 ms 73.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_42 0.0266 ms 73.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=32, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_43 0.0266 ms 73.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=32, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3952 seconds and 0.0002 seconds precompiling for 21 choices
+AUTOTUNE convolution(1x384x58x104, 768x384x2x2)
+strides: [0, 1, 39936, 384], [1536, 1, 768, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.1106 ms 100.0% 
+  triton_convolution2d_119 0.1270 ms 87.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_121 0.1454 ms 76.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_118 0.1464 ms 75.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_120 0.1516 ms 73.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_116 0.1536 ms 72.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_115 0.2120 ms 52.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_117 0.3983 ms 27.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.2871 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x3x116x208, 384x192x3x3x3)
+strides: [13897728, 1, 4632576, 39936, 192], [5184, 1, 1728, 576, 192]
+dtypes: torch.float16, torch.float16
+  convolution 0.6349 ms 100.0% 
+  triton_convolution3d_126 0.7444 ms 85.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_128 0.7690 ms 82.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_127 0.8735 ms 72.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_125 0.9021 ms 70.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_123 1.0301 ms 61.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_122 1.1049 ms 57.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_124 2.4842 ms 25.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3587 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x3x116x208, 384x384x3x3x3)
+strides: [27795456, 1, 9265152, 79872, 384], [10368, 1, 3456, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 1.2544 ms 100.0% 
+  triton_convolution3d_133 1.4397 ms 87.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_132 1.5248 ms 82.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_135 1.5288 ms 82.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_134 1.7019 ms 73.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_130 1.9118 ms 65.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_129 2.1248 ms 59.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_131 4.9449 ms 25.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3957 seconds and 0.0002 seconds precompiling for 8 choices
+E1203 18:34:04.291000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Runtime error during autotuning: 
+E1203 18:34:04.291000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1203 18:34:04.291000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/0] Ignoring this choice.
+AUTOTUNE convolution(1x192x1x116x208, 384x192x1x1x1)
+strides: [4632576, 24128, 24128, 208, 1], [192, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_139 0.0440 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_140 0.0440 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_142 0.0481 ms 91.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_137 0.0512 ms 86.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  convolution 0.0522 ms 84.3% 
+  triton_convolution3d_136 0.0563 ms 78.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_141 0.0625 ms 70.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_138 0.0717 ms 61.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.1970 seconds and 0.0002 seconds precompiling for 9 choices
+AUTOTUNE convolution(1x384x116x208, 768x384x2x2)
+strides: [0, 1, 79872, 384], [1536, 1, 768, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.3666 ms 100.0% 
+  triton_convolution2d_174 0.3942 ms 93.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_176 0.4024 ms 91.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_177 0.4045 ms 90.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_175 0.4434 ms 82.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_172 0.4966 ms 73.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_171 0.6143 ms 59.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_173 1.4387 ms 25.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.8139 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x3x232x416, 192x192x3x3x3)
+strides: [55590912, 1, 18530304, 79872, 192], [5184, 1, 1728, 576, 192]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_184 1.4234 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_182 1.4868 ms 95.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  convolution 1.5176 ms 93.8% 
+  triton_convolution3d_183 1.6998 ms 83.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_181 1.7132 ms 83.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_179 1.8637 ms 76.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_178 1.9016 ms 74.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_180 4.9541 ms 28.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4015 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x232x416, 384x192x2x2)
+strides: [0, 1, 79872, 192], [768, 1, 384, 192]
+dtypes: torch.float16, torch.float16
+  convolution 0.3523 ms 100.0% 
+  triton_convolution2d_223 0.3922 ms 89.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_226 0.4219 ms 83.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_224 0.4577 ms 77.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_225 0.5048 ms 69.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_221 0.5827 ms 60.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_220 0.6482 ms 54.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_222 1.5196 ms 23.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3515 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x3x464x832, 96x96x3x3x3)
+strides: [111181824, 1, 37060608, 79872, 96], [2592, 1, 864, 288, 96]
+dtypes: torch.float16, torch.float16
+  convolution 1.5350 ms 100.0% 
+  triton_convolution3d_232 1.6261 ms 94.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_230 1.7439 ms 88.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_231 1.7644 ms 87.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_233 1.8135 ms 84.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_228 2.0869 ms 73.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_227 2.2446 ms 68.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_229 4.9828 ms 30.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4110 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x3x464x832, 3x96x3x3x3)
+strides: [111181824, 1, 37060608, 79872, 96], [2592, 1, 864, 288, 96]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_273 0.4762 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_272 0.4803 ms 99.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  convolution 0.4905 ms 97.1% 
+  triton_convolution3d_274 0.5059 ms 94.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_269 0.8356 ms 57.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_270 0.9175 ms 51.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_271 0.9370 ms 50.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3118 seconds and 0.0002 seconds precompiling for 7 choices
+AUTOTUNE convolution(1x384x3x58x104, 768x384x3x1x1)
+strides: [6948864, 1, 2316288, 39936, 384], [1152, 1, 384, 384, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.1024 ms 100.0% 
+  triton_convolution3d_395 0.1147 ms 89.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_394 0.1178 ms 87.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_393 0.1188 ms 86.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_396 0.1208 ms 84.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_391 0.1659 ms 61.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_390 0.1720 ms 59.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_392 0.3543 ms 28.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.2732 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(2x384x58x104, 768x384x2x2)
+strides: [2316288, 1, 39936, 384], [1536, 1, 768, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.2079 ms 100.0% 
+  triton_convolution2d_402 0.2345 ms 88.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_401 0.2406 ms 86.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_403 0.2406 ms 86.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_400 0.2621 ms 79.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_398 0.3082 ms 67.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_397 0.3461 ms 60.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_399 0.7383 ms 28.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3493 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x4x116x208, 384x192x3x3x3)
+strides: [18530304, 1, 4632576, 39936, 192], [5184, 1, 1728, 576, 192]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_407 1.2462 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_410 1.4193 ms 87.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_408 1.4408 ms 86.5% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  convolution 1.5821 ms 78.8% 
+  triton_convolution3d_409 1.6794 ms 74.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_405 1.7777 ms 70.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_404 2.0900 ms 59.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_406 4.7145 ms 26.4% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3938 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x384x4x116x208, 384x384x3x3x3)
+strides: [37060608, 1, 9265152, 79872, 384], [10368, 1, 3456, 1152, 384]
+dtypes: torch.float16, torch.float16
+  convolution 2.2600 ms 100.0% 
+  triton_convolution3d_415 2.8498 ms 79.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_414 2.8764 ms 78.6% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_417 3.3710 ms 67.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_416 3.4621 ms 65.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_412 3.5062 ms 64.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_411 4.0980 ms 55.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_413 9.4608 ms 23.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4812 seconds and 0.0002 seconds precompiling for 8 choices
+E1203 18:36:24.091000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/1] Runtime error during autotuning: 
+E1203 18:36:24.091000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/1] permute(sparse_coo): number of dimensions in the tensor input does not match the length of the desired ordering of dimensions i.e. input.dim() = 5 is not equal to len(dims) = 4. 
+E1203 18:36:24.091000 4400 site-packages/torch/_inductor/select_algorithm.py:2691] [24/1] Ignoring this choice.
+AUTOTUNE convolution(1x192x2x116x208, 384x192x1x1x1)
+strides: [9265152, 48256, 24128, 208, 1], [192, 1, 1, 1, 1]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_421 0.0809 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  convolution 0.0829 ms 97.5% 
+  triton_convolution3d_424 0.0840 ms 96.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  triton_convolution3d_419 0.0850 ms 95.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_422 0.0870 ms 92.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_418 0.1034 ms 78.2% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=4
+  triton_convolution3d_420 0.1167 ms 69.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=1, num_warps=8
+  triton_convolution3d_423 0.1208 ms 66.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=1, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=True, num_stages=2, num_warps=8
+  conv1x1_via_mm inf ms 0.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.2329 seconds and 0.0002 seconds precompiling for 9 choices
+AUTOTUNE convolution(1x384x4x116x208, 768x384x3x1x1)
+strides: [37060608, 1, 9265152, 79872, 384], [1152, 1, 384, 384, 384]
+dtypes: torch.float16, torch.float16
+  convolution 0.5468 ms 100.0% 
+  triton_convolution3d_458 0.5734 ms 95.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_456 0.6502 ms 84.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_459 0.7322 ms 74.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_453 0.8468 ms 64.6% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_457 0.9226 ms 59.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_454 1.0711 ms 51.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_455 2.3798 ms 23.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=1, KERNEL_W=1, PADDING_D=0, PADDING_H=0, PADDING_W=0, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3554 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(4x384x116x208, 768x384x2x2)
+strides: [9265152, 1, 79872, 384], [1536, 1, 768, 384]
+dtypes: torch.float16, torch.float16
+  convolution 1.3507 ms 100.0% 
+  triton_convolution2d_465 1.5206 ms 88.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_463 1.6660 ms 81.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_466 1.7603 ms 76.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_464 1.8995 ms 71.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_460 2.0234 ms 66.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_461 2.4566 ms 55.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_462 7.7322 ms 17.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4242 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x192x6x232x416, 192x192x3x3x3)
+strides: [111181824, 1, 18530304, 79872, 192], [5184, 1, 1728, 576, 192]
+dtypes: torch.float16, torch.float16
+  triton_convolution3d_471 5.4415 ms 100.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_473 5.5910 ms 97.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  convolution 6.0600 ms 89.8% 
+  triton_convolution3d_468 6.1338 ms 88.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_472 6.3324 ms 85.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_470 6.3365 ms 85.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_467 6.8250 ms 79.7% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_469 19.1027 ms 28.5% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6536 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(4x192x232x416, 384x192x2x2)
+strides: [18530304, 1, 79872, 192], [768, 1, 384, 192]
+dtypes: torch.float16, torch.float16
+  convolution 1.5032 ms 100.0% 
+  triton_convolution2d_512 1.5462 ms 97.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_515 1.7254 ms 87.1% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_513 1.7910 ms 83.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_514 1.9589 ms 76.7% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution2d_509 2.3173 ms 64.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=256, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_510 2.4658 ms 61.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution2d_511 8.8832 ms 16.9% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_H=2, KERNEL_W=2, PADDING_H=1, PADDING_W=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.4305 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x6x464x832, 96x96x3x3x3)
+strides: [222363648, 1, 37060608, 79872, 96], [2592, 1, 864, 288, 96]
+dtypes: torch.float16, torch.float16
+  convolution 6.0948 ms 100.0% 
+  triton_convolution3d_519 6.3939 ms 95.3% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_521 6.4543 ms 94.4% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_520 6.8659 ms 88.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_522 7.1711 ms 85.0% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_517 7.7005 ms 79.1% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=64, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_516 8.2084 ms 74.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=128, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_518 18.8733 ms 32.3% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.6917 seconds and 0.0002 seconds precompiling for 8 choices
+AUTOTUNE convolution(1x96x6x464x832, 3x96x3x3x3)
+strides: [222363648, 1, 37060608, 79872, 96], [2592, 1, 864, 288, 96]
+dtypes: torch.float16, torch.float16
+  convolution 1.7357 ms 100.0% 
+  triton_convolution3d_561 1.7398 ms 99.8% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=128, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_562 1.7674 ms 98.2% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_563 1.7736 ms 97.9% ALLOW_TF32=True, BLOCK_K=32, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=8
+  triton_convolution3d_558 3.1089 ms 55.8% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=64, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_559 3.1570 ms 55.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=256, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=2, num_warps=4
+  triton_convolution3d_560 3.2727 ms 53.0% ALLOW_TF32=True, BLOCK_K=16, BLOCK_M=1024, BLOCK_N=16, GROUPS=1, KERNEL_D=3, KERNEL_H=3, KERNEL_W=3, PADDING_D=0, PADDING_H=1, PADDING_W=1, STRIDE_D=1, STRIDE_H=1, STRIDE_W=1, UNROLL=False, num_stages=1, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 0.3513 seconds and 0.0002 seconds precompiling for 7 choices
+ 33%|███▎      | 1/3 [07:15<14:31, 435.58s/it] 67%|██████▋   | 2/3 [07:30<03:07, 187.96s/it]100%|██████████| 3/3 [07:32<00:00, 103.04s/it]100%|██████████| 3/3 [07:32<00:00, 150.73s/it]
+[2026-12-03 18:38:45,263] INFO: Saving generated video to /root/autodl-tmp/lingbot-demo/recordings/baseline.mp4
+[2026-12-03 18:38:46,767] INFO: Finished.
+{"check": "upstream-offline", "wall_seconds": 488.48946499079466, "peak_allocated_bytes": 15320710656, "peak_reserved_bytes": 24532484096}

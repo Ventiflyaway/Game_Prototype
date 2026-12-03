@@ -1,6 +1,10 @@
 # GPU dependencies are pinned by upstream/requirements.txt; reuse torch 2.8 cu128.
-fastapi>=0.115,<1
-uvicorn[standard]>=0.34,<1
-websockets>=14,<17
-httpx>=0.28,<1
-pytest>=8,<10
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+websockets==17.4
+httpx==0.28.1
+pytest==9.2.0
+starlette==1.10.0
+pydantic==2.14.4
+pillow==11.3.0
+huggingface-hub==0.36.2

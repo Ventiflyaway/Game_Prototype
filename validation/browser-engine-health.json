@@ -1,0 +1,93 @@
+{
+  "engine": {
+    "phase": "streaming",
+    "message": "Live model inference",
+    "session": 4,
+    "width": 832,
+    "height": 464,
+    "warm_progress": 7,
+    "warm_chunks": 6,
+    "startup_seconds": 37.39923037402332,
+    "chunk": 86,
+    "index": 15,
+    "frame_id": 1391,
+    "rollout": 3,
+    "chunk_ms": 2208.9733351022005,
+    "generation_fps": 7.243183856386271,
+    "frame_ready_ms": 2052.4940825998783,
+    "gpu_allocated_gib": 10.284535884857178,
+    "gpu_reserved_gib": 17.60546875,
+    "gpu_peak_allocated_gib": 14.617412090301514,
+    "source_dropped_groups": 0,
+    "model_width": 832,
+    "model_height": 464,
+    "applied": {
+      "forward": 0.0,
+      "strafe": 0.0,
+      "vertical": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0,
+      "roll": 0.0,
+      "seq": 13917,
+      "reset": false,
+      "first": false,
+      "t_sampled_ms": 1796297090570.699,
+      "t0_ms": 1796297089570.6863,
+      "slot_ms": 250.0,
+      "onset": null,
+      "onset_vis": null,
+      "input_mode": "hold",
+      "held": [],
+      "carried": {},
+      "slots": [
+        {
+          "forward": 0.0,
+          "strafe": 0.0,
+          "vertical": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        {
+          "forward": 0.0,
+          "strafe": 0.0,
+          "vertical": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        {
+          "forward": 0.0,
+          "strafe": 0.0,
+          "vertical": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        },
+        {
+          "forward": 0.0,
+          "strafe": 0.0,
+          "vertical": 0.0,
+          "pitch": 0.0,
+          "yaw": 0.0,
+          "roll": 0.0
+        }
+      ],
+      "time_scale": 1.0
+    },
+    "jpeg_bytes": 17929,
+    "model_loads": 1,
+    "server_buffer": 0,
+    "transport_dropped": 0,
+    "jpeg_quality": 60
+  },
+  "scenes": [
+    "lake",
+    "wall",
+    "stonehenge",
+    "alley",
+    "castle",
+    "dragon"
+  ],
+  "protocol": 1
+}
