@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { customSceneStatus } from "@/lib/custom-scene-status";
 import {
   EXAMPLES,
   STRUCTURED_EXAMPLES,
@@ -1677,7 +1678,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
       // model's `command_error` broadcast carries the reason).
       const accepted = await lw2.setImage({ image: ref });
       if (!accepted) return;
-      setSentImagePreview(pendingImage.previewUrl);
+      setSentImagePreview(ref.preview_url);
       setHasImage(true);
       setImageInfo({ w: accepted.width, h: accepted.height });
       setPendingImage((p) =>
@@ -1716,6 +1717,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
       }
 
       isApplyingExampleRef.current = true;
+      setLoadingExampleId(opts.id);
       try {
         // Clear any held control state so stale refs don't linger across the switch
         moveLStackRef.current = [];
@@ -1733,7 +1735,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
         // `generation_reset` reply once the model's handler has run — no
         // arbitrary sleep needed before sending new data.
         if (isGenerating || isPaused) {
-          await lw2.reset();
+          if (!await lw2.reset()) throw new Error('Reset failed; the new scene was not started.');
           setIsGenerating(false);
           setIsPaused(false);
           setHasPrompt(false);
@@ -1784,11 +1786,11 @@ export function LingbotWorldController({ className }: { className?: string }) {
           } else if (opts.image.kind === "file") {
             const ref = await uploadFile(opts.image.file);
             const accepted = await sendImage(ref);
-            setSentImagePreview(opts.image.previewUrl);
+            setSentImagePreview(ref.preview_url);
             setHasImage(true);
             setImageInfo({ w: accepted.width, h: accepted.height });
-            // Don't revoke the previewUrl — it was just promoted to
-            // sentImagePreview, so the URL is still in use.
+            // Preview the normalized server image; clearing the local draft
+            // can now safely revoke its temporary blob URL.
             setPendingImage(null);
           }
 
@@ -1799,13 +1801,14 @@ export function LingbotWorldController({ className }: { className?: string }) {
           const p = composePrompt(opts.scene, false, []).trim();
           lastSentPromptRef.current = p;
           const promptAck = await lw2.setPrompt({ prompt: p });
-          if (promptAck) setHasPrompt(true);
+          if (!promptAck) throw new Error('Prompt was not accepted; the scene was not started.');
+          setHasPrompt(true);
 
           // Auto-start. The image/prompt acks above already guarantee
           // their handlers ran, so no settle delay is needed; `start`
           // declares no reply — the await is the completion barrier, and
           // the `generation_started` broadcast confirms it took.
-          await lw2.start();
+          if (!await lw2.start()) throw new Error('Start failed. Check the error message and reconnect if needed.');
           setIsGenerating(true);
         } catch (err) {
           console.error(err);
@@ -1813,7 +1816,10 @@ export function LingbotWorldController({ className }: { className?: string }) {
         } finally {
           setLoadingExampleId(null);
         }
+      } catch (err) {
+        setErrorToast(err instanceof Error ? err.message : opts.errorLabel);
       } finally {
+        setLoadingExampleId(null);
         isApplyingExampleRef.current = false;
       }
     },
@@ -1849,13 +1855,20 @@ export function LingbotWorldController({ className }: { className?: string }) {
 
   // ---- Lifecycle ----
 
-  const canStart =
-    isReady && hasPrompt && hasImage && !isGenerating && !isPaused;
+  const customDraft = overrides[CUSTOM_SCENE_ID];
+  const customPrompt = customDraft ? composePrompt(customDraft, false, []).trim() : '';
+  const customStart = customSceneStatus({connected:isReady,
+    busy:isUploading || !!loadingExampleId, prompt:customPrompt,
+    hasImage:!!pendingImage || !!sentImagePreview});
+  const startUsesCustomDraft = !!pendingImage || (!hasPrompt && !hasImage && !!customPrompt);
+  const canStart = startUsesCustomDraft ? customStart.canStart :
+    isReady && hasPrompt && hasImage && !isGenerating && !isPaused && !loadingExampleId;
   const canPauseResume = isReady && (isGenerating || isPaused);
   const canReset = isReady;
 
   const startBlockerReason = useMemo(() => {
     if (canStart) return null;
+    if (startUsesCustomDraft) return customStart.reason;
     if (!isReady) return "Not connected.";
     if (isGenerating) return "Already generating — Reset to start over.";
     const missing: string[] = [];
@@ -1863,7 +1876,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
     if (!hasImage) missing.push("send a starting image");
     if (missing.length === 0) return null;
     return `Need to ${missing.join(" and ")}.`;
-  }, [canStart, isReady, isGenerating, hasPrompt, hasImage]);
+  }, [canStart, startUsesCustomDraft, customStart.reason, isReady, isGenerating, hasPrompt, hasImage]);
 
   // Lifecycle buttons set state from the command's correlated reply
   // rather than optimistically: `pause`/`resume`/`reset` resolve with
@@ -2240,29 +2253,16 @@ export function LingbotWorldController({ className }: { className?: string }) {
           : "";
         const customLoading = loadingExampleId === CUSTOM_SCENE_ID;
         const customIsActive = activeExampleId === CUSTOM_SCENE_ID;
-        const canApplyCustom =
-          isReady &&
-          !isUploading &&
-          !customLoading &&
-          customComposed.length > 0 &&
-          (!!pendingImage || !!sentImagePreview);
-        const applyBlockerReason = (() => {
-          if (!isReady) return "Not connected.";
-          if (isUploading || customLoading) return "Uploading…";
-          if (!customComposed)
-            return "Edit the custom prompt first (default base prose must not be empty).";
-          if (!pendingImage && !sentImagePreview)
-            return "Pick a starting image first.";
-          return undefined;
-        })();
+        const canApplyCustom = customStart.canStart;
+        const applyBlockerReason = customStart.reason ?? undefined;
         return (
           <div className="flex flex-col gap-3">
             <span className="text-xs font-mono uppercase tracking-widest text-primary">
               Custom scene
             </span>
             <p className="text-[10px] text-white/40 leading-snug">
-              Bring your own image, author a full layered prompt (base / camera
-              / movement / events), then apply.
+              选择图片，编辑提示词，然后点击 Start custom scene。
+              这一步会自动上传图片、提交提示词并开始生成。
             </p>
 
             {/* Image picker */}
@@ -2270,7 +2270,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/png,image/jpeg"
                 className="hidden"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
@@ -2297,6 +2297,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
                   <span className="font-mono text-[10px] text-amber-300/70 truncate max-w-[100px]">
                     {pendingImage.label}
                   </span>
+                  <span className="text-sm text-white/60">已选择，启动时上传</span>
                   <button
                     type="button"
                     onClick={clearPendingImage}
@@ -2364,10 +2365,10 @@ export function LingbotWorldController({ className }: { className?: string }) {
                 className="font-mono text-[10px]"
               >
                 {customLoading
-                  ? "Applying…"
+                  ? "Starting…"
                   : customIsActive
-                    ? "Re-apply custom scene"
-                    : "Apply custom scene"}
+                    ? "Restart custom scene"
+                    : "Start custom scene"}
               </Button>
               {customIsActive && (
                 <span className="font-mono text-[10px] text-amber-300/70">
@@ -2375,6 +2376,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
                 </span>
               )}
             </div>
+            {applyBlockerReason && <p className="text-sm text-white/60" role="status">{applyBlockerReason}</p>}
           </div>
         );
       })()}
@@ -2407,10 +2409,10 @@ export function LingbotWorldController({ className }: { className?: string }) {
           <Button
             size="sm"
             disabled={!canStart}
-            onClick={() => sendLifecycle("start")}
+            onClick={() => startUsesCustomDraft ? void applyCustomScene() : sendLifecycle("start")}
             title={startBlockerReason ?? undefined}
           >
-            Start
+            {startUsesCustomDraft ? 'Start custom scene' : 'Start'}
           </Button>
           <Button
             size="sm"
@@ -2422,6 +2424,7 @@ export function LingbotWorldController({ className }: { className?: string }) {
             Reset
           </Button>
         </div>
+        {startBlockerReason && <p className="text-sm text-white/60" role="status">{startBlockerReason}</p>}
       </div>
 
       {errorToast && (

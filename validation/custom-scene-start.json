@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "issue": "Selected custom image and authored prompt were drafts; lower Start required server acknowledgements and stayed disabled.",
+  "fix": "Both Start custom scene entry points upload the selected image, submit the composed prompt, and start; blocker reasons are visible.",
+  "tests": {"frontend_readiness": 3, "production_build_and_types": "passed"},
+  "actual_browser": {
+    "file_selected": "starry-lake.jpg (project AI-created reference)",
+    "custom_prompt_chars": 123,
+    "lower_start_button_enabled_before_upload": true,
+    "lower_start_clicked": true,
+    "server_image_preview_loaded": true,
+    "real_model_session": 11,
+    "seed_source": "upload",
+    "displayed_frame": 451,
+    "model_loads": 1,
+    "snapshot_playback_fps": 7.0,
+    "snapshot_generation_fps": 7.3
+  }
+}

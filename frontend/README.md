@@ -50,3 +50,23 @@ translation and jump/crouch remain learned video behavior, not game physics.
 The local transport implementation lives in lib/local-model.tsx and the Python
 command adapter in ../webdemo/reactor.py. Preserve same-origin checks, bounded
 queues, ownership, ACK credits and session IDs when extending them.
+
+## Custom scene start fix (2026-12-03)
+
+Selecting a file and editing the custom prompt creates a local draft. Previously
+the lower Start button required server acknowledgements, so it stayed disabled
+until the separate Apply custom scene action uploaded and started everything.
+Both Start custom scene buttons now submit that draft and start automatically.
+Missing connection/image/prompt and in-progress uploads have visible reasons.
+The post-upload preview uses the normalized server image, avoiding revocation
+of the temporary selected-file blob. Failed reset/prompt/start acknowledgements
+stop the sequence instead of optimistically marking generation as started.
+
+Regression checks (Node 24):
+
+    node --test --experimental-strip-types tests/custom-scene-status.test.ts
+
+Three tests passed, plus the production build/type checks. Actual browser
+validation selected a JPEG, edited Base prose, clicked the LOWER Start custom
+scene button, and reached real local-model warm-up. The resulting normalized
+image preview loaded successfully from /api/images rather than a revoked blob.

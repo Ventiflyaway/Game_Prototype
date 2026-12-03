@@ -52,3 +52,18 @@ AutoDL; production build/type checks; actual GPU video and consumed forward/
 camera-pose input; live T5/cross-attention refresh; warm-up and live pause/resume;
 local recording download and full FFmpeg decode (69 frames, 9.93 s); reconnect;
 saved edits after reload; Reset/Start with model_loads remaining 1.
+
+## Custom scene startup correction (2026-12-03)
+
+The agent reproduced the user report: selected-image/custom-prompt drafts made
+Apply custom scene available while the lower Start remained disabled because it
+only checked server-accepted conditions. Unified both entry points to upload,
+submit and start; added visible blocker reasons, acknowledgement failure checks,
+and a server-image preview that survives clearing the selected-file draft.
+Three new frontend readiness regression tests and the production/type build
+passed. A real browser file selection and lower-button start reached actual
+model warm-up with the custom upload. No model code or checkpoint was changed.
+
+Custom-start browser acceptance completed: session 11 generated actual frame
+451 from the custom upload, at a 7.0 playback / 7.3 model FPS snapshot with
+model_loads still 1. See validation/custom-scene-start.json.

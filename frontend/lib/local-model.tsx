@@ -3,7 +3,7 @@
 // No Reactor SDK, cloud session, API key, telemetry or paid endpoint is used.
 import React, {createContext, useContext, useEffect, useRef, useState} from 'react';
 
-export type FileRef = {image_id: string; width: number; height: number};
+export type FileRef = {image_id: string; width: number; height: number; preview_url:string};
 export type LingbotWorld2Message =
  | {type:'state'; has_prompt:boolean; has_image:boolean; running:boolean; started:boolean; paused:boolean; camera_pose_active:boolean}
  | {type:'conditions_ready'; has_prompt:boolean; has_image:boolean}
@@ -86,7 +86,7 @@ class LocalModel {
     this.notify();return result;
   };
   uploadFile=async(file:File):Promise<FileRef>=>{
-    const r=await fetch('/api/images',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw Error(data.detail||'Image upload failed');return{image_id:data.image_id,width:data.seed_size[0],height:data.seed_size[1]};
+    const r=await fetch('/api/images',{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw Error(data.detail||'Image upload failed');return{image_id:data.image_id,width:data.seed_size[0],height:data.seed_size[1],preview_url:data.url};
   };
   decode=async()=>{if(this.decoding)return;this.decoding=true;try{while(this.packets.length){const p=this.packets.shift()!;const epoch=this.epoch;const bitmap=await createImageBitmap(new Blob([p.jpeg],{type:'image/jpeg'}));if(epoch!==this.epoch||p.metadata.session!==this.session||!this.running){bitmap.close();continue;}if(this.frames.length>=32){this.frames.shift()!.bitmap.close();this.drops++;}this.frames.push({bitmap,metadata:p.metadata});}}catch(e){this.fail('decode',String(e));}finally{this.decoding=false;}};
   present=(now:number)=>{
