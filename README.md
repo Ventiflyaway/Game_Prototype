@@ -76,6 +76,21 @@ Verified on the same PRO 6000 server and Windows native client on 2026-12-09: up
 
 ## Architecture
 
+### Live image quality and original-frame inspection
+
+点击右上角 **Image quality / original frame** 打开画质面板。HUD 和面板显示模型输出尺寸、实际收到的视频尺寸、该帧的 JPEG 质量参数、窗口像素尺寸及视频接收带宽。JPEG 参数不是画面清晰度百分比；目标参数与已经收到的帧分别显示，网络积压时不会把新目标误报成当前画质。
+
+- **Smooth / Balanced / Native quality** 分别选择 `256 / JPEG 40`、`512 / JPEG 60`、`832 / JPEG 80`。也可直接选择宽度并调整 JPEG 40–95 的滑块，再点击 **Apply to live stream**。只有当前世界的控制客户端能应用设置；设置在之后编码的帧中生效，保持同一 session 和已加载模型。预设按钮只改变选择，需要点击 Apply。
+- **Live video at 1:1 pixels** 按收到的视频原生像素显示，取消后恢复适应窗口。它不会提高视频本身的分辨率。
+- **Compare model frame** 按需获取一帧模型原始 RGB 的无损 PNG，以及这同一帧在当前传输设置下产生的 JPEG。两张图的 session、frame ID 一致，带尺寸和 JPEG 参数。它是明确标注的静态对比图，背景视频继续运行。默认 Fit 放大到相同区域便于比较，也可以选择 100% / 200% 并滚动查看。
+- **Save original PNG...** 将左侧原始帧保存到本机选择的位置；保存的是 VAE 解码后、转成 8-bit RGB 的实际模型帧，不含 HUD，不经过传输缩小或 JPEG 压缩。客户端校验 RGB SHA-256 和尺寸。切换世界会清除旧对比，下载或解码中发生切换时会丢弃过期结果。
+
+Backend `FrameTransport` atomically snapshots width/quality for each encoded frame, tags its dimensions/revision and retains just one copied original plus its corresponding JPEG. Old-world encoders cannot repopulate the cache after Stop/Reset. `GET /api/frame?session=N` returns the pair without caching; PNG encoding runs in a CPU worker only on request, with one server capture at a time. Godot uses a threaded HTTP request and a separate CPU JSON/base64/image decoder, then creates textures on the main thread. Video remains on its existing bounded socket/JPEG worker. No model source, inference resolution or checkpoint is changed.
+
+Higher stream quality needs more network bandwidth and may reduce delivered video FPS or cause congestion on the SSH route. The default remains the tested low-bandwidth profile. An original-frame download also shares this route and may briefly lower delivered video FPS; it does not pause inference. If a quality acknowledgement times out, retry or select Smooth; after a disconnected socket use Reconnect and Start world. Quality settings last for the backend process; Start/Reset retains them and a server restart returns to its environment defaults.
+
+The repeatable GPU check is `godot --path godot --script res://tests/test_quality_live.gd -- --report=ABS_JSON --screenshot=ABS_COMPARISON_PNG --original=ABS_ORIGINAL_PNG` (append `--server=ws://.../ws` for a different tunnel). It requires real inference, exercises all three transport profiles and restoration, verifies unchanged world/model, fetches the same-frame comparison, validates lossless PNG saving, tests 1:1/zoom, and requires video to keep advancing afterward. Native rendering is needed for the comparison-window screenshot; headless mode checks protocol/images only.
+
 ```mermaid
 flowchart LR
     INPUT[Godot input / 30 Hz] --> WS[Localhost WebSocket via SSH]

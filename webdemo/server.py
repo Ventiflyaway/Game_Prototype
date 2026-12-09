@@ -9,7 +9,7 @@ import queue
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .engine import Engine, SCENES, UPSTREAM, DATA
@@ -29,6 +29,7 @@ def create_app(engine_factory=Engine, upload_root=None):
     async def lifespan(app):
         app.state.engine = engine_factory()
         app.state.owner = None
+        app.state.capture_lock = asyncio.Lock()
         app.state.uploads = UploadStore(upload_root or DATA / 'uploads')
         yield
         await asyncio.to_thread(app.state.engine.close)
@@ -52,6 +53,21 @@ def create_app(engine_factory=Engine, upload_root=None):
         return {'engine': app.state.engine.snapshot(), 'scenes': list(SCENES), 'protocol': 2,
                 'frontend': 'reactor-local' if (FRONTEND / 'index.html').is_file() else 'legacy',
                 'capabilities': {'live_prompt': True, 'camera_pose': True, 'pause': True, 'reactor_cloud': False}}
+
+    @app.get('/api/frame')
+    async def original_frame(request: Request, session: int):
+        if not same_origin(request.headers.get('origin'), request.headers.get('host')):
+            raise HTTPException(403, 'Use the local client')
+        if app.state.capture_lock.locked():
+            raise HTTPException(429, 'A frame capture is already in progress')
+        async with app.state.capture_lock:
+            try:
+                pair = await asyncio.to_thread(app.state.engine.transport.comparison, session)
+                return JSONResponse(pair, headers={'Cache-Control': 'no-store'})
+            except ValueError as exc:
+                raise HTTPException(409, str(exc)) from exc
+            except LookupError as exc:
+                raise HTTPException(404, str(exc)) from exc
 
     @app.post('/api/images')
     async def upload_image(request: Request):
@@ -152,6 +168,14 @@ def create_app(engine_factory=Engine, upload_root=None):
                             await send({'type': 'reply', 'request_id': request_id, 'command': name, 'result': result})
                         except (ValueError, TypeError, KeyError) as exc:
                             await send({'type': 'reply', 'request_id': request_id, 'command': name, 'error': str(exc)})
+                    elif kind == 'quality':
+                        try:
+                            if app.state.owner is not ws or message.get('session') != engine.session:
+                                raise ValueError('Start a world in this client before applying quality')
+                            settings = engine.set_quality(message.get('width'), message.get('jpeg_quality'), message.get('session'))
+                            await send({'type': 'quality', 'request_id': message.get('request_id'), **settings})
+                        except (ValueError, TypeError, KeyError) as exc:
+                            await send({'type': 'quality', 'request_id': message.get('request_id'), 'error': str(exc)})
                     elif kind == 'heartbeat':
                         if app.state.owner is ws and message.get('session') == engine.session:
                             engine.heartbeat()

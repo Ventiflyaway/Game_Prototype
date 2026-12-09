@@ -20,6 +20,9 @@ var _received := 0
 var _dropped := 0
 var _decode_errors := 0
 var _last_receive_ms := 0
+var _quality_reply: Dictionary = {}
+var _min_quality_revision := 0
+var _received_bytes := 0
 
 
 func start(url: String) -> Error:
@@ -55,6 +58,7 @@ func snapshot() -> Dictionary:
 		"buffer_depth": _frames.size(), "received": _received,
 		"dropped": _dropped, "decode_errors": _decode_errors,
 		"last_receive_ms": _last_receive_ms,
+		"quality_reply": _quality_reply.duplicate(), "received_bytes": _received_bytes,
 	}
 	_mutex.unlock()
 	return result
@@ -80,7 +84,7 @@ func _set_connection(state: String, detail: String = "") -> void:
 
 func _send(socket: WebSocketPeer, message: Dictionary, session: int) -> void:
 	var envelope := message.duplicate()
-	if envelope.get("type", "") in ["input", "heartbeat", "stop", "reset"]:
+	if envelope.get("type", "") in ["input", "heartbeat", "stop", "reset", "quality"]:
 		envelope["session"] = session
 	var result := socket.send_text(JSON.stringify(envelope))
 	if result != OK:
@@ -112,6 +116,11 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 				current_session = reported
 				_session = reported
 				_frames.clear()
+		"quality":
+			_quality_reply = message
+			if not message.has("error"):
+				_min_quality_revision = int(message.get("quality_revision", 0))
+				_frames.clear()
 		"warning":
 			_error = str(message.get("message", "Server warning"))
 	_mutex.unlock()
@@ -119,6 +128,9 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 
 
 func _binary(socket: WebSocketPeer, packet: PackedByteArray, session: int) -> void:
+	_mutex.lock()
+	_received_bytes += packet.size()
+	_mutex.unlock()
 	if packet.size() < 5 or packet.size() > MAX_PACKET_BYTES:
 		_set_connection("Error", "Invalid frame packet length")
 		return
@@ -136,6 +148,8 @@ func _binary(socket: WebSocketPeer, packet: PackedByteArray, session: int) -> vo
 	_send(socket, {"type": "ack", "session": metadata.get("session"), "frame_id": metadata.get("frame_id")}, session)
 	if int(metadata.get("session", -2)) != session:
 		return
+	if int(metadata.get("quality_revision", 0)) < _min_quality_revision:
+		return
 	var image := Image.new()
 	var decode_start := Time.get_ticks_usec()
 	var result := image.load_jpg_from_buffer(packet.slice(4 + length))
@@ -146,6 +160,8 @@ func _binary(socket: WebSocketPeer, packet: PackedByteArray, session: int) -> vo
 		_mutex.unlock()
 		return
 	metadata["client_decode_ms"] = (Time.get_ticks_usec() - decode_start) / 1000.0
+	metadata["received_width"] = image.get_width()
+	metadata["received_height"] = image.get_height()
 	metadata["client_receive_ms"] = Time.get_ticks_msec()
 	_mutex.lock()
 	while _frames.size() >= MAX_FRAMES:

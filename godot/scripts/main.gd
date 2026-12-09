@@ -23,6 +23,9 @@ var stop_button: Button
 var prompt_edit: LineEdit
 var seed_picker: HBoxContainer
 var image_arg := ""
+var quality_panel: Window
+var quality_summary: Label
+var live_native := false
 var held: Dictionary = {}
 var mouse_delta := Vector2.ZERO
 var captured := false
@@ -149,6 +152,22 @@ func _build_ui() -> void:
 	hud_box.add_child(_label("PIPELINE / LIVE TELEMETRY", 12, Color(0.55, 0.81, 0.8)))
 	hud = _label("Waiting for telemetry", 14)
 	hud_box.add_child(hud)
+	quality_summary = _label("Image sizes: waiting for video", 13)
+	hud_box.add_child(quality_summary)
+	quality_panel = Window.new()
+	quality_panel.set_script(preload("res://scripts/quality_panel.gd"))
+	add_child(quality_panel)
+	quality_panel.quality_requested.connect(func(width: int, quality: int, request_id: int):
+		stream.send_command({"type": "quality", "width": width, "jpeg_quality": quality, "request_id": request_id})
+	)
+	quality_panel.live_native_changed.connect(func(enabled: bool):
+		live_native = enabled
+		background.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED if enabled else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	)
+	hud_box.add_child(_button("Image quality / original frame", func():
+		_release_input()
+		quality_panel.popup_centered()
+	))
 	center_label = _label("Open the SSH tunnel, then start a world.\nOnly live model frames are displayed.", 21)
 	center_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	center_label.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -283,6 +302,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if quality_panel.visible: return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if cached_snapshot.get("server", {}).get("phase", "") == "streaming":
 			captured = true
@@ -333,6 +353,13 @@ func _process(delta: float) -> void:
 		window_process_intervals.clear()
 		if fps_rows.size() > 3600: fps_rows.pop_front()
 	_update_hud(server)
+	var display_size := Vector2(get_window().size)
+	quality_panel.observe(endpoint.text.strip_edges(), cached_snapshot, frame_metadata, display_size)
+	quality_summary.text = "Model      %d x %d\nReceived   %d x %d / JPEG %d\nWindow     %d x %d\nVideo receive  %.2f Mbps" % [int(server.get("model_width", server.get("width", 0))), int(server.get("model_height", server.get("height", 0))), int(frame_metadata.get("received_width", 0)), int(frame_metadata.get("received_height", 0)), int(frame_metadata.get("jpeg_quality", 0)), int(display_size.x), int(display_size.y), quality_panel.bandwidth_mbps]
+	# Cancel canvas stretch so 1:1 remains physical pixels after resizing the window.
+	var stretch := get_viewport().get_stretch_transform().get_scale()
+	background.pivot_offset = background.size * 0.5
+	background.scale = Vector2(1.0 / maxf(0.001, stretch.x), 1.0 / maxf(0.001, stretch.y)) if live_native else Vector2.ONE
 	reticle.visible = captured
 	if smoke: _smoke_tick()
 

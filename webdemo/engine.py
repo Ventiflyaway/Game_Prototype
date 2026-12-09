@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import gc
 import hashlib
-import io
 import json
 import logging
 import math
@@ -13,6 +12,8 @@ import struct
 import sys
 import threading
 import time
+
+from .quality import FrameTransport
 
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,8 +77,8 @@ class Engine:
     """One pipeline per process, one GPU generation owner, one active browser."""
     def __init__(self):
         self.frames = LatestFrames(16)
-        self.jpeg_quality = max(35, min(95, int(os.environ.get('JPEG_QUALITY', '60'))))
-        self.stream_width = max(160, min(832, int(os.environ.get('STREAM_WIDTH', '512'))))
+        self.transport = FrameTransport(max(160, min(832, int(os.environ.get('STREAM_WIDTH', '512')))),
+                                        max(35, min(95, int(os.environ.get('JPEG_QUALITY', '60')))))
         self.commands = queue.Queue(maxsize=1)
         self.lock = threading.RLock()
         self.shutdown = threading.Event()
@@ -106,7 +107,7 @@ class Engine:
         with self.lock:
             snapshot = dict(self.state, session=self.session, model_loads=self.model_loads,
                         server_buffer=self.frames.queue.qsize(), transport_dropped=self.frames.dropped,
-                        jpeg_quality=self.jpeg_quality,
+                        **self.transport.settings(),
                         paused=self.paused.is_set(), camera_pose_active=bool(self.controller_pose),
                         received_keys=self.received_keys if time.monotonic()-self.last_input < 1.5 else [],
                         input_seq=getattr(self.control, 'seq', 0))
@@ -138,6 +139,7 @@ class Engine:
         with self.lock:
             self.session += 1
             session = self.session
+            self.transport.clear(session)
             self.cancel.set()
             self.paused.clear()
             self.desired_prompt = prompt.strip()
@@ -154,6 +156,7 @@ class Engine:
     def stop(self):
         with self.lock:
             self.session += 1
+            self.transport.clear(self.session)
             self.cancel.set()
             self.paused.clear()
             self.controller_pose = []
@@ -164,6 +167,14 @@ class Engine:
             self.frames.clear()
             self.state = {'phase': 'idle', 'message': 'Stopped; model remains loaded', 'session': self.session}
             self._command(None)
+
+    def set_quality(self, width, quality, session):
+        with self.lock:
+            if session != self.session:
+                raise ValueError('World changed; apply quality again')
+            settings = self.transport.configure(width, quality)
+            self.frames.clear()
+            return settings
 
     def input(self, message):
         keys, dx, dy, seq = validate_controls(message)
@@ -309,17 +320,13 @@ class Engine:
                                 'model_width': width, 'model_height': height,
                                 'applied': applied,
                             }
-                            buffer = io.BytesIO()
-                            rgb = Image.fromarray(frame.rgb)
-                            if rgb.width > self.stream_width:
-                                stream_height = max(2, 2 * round(rgb.height * self.stream_width / rgb.width / 2))
-                                rgb = rgb.resize((self.stream_width, stream_height), Image.Resampling.BILINEAR)
-                            rgb.save(buffer, 'JPEG', quality=self.jpeg_quality)
+                            jpeg, metadata = self.transport.encode(Image.fromarray(frame.rgb), metadata)
                             if self.cancel.is_set() or session != self.session:
                                 break
-                            jpeg = buffer.getvalue()
-                            metadata['jpeg_bytes'] = len(jpeg)
-                            self.frames.put((session, frame.frame_id, pack_frame(metadata, jpeg)))
+                            with self.lock:
+                                if session != self.session or metadata['quality_revision'] != self.transport.settings()['quality_revision']:
+                                    continue
+                                self.frames.put((session, frame.frame_id, pack_frame(metadata, jpeg)))
                             if first_sent is None:
                                 first_sent = time.monotonic() - started
                             self._set(session, phase='streaming', message='Live model inference',
