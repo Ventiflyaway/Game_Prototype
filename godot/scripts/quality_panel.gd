@@ -161,7 +161,7 @@ func _preset(width: int, quality: int) -> void:
 	slider.value = quality
 
 
-func observe(url: String, snapshot: Dictionary, frame: Dictionary, display_size: Vector2) -> void:
+func observe(url: String, snapshot: Dictionary, frame: Dictionary, display_size: Vector2, playback_fps: float = 0.0) -> void:
 	var next_epoch := int(snapshot.get("session", -1))
 	if endpoint != url or epoch != next_epoch:
 		request.cancel_request()
@@ -198,6 +198,7 @@ func observe(url: String, snapshot: Dictionary, frame: Dictionary, display_size:
 		previous_bytes = count
 		byte_clock = now
 	telemetry.text = "Model %d x %d  |  Received %d x %d / JPEG %d  |  Window %d x %d\nTarget width %d / JPEG %d  |  Video receive %.2f Mbps (excludes comparison downloads)" % [int(server.get("model_width", server.get("width", 0))), int(server.get("model_height", server.get("height", 0))), int(frame.get("received_width", 0)), int(frame.get("received_height", 0)), int(frame.get("jpeg_quality", 0)), int(display_size.x), int(display_size.y), int(server.get("stream_width", 0)), int(server.get("jpeg_quality", 0)), bandwidth_mbps]
+	telemetry.text += "\nRender %.1f FPS  |  Video shown %.1f FPS  |  Generated %.1f FPS  |  Chunk %.0f ms / frame ready %.0f ms" % [Engine.get_frames_per_second(), playback_fps, float(server.get("generation_fps", 0.0)), float(server.get("chunk_ms", 0.0)), float(server.get("frame_ready_ms", 0.0))]
 
 
 func apply_quality() -> void:

@@ -53,6 +53,7 @@ var window_process_intervals: Array[float] = []
 var process_intervals: Array[float] = []
 var scene_arg := "lake"
 var server_arg := "ws://127.0.0.1:8765/ws"
+var connected_server_url := ""
 var smoke := false
 var smoke_duration := 150.0
 var smoke_live_start := -1
@@ -228,9 +229,10 @@ func _build_ui() -> void:
 
 func _connect_stream() -> void:
 	connect_started = Time.get_ticks_msec()
-	seed_picker.set_server(endpoint.text.strip_edges())
+	connected_server_url = endpoint.text.strip_edges()
+	seed_picker.set_server(connected_server_url)
 	stream = StreamClient.new()
-	var result: Error = stream.start(endpoint.text.strip_edges())
+	var result: Error = stream.start(connected_server_url)
 	if result != OK:
 		status_label.text = "Could not start stream thread: %s" % error_string(result)
 
@@ -354,7 +356,7 @@ func _process(delta: float) -> void:
 		if fps_rows.size() > 3600: fps_rows.pop_front()
 	_update_hud(server)
 	var display_size := Vector2(get_window().size)
-	quality_panel.observe(endpoint.text.strip_edges(), cached_snapshot, frame_metadata, display_size)
+	quality_panel.observe(connected_server_url, cached_snapshot, frame_metadata, display_size, playback_fps)
 	quality_summary.text = "Model      %d x %d\nReceived   %d x %d / JPEG %d\nWindow     %d x %d\nVideo receive  %.2f Mbps" % [int(server.get("model_width", server.get("width", 0))), int(server.get("model_height", server.get("height", 0))), int(frame_metadata.get("received_width", 0)), int(frame_metadata.get("received_height", 0)), int(frame_metadata.get("jpeg_quality", 0)), int(display_size.x), int(display_size.y), quality_panel.bandwidth_mbps]
 	# Cancel canvas stretch so 1:1 remains physical pixels after resizing the window.
 	var stretch := get_viewport().get_stretch_transform().get_scale()

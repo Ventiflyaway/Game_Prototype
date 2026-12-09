@@ -1,0 +1,200 @@
+{
+	"camera_after_panel": {
+		"api_pose": [],
+		"carried": {
+
+		},
+		"first": true,
+		"forward": 0.5,
+		"held": [
+			"KeyW"
+		],
+		"input_mode": "hold",
+		"latched_taps": [],
+		"onset": {
+			"idx": 0.0,
+			"idx_vis": 0.0,
+			"seq": 1024.0,
+			"slot": 0.0,
+			"slot_vis": 0.0
+		},
+		"onset_vis": null,
+		"pitch": 0.0188275598214173,
+		"reset": false,
+		"roll": 0.0,
+		"seq": 1038.0,
+		"slot_ms": 215.77411191538,
+		"slots": [
+			{
+				"forward": 0.5,
+				"pitch": 0.0,
+				"roll": 0.0,
+				"strafe": 0.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0115861906593337,
+				"roll": 0.0,
+				"strafe": 0.0,
+				"vertical": 0.0,
+				"yaw": 0.0231723813186674
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0347585719780011,
+				"roll": 0.0,
+				"strafe": 0.0,
+				"vertical": 0.0,
+				"yaw": 0.0695171439560023
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0289654766483343,
+				"roll": 0.0,
+				"strafe": 0.0,
+				"vertical": 0.0,
+				"yaw": 0.0579309532966686
+			}
+		],
+		"strafe": 0.0,
+		"t0_ms": 1796805043693.99,
+		"t_sampled_ms": 1796805044557.13,
+		"time_scale": 1.0,
+		"vertical": 0.0,
+		"yaw": 0.0376551196428346
+	},
+	"check": "godot-live-image-quality",
+	"comparison_metadata": {
+		"applied": {
+			"api_pose": [],
+			"carried": {
+
+			},
+			"first": false,
+			"forward": 0.0,
+			"held": [],
+			"input_mode": "hold",
+			"latched_taps": [],
+			"onset": null,
+			"onset_vis": null,
+			"pitch": 0.0,
+			"reset": false,
+			"roll": 0.0,
+			"seq": 569.0,
+			"slot_ms": 156.680676154792,
+			"slots": [
+				{
+					"forward": 0.0,
+					"pitch": 0.0,
+					"roll": 0.0,
+					"strafe": 0.0,
+					"vertical": 0.0,
+					"yaw": 0.0
+				},
+				{
+					"forward": 0.0,
+					"pitch": 0.0,
+					"roll": 0.0,
+					"strafe": 0.0,
+					"vertical": 0.0,
+					"yaw": 0.0
+				},
+				{
+					"forward": 0.0,
+					"pitch": 0.0,
+					"roll": 0.0,
+					"strafe": 0.0,
+					"vertical": 0.0,
+					"yaw": 0.0
+				},
+				{
+					"forward": 0.0,
+					"pitch": 0.0,
+					"roll": 0.0,
+					"strafe": 0.0,
+					"vertical": 0.0,
+					"yaw": 0.0
+				}
+			],
+			"strafe": 0.0,
+			"t0_ms": 1796805027546.99,
+			"t_sampled_ms": 1796805028173.73,
+			"time_scale": 1.0,
+			"vertical": 0.0,
+			"yaw": 0.0
+		},
+		"chunk": 24.0,
+		"chunk_ms": 626.690348610282,
+		"encoded_width": 256.0,
+		"frame_id": 389.0,
+		"frame_ready_ms": 529.057247564197,
+		"generation_fps": 25.5309500704468,
+		"gpu_allocated_gib": 10.0933775901794,
+		"gpu_peak_allocated_gib": 14.4687571525574,
+		"gpu_reserved_gib": 67.59375,
+		"index": 5.0,
+		"jpeg_bytes": 3589.0,
+		"jpeg_quality": 40.0,
+		"model_height": 464.0,
+		"model_width": 832.0,
+		"original_height": 464.0,
+		"original_rgb_sha256": "226c35fc26d5c62751efc268c608c07952a27532dd622ebff8b67611384db909",
+		"original_width": 832.0,
+		"quality_revision": 19.0,
+		"rollout": 1.0,
+		"session": 10.0,
+		"source_dropped_groups": 0.0,
+		"stream_height": 142.0,
+		"stream_width": 256.0
+	},
+	"decode_errors": 0,
+	"failure": "",
+	"first_frame_seconds": 8.72,
+	"headless": false,
+	"model_loads": 1,
+	"presented_frames": 105,
+	"process_p95_ms": 16.6666666666667,
+	"profiles": [
+		{
+			"first_matching_frame_ms": 717,
+			"five_frames_received_ms": 984,
+			"jpeg_quality": 40,
+			"quality_revision": 16.0,
+			"received_height": 142,
+			"session": 10,
+			"width": 256
+		},
+		{
+			"first_matching_frame_ms": 599,
+			"five_frames_received_ms": 2018,
+			"jpeg_quality": 60,
+			"quality_revision": 17.0,
+			"received_height": 286,
+			"session": 10,
+			"width": 512
+		},
+		{
+			"first_matching_frame_ms": 1549,
+			"five_frames_received_ms": 5115,
+			"jpeg_quality": 80,
+			"quality_revision": 18.0,
+			"received_height": 464,
+			"session": 10,
+			"width": 832
+		},
+		{
+			"first_matching_frame_ms": 2351,
+			"five_frames_received_ms": 2584,
+			"jpeg_quality": 40,
+			"quality_revision": 19.0,
+			"received_height": 142,
+			"session": 10,
+			"width": 256
+		}
+	],
+	"render_fps_at_finish": 60.0,
+	"session": 10,
+	"success": true
+}

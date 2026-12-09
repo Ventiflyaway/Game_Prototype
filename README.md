@@ -91,6 +91,10 @@ Higher stream quality needs more network bandwidth and may reduce delivered vide
 
 The repeatable GPU check is `godot --path godot --script res://tests/test_quality_live.gd -- --report=ABS_JSON --screenshot=ABS_COMPARISON_PNG --original=ABS_ORIGINAL_PNG` (append `--server=ws://.../ws` for a different tunnel). It requires real inference, exercises all three transport profiles and restoration, verifies unchanged world/model, fetches the same-frame comparison, validates lossless PNG saving, tests 1:1/zoom, and requires video to keep advancing afterward. Native rendering is needed for the comparison-window screenshot; headless mode checks protocol/images only.
 
+Validated on the PRO 6000 and native Windows Godot client on 2026-12-09: received **256×142 / JPEG 40**, **512×286 / JPEG 60**, **832×464 / JPEG 80**, then restored 256×142 within one world session with one model load. The original 832×464 PNG matched its RGB SHA-256, saved losslessly, and was paired with the same frame's 256×142 JPEG. Closing the panel and clicking the world restored WASD/mouse input, verified in actual model conditioning. Render FPS at completion was 60, process p95 about 16.67 ms, and JPEG decode errors were zero. These are short functional profile checks, not sustained high-quality WAN throughput benchmarks; a comparison download briefly reduced video delivery while the UI kept rendering.
+
+Evidence: [raw report](validation/pro6000-godot-quality.json), [comparison screenshot](validation/pro6000-godot-quality.png), [HUD screenshot](validation/pro6000-godot-quality-hud.png), [actual original PNG](validation/pro6000-godot-quality-original.png). The automated check uses the game callbacks and Godot input events; it does not claim manual native-dialog testing. It closes its own world afterward. The panel is embedded in the game window; opening it releases held controls, and closing it lets the player click the world to recapture the camera.
+
 ```mermaid
 flowchart LR
     INPUT[Godot input / 30 Hz] --> WS[Localhost WebSocket via SSH]
@@ -204,9 +208,10 @@ Run CPU protocol/lifecycle checks:
 source scripts/env.sh
 "$LINGBOT_DATA_ROOT/.venv/bin/python" -m pytest -q tests
 godot --headless --path godot --script res://tests/test_stream.gd
+godot --headless --path godot --script res://tests/test_seed_picker.gd
 ```
 
-On Windows, set `$env:PYTHONUTF8='1'` in PowerShell before running `python -m pytest -q tests`, so both parent and subprocess tracebacks in Unicode checkout paths decode consistently. Godot's 12 checks exercise envelope bounds, reset/stop invalidation, delayed-status rejection, bounded command queues, backlog trimming and thread shutdown; they do not supply demo/model video.
+On Windows, set `$env:PYTHONUTF8='1'` in PowerShell before running `python -m pytest -q tests`, so both parent and subprocess tracebacks in Unicode checkout paths decode consistently. Current checks: **41 Python tests** on Windows/Linux; **14 Godot protocol/lifecycle checks** plus **12 image-picker checks**. They exercise envelope bounds, reset/stop invalidation, delayed-status rejection, bounded queues, quality replies, thread shutdown and upload readiness; they do not supply demo/model video. The baseline table above retains the original milestone's counts.
 
 For a reproducible real-model client soak test, start the backend and tunnel first, then run the actual game with:
 
