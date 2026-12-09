@@ -110,7 +110,7 @@ def create_app(engine_factory=Engine, upload_root=None):
                     await asyncio.sleep(.2)
                 while len(pending) >= 4:
                     credit.clear()
-                    await asyncio.wait_for(credit.wait(), timeout=10)
+                    await asyncio.wait_for(credit.wait(), timeout=30)
                 if app.state.owner is ws:
                     try:
                         session, frame_id, packet = await asyncio.to_thread(engine.frames.queue.get, True, .2)

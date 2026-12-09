@@ -1,0 +1,16 @@
+[2026-12-09 12:44:59,450] INFO: Generation job args: Namespace(preset='fast', bench=False, bench_e2e=True, trials=1, warmup=0, task='i2v-1.3B', size='480*832', frame_num=157, chunk_size=4, ckpt_dir='/root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast', assets_dir='/root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-14b-causal-fast', offload_model=False, t5_cpu=True, decoder_gpu=None, ulysses_size=1, dit_fsdp=False, t5_fsdp=False, save_file='/root/autodl-tmp/lingbot-demo/recordings/benchmark.mp4', save_dir='output', prompt='A serene lakeside scene with a lone tree standing in calm water, surrounded by distant snow-capped mountains under a bright blue sky with drifting white clouds — gentle ripples reflect the tree and sky, creating a tranquil, meditative atmosphere.', image='examples/03/image.jpg', action_path='examples/03', base_seed=42, sample_shift=5.0, local_attn_size=18, sink_size=6, max_attention_size=None)
+[2026-12-09 12:44:59,673] INFO: loading /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-14b-causal-fast/Wan2.1_VAE.pth
+[2026-12-09 12:45:00,409] INFO: Fused decoder on cuda:0 (compile=max-autotune-no-cudagraphs)
+[2026-12-09 12:45:00,409] INFO: Loading WanModelFast from /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast
+[2026-12-09 12:45:00,409] INFO: config.json not found in /root/autodl-tmp/lingbot-demo/models/lingbot-world-v2-1.3b-causal-fast; building WanModelFast from the task config and loading safetensors weights.
+There are modules in WanModelFast that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[2026-12-09 12:45:02,469] INFO: FP8 rowwise enabled on 420 of 420 Linear layers
+[2026-12-09 12:45:02,469] INFO: Inductor: multi_kernel=1, coordinate_descent_tuning, realize_reads_threshold=8
+[2026-12-09 12:45:03,328] INFO: torch.compile enabled (mode=1)
+[2026-12-09 12:45:03,509] INFO: Generating video ...
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [01:08<10:14, 68.32s/it] 20%|██        | 2/10 [01:15<04:17, 32.15s/it] 30%|███       | 3/10 [01:15<02:04, 17.78s/it] 40%|████      | 4/10 [01:16<01:06, 11.06s/it] 50%|█████     | 5/10 [01:26<00:53, 10.73s/it] 60%|██████    | 6/10 [01:27<00:29,  7.36s/it] 70%|███████   | 7/10 [01:28<00:15,  5.22s/it] 80%|████████  | 8/10 [01:29<00:07,  3.81s/it] 90%|█████████ | 9/10 [01:30<00:02,  2.88s/it]100%|██████████| 10/10 [01:30<00:00,  2.25s/it]100%|██████████| 10/10 [01:30<00:00,  9.08s/it]
+[2026-12-09 12:46:40,656] INFO: Saving generated video to /root/autodl-tmp/lingbot-demo/recordings/benchmark.mp4
+BENCH_E2E trial 1: 19.54 FPS (interval p50 819.0 ms, p95 820.5, p99 820.7; 5 steady chunks), first frame 74434 ms
+BENCH_E2E preset=fast gpus=1 832x464, 1 rollout: 19.54 FPS, 7.54 MPPS, interval p95 820.5 ms, first frame 74434 ms (cold: includes compile)
+[2026-12-09 12:46:42,892] INFO: Finished.
+{"check": "upstream-offline", "wall_seconds": 105.87328192032874, "peak_allocated_bytes": 16016346624, "peak_reserved_bytes": 34038874112}

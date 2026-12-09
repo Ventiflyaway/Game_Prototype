@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import queue
 import struct
+import sys
 import threading
 import time
 
@@ -103,12 +104,20 @@ class Engine:
 
     def snapshot(self):
         with self.lock:
-            return dict(self.state, session=self.session, model_loads=self.model_loads,
+            snapshot = dict(self.state, session=self.session, model_loads=self.model_loads,
                         server_buffer=self.frames.queue.qsize(), transport_dropped=self.frames.dropped,
                         jpeg_quality=self.jpeg_quality,
                         paused=self.paused.is_set(), camera_pose_active=bool(self.controller_pose),
                         received_keys=self.received_keys if time.monotonic()-self.last_input < 1.5 else [],
                         input_seq=getattr(self.control, 'seq', 0))
+            # Keep memory truthful during load/warm-up and after Stop retains the model.
+            # Reading counters must not import torch or initialize CUDA on idle health checks.
+            cuda = getattr(sys.modules.get('torch'), 'cuda', None)
+            if cuda and getattr(cuda, 'is_initialized', lambda: False)():
+                snapshot.update(gpu_allocated_gib=cuda.memory_allocated() / 1024**3,
+                                gpu_reserved_gib=cuda.memory_reserved() / 1024**3,
+                                gpu_peak_allocated_gib=cuda.max_memory_allocated() / 1024**3)
+            return snapshot
 
     def _command(self, command):
         while True:

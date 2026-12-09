@@ -1,6 +1,6 @@
 # Project rules
 
-Build only the minimum interactive LingBot-World browser demo at this milestone.
+Build the minimum interactive LingBot-World frontend requested for the current milestone (browser or Godot).
 Keep the upstream model as a pinned submodule; put integration code outside it.
 Never replace live model inference with a replay or a synthetic frame source.
 Run a real offline MP4 and upstream headless interaction before frontend integration.

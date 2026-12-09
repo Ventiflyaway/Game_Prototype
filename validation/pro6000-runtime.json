@@ -1,0 +1,46 @@
+{
+  "check": "target-runtime",
+  "date": "2026-12-09",
+  "python": "3.12.3",
+  "platform": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+  "os_release": {
+    "NAME": "Ubuntu",
+    "ID": "ubuntu",
+    "PRETTY_NAME": "Ubuntu 22.04.5 LTS",
+    "VERSION_ID": "22.04",
+    "VERSION": "22.04.5 LTS (Jammy Jellyfish)",
+    "VERSION_CODENAME": "jammy",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "jammy"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "device_memory_bytes": 101975851008,
+  "cuda_runtime": "12.8",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "diffusers": "0.39.0",
+    "transformers": "4.51.3",
+    "tokenizers": "0.21.4",
+    "torchao": "0.13.0",
+    "sageattention": "2.2.0",
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "uvicorn": "0.55.0",
+    "websockets": "17.4",
+    "pillow": "11.3.0",
+    "numpy": "1.26.4"
+  },
+  "flash_attention_installed": false,
+  "cpu_quota": "2500000 100000",
+  "memory_limit_bytes": 128849018880,
+  "upstream_commit": "89e8b7f66aa835100aac2a7c96d1397021accd22"
+}

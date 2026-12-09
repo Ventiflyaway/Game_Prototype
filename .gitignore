@@ -18,6 +18,8 @@ __pycache__/
 .env
 *.pem
 *.key
+.godot/
+*.tmp
 !validation/*.json
 
 # Frontend build inputs remain tracked; generated bundles are deployed separately.

@@ -1,0 +1,15 @@
+Verified model-00001-of-00006.safetensors
+Verified model-00002-of-00006.safetensors
+Verified model-00003-of-00006.safetensors
+Verified model-00004-of-00006.safetensors
+Verified model-00005-of-00006.safetensors
+Verified model-00006-of-00006.safetensors
+Verified model.safetensors.index.json
+Verified Wan2.1_VAE.pth
+Verified config.json
+Verified google/umt5-xxl/special_tokens_map.json
+Verified google/umt5-xxl/spiece.model
+Verified google/umt5-xxl/tokenizer.json
+Verified google/umt5-xxl/tokenizer_config.json
+Verified models_t5_umt5-xxl-enc-bf16.pth
+WEIGHTS_READY

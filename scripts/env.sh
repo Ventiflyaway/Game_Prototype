@@ -17,6 +17,10 @@ export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8}
 export MKL_NUM_THREADS=${MKL_NUM_THREADS:-8}
 export MAX_JOBS=${MAX_JOBS:-4}
 export EXT_PARALLEL=${EXT_PARALLEL:-1}
-export TORCH_CUDA_ARCH_LIST=8.9
+if [[ -z ${TORCH_CUDA_ARCH_LIST:-} ]]; then
+  # Respect an explicit override; otherwise target the actual visible GPU.
+  TORCH_CUDA_ARCH_LIST=$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -n 1 | tr -d ' ')
+  export TORCH_CUDA_ARCH_LIST
+fi
 export PYTHONPATH=$PROJECT_ROOT:$LINGBOT_UPSTREAM${PYTHONPATH:+:$PYTHONPATH}
 mkdir -p "$LINGBOT_DATA_ROOT"/{cache,logs,recordings}

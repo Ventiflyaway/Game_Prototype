@@ -1,0 +1,18 @@
+[
+  {
+    "repo": "kernels/attention-wheels",
+    "revision": "v0.1.0",
+    "file": "sageattention-2.2.0-cp312-cp312-linux_x86_64.whl",
+    "url": "https://github.com/kaarelkaarelson/lingbot-world-v2-realtime/releases/download/v0.1.0/sageattention-2.2.0-cp312-cp312-linux_x86_64.whl",
+    "size": 14583285,
+    "sha256": "bda441a202ddbbd473adf3f3277fdc7c34cc35e151dccfca4a1ffa3d04071b9e"
+  },
+  {
+    "repo": "kernels/attention-wheels",
+    "revision": "v0.1.0",
+    "file": "flash_attn-2.8.3.post1-cp312-cp312-linux_x86_64.whl",
+    "url": "https://github.com/kaarelkaarelson/lingbot-world-v2-realtime/releases/download/v0.1.0/flash_attn-2.8.3.post1-cp312-cp312-linux_x86_64.whl",
+    "size": 256040449,
+    "sha256": "9a08775a6be3358e3b691ed97f7cb90ad4e9eb6a912e8bce680c2edb7cf3d86e"
+  }
+]

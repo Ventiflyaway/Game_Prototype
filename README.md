@@ -1,142 +1,207 @@
-# LingBot-World browser demo
+# Godot + LingBot-World playable pipeline prototype
 
-Control a real LingBot-World 2.0 environment from a browser. The model runs on an AutoDL RTX 4090. This branch adapts the Apache-2.0 Reactor Next.js/React frontend to our local FastAPI/WebSocket backend; it uses no Reactor API key or hosted inference. A static export is served on the same localhost SSH tunnel.
+A native **Godot 4** exploration client over real **LingBot-World 2.0 1.3B causal-fast** inference. WASD and mouse look condition the model's camera; generated frames form the background under an independent Godot HUD. This is the engine/neural-rendering milestone for the planned 2.5D puzzle game. VLM, NPCs, dialogue, puzzles, collision and 3D reconstruction are deliberately outside this milestone.
 
-This milestone is the minimum interactive demo for CSC4140. It covers deployment, original-engine validation, camera controls and asynchronous playback. Game objectives, combat, NPCs, reconstruction and final course submission artifacts belong to later milestones.
+Branch: `prototype/godot-lingbot`. The existing Python model owner, camera adapter and WebSocket service are reused. The unchanged engine is pinned as the `upstream` submodule at `89e8b7f66aa835100aac2a7c96d1397021accd22`. The previous browser client remains available; its historical RTX 4090 measurements and instructions are in [BROWSER_DEMO.md](BROWSER_DEMO.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
-## Reactor frontend branch
+## Run the deployed prototype
 
-See [FRONTEND_COMPARISON.md](FRONTEND_COMPARISON.md) for the feature comparison
-and [frontend/README.md](frontend/README.md) for source attribution and build
-instructions. Build once with `powershell -File scripts/build_frontend.ps1`
-(Windows), or `npm ci --legacy-peer-deps && npm run build` inside `frontend`
-and copy `out/` contents to `webdemo/reactor-static/` (Linux).
-
-Open http://127.0.0.1:8765, select Connect and click a scene card. The default
-page now uses the adapted Reactor controller. `/legacy` retains the old page.
-Q/E rolls in the new UI; Space jumps and C crouches. Advanced opens the prompt
-inspector, rotation/mouse controls and next-Start seed. Scene pencil buttons
-open the layered prompt editor. Pause/Resume keeps the current generated world.
-Record clip captures the NEXT ten seconds locally (WebM/MP4 by browser).
-
-Live prompt edits refresh actual model text cross-attention at chunk boundaries.
-Previously unseen text takes CPU T5 encoding time and may stall video; it does
-not load a new video model. Attention-window/KV reset options are disabled on
-this backend. Finite rollouts, model quality and transport resolution are unchanged.
-Automatic text-to-image initialization is not implemented.
-
-The benchmark and original-browser evidence below describe the initial legacy
-milestone. New frontend acceptance is recorded separately in DEPLOYMENT.md.
-
-## Measured on the target GPU
-
-| Check | Actual result |
-| --- | --- |
-| Original generated MP4 | 45 frames, 832×464, playable H.264/yuv420p |
-| Stable original inference | **7.23 FPS**, 2,214.3 ms median frame-ready chunk interval |
-| Benchmark sample | 10 chunks; last 5 used for steady-state statistics |
-| Original headless interaction | 20 s after warm-up; 148 presented frames; 8 taps, zero lost |
-| Original key-to-visible-frame delay | 2,548 ms median, 3 measured onsets |
-| Initial short-clip cold run | 488.489 s including first compilation |
-| Benchmark peak PyTorch allocation | 14.92 GiB; peak reserved allocator memory 22.89 GiB |
-
-These are local measurements, not the upstream RTX 5090 numbers. Browser delivery and rendering are measured separately in the live HUD. Browser end-to-end validation is recorded in [DEPLOYMENT.md](DEPLOYMENT.md).
-
-## Open the deployed demo
-
-The server binds to **127.0.0.1:8765**. In VSCode Remote SSH, forward port **8765** in the Ports panel. Or leave this Windows PowerShell command running:
-
-```powershell
-ssh -N -L 127.0.0.1:8765:127.0.0.1:8765 -p SSH_PORT USER@SSH_HOST
-```
-
-Replace `SSH_PORT` and `USER@SSH_HOST` with your instance's SSH details. Open [http://127.0.0.1:8765](http://127.0.0.1:8765), choose a scene, optionally enter a prompt and click **Start world**. Enter the SSH password interactively. The first Start loads and warms the model and can take about two minutes even with compiled files cached; progress stays visible.
-
-| Control | Action |
-| --- | --- |
-| WASD | Move |
-| Arrow keys or drag the view | Rotate the camera |
-| Q / E | Down / up |
-| Shift | Sprint |
-| Start world | Start a scene with the current prompt |
-| Reset | Return to the last Start's image and prompt, reusing the loaded model |
-| Stop / close the page | Stop generation; the process retains its loaded model |
-
-Click the view before using keyboard controls. Controls take effect at the next inference chunk and then pass through playback buffering. One browser owns the GPU session at a time; close the other demo tab before connecting from a new browser.
-
-## Start the existing AutoDL deployment
-
-After stopping any previous server process:
+On the remote GPU server:
 
 ```bash
-cd /root/autodl-tmp/lingbot-demo
-export LINGBOT_DATA_ROOT="$PWD"
+cd /root/autodl-tmp/lingbot-demo/project
+export LINGBOT_DATA_ROOT=/root/autodl-tmp/lingbot-demo
+export CUDA_HOME=/usr/local/cuda-12.8
+export STREAM_WIDTH=256 JPEG_QUALITY=40  # tested SSH/WAN profile
 bash scripts/start_demo.sh
 ```
 
-Keep the terminal open, use `tmux`, or launch with `nohup bash scripts/start_demo.sh > logs/server.log 2>&1 &`. The data disk retains the venv, models and compiler caches. Stop the service with Ctrl+C in its foreground terminal, or send SIGTERM to its own PID for a background process.
+Use one server process (`--workers 1`), optionally inside `tmux`. If a server is already listening on 8765, reuse it. All network services bind to loopback. In a separate terminal on your local computer, keep this SSH tunnel running:
 
-## Reproduce on Linux or WSL2
+```powershell
+ssh -N -o ServerAliveInterval=20 -o ServerAliveCountMax=3 -L 127.0.0.1:8765:127.0.0.1:8765 -p 26158 root@connect.westb.seetacloud.com
+```
 
-Use Python 3.12, an RTX 4090/sm_89, a working NVIDIA driver and a CUDA 12.8 toolkit. Allow about 40 GiB free for a fresh environment, model weights and build caches. The model assets alone occupy 18.7 GB.
+Enter the SSH password interactively. For later instances, replace host and port. Passwords are not part of any launch script. [Health status](http://127.0.0.1:8765/api/health) is available while the tunnel is running.
+
+Install the standard **Godot 4.6.1** build (no .NET or plugins required) from the [official release](https://github.com/godotengine/godot-builds/releases/tag/4.6.1-stable). Clone this branch locally; a Godot-only client does not require the model weights, CUDA, Python or the submodule:
+
+```powershell
+git clone --branch prototype/godot-lingbot https://github.com/Ventiflyaway/Game_Prototype.git
+cd Game_Prototype
+powershell -ExecutionPolicy Bypass -File scripts/start_godot.ps1 -Godot 'C:\Tools\Godot_v4.6.1-stable_win64.exe'
+```
+
+Alternatively, import `godot/project.godot` in the Godot Project Manager and press F6/F5, or run:
+
+```powershell
+& 'C:\Tools\Godot_v4.6.1-stable_win64.exe' --path .\godot
+```
+
+On Linux/macOS: `GODOT=/path/to/godot bash scripts/start_godot.sh`. Override the tunnel endpoint with `-ServerUrl ws://127.0.0.1:LOCAL_PORT/ws` on Windows or `SERVER_URL=...` on Linux/macOS. In the client select a scene, optionally enter a prompt and click **Start world**. Loading, compilation and warm-up are shown without blocking the interface. Click the world after frames appear to capture the mouse.
+
+| Control | Action |
+| --- | --- |
+| WASD | Camera forward/back/strafe |
+| Mouse | Yaw and pitch while captured |
+| Q / E | Move down / up |
+| Shift | Sprint conditioning |
+| Esc / loss of focus | Release mouse and held inputs |
+| Start world | Start selected scene with the current prompt |
+| Reset | Restart the last scene/prompt with the same loaded pipeline |
+| Stop | Cancel generation; retain the loaded model |
+| Reconnect | Join the old client thread and reconnect to the endpoint |
+
+One client owns the active generation session. Starting a world in another Godot/browser client transfers ownership. Closing the owning client stops generation. Closing a different idle client does not. The old browser at [localhost](http://127.0.0.1:8765/legacy) remains useful for diagnostics.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    INPUT[Godot input / 30 Hz] --> WS[Localhost WebSocket via SSH]
+    WS --> CTRL[ResponsiveInputState / SE3 poses]
+    CTRL --> MODEL[One warm LingBot pipeline on GPU]
+    MODEL --> RGB[Bounded upstream RGB queue]
+    RGB --> JPEG[Separate CPU JPEG producer]
+    JPEG --> SERVER[16 packet queue / 4 receipt credits]
+    SERVER --> WORKER[Godot worker: socket + JPEG decode]
+    WORKER --> BUFFER[12 frame mutex-protected buffer]
+    BUFFER --> MAIN[Godot main thread: ImageTexture + HUD]
+```
+
+`webdemo/engine.py` serializes model loading, generation, cancellation and reset. Its model owner waits for the upstream GPU and host-copy threads to exit before replacing pipeline hooks. CPU text encoding stays on the CPU; the model is loaded only once per server process. A dedicated producer resizes and JPEG-encodes actual model RGB, independently of network I/O.
+
+`godot/scripts/stream_client.gd` owns `WebSocketPeer` exclusively on a worker thread. It polls the socket, validates frame envelopes, acknowledges receipt and decodes JPEG into CPU `Image` objects. Short mutex sections transfer commands, status and decoded frames. The worker never accesses the scene tree or GPU textures. The main thread uploads an image to a reused `ImageTexture`; `Control` nodes and input processing remain independent of inference. See Godot's [WebSocketPeer API](https://docs.godotengine.org/en/stable/classes/class_websocketpeer.html) and [thread safety guidance](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html).
+
+Queues have fixed limits: upstream RGB capacity is two chunks, Python transport is 16 packets, network credit is four unacknowledged frames, Godot decoded storage is 12 images and outbound input/action storage is 32 messages. On presentation a burst above eight images is trimmed to eight, keeping the newest data. The display rate tracks measured generation throughput (2–16 unique frames/s, with a small backlog catch-up). A gap holds the last real frame while Godot continues its normal rendering/input loop. No replay, placeholder generator, fabricated frame source, frame interpolation or inferred geometry is used. Session changes clear decoded old-world frames.
+
+The engine's default network stream is **512×286 JPEG quality 60** for the lake seed. The tested SSH/WAN deployment uses **256×142 JPEG quality 40** to avoid congestion on this particular connection; inference remains at its native **832×464**. Aspect ratio depends on the seed image. Set `STREAM_WIDTH=512 JPEG_QUALITY=60` or `STREAM_WIDTH=832 JPEG_QUALITY=80` before launching the backend on a faster link. This changes CPU transport encoding, not model inference resolution. TCP no-delay is enabled in the native client, its internal socket queues are bounded at 64 packets, and application receipt credits tolerate up to 30 seconds of temporary congestion.
+
+### Camera conditioning and protocol
+
+Godot sends physical key states and accumulated relative mouse pixels at approximately 30 Hz, with immediate key-transition messages. Empty input is sent on focus loss/Esc. The server also releases input after a 1.5 s heartbeat gap. Short WASD taps are retained by the existing `ResponsiveInputState` adapter.
+
+Inputs are sampled at each inference chunk boundary into four latent slots. WASD maps to forward/strafe, Q/E to elevation. Walking is scaled by 0.5 and Shift by 1.0; diagonal translation is bounded. Mouse X adds yaw and mouse Y subtracts pitch, normalized by `1200 × slot_wall_seconds`; axes are clamped to [-1,1]. The upstream `CameraMotionPlanner` integrates framewise relative OpenCV camera transforms in SE(3), one pose per four decoded video frames, using 45 degrees/s at a full rotation axis and a nominal 0.25 s latent interval. OpenCV translation is `(strafe, -vertical, forward)`. The first latent of a rollout is the identity anchor. Seed intrinsics are reused. Translation is a learned normalized motion command, not a calibrated number of world metres.
+
+The existing `/ws` protocol uses JSON text messages (`hello`, `start`, `session`, `input`, `status`, `ack`, `reset`, `stop`) plus binary frames:
+
+```text
+4-byte unsigned big-endian JSON length | UTF-8 JSON metadata | JPEG bytes
+```
+
+Metadata includes session, frame/chunk/rollout IDs, the actual consumed control axes, chunk timing, GPU memory and model dimensions. Receipt acknowledgements release network credits independently of rendering. Session IDs reject obsolete frames and inputs. The service also serves `/api/health`. Future gameplay systems can connect the main scene's `frame_presented(metadata)` and `session_changed(epoch)` signals or add scene-tree foreground layers without entering the inference thread; they are not implemented here.
+
+## Fresh server setup
+
+Validated stack: Linux x86_64, Python 3.12, PyTorch 2.8.0/cu128, torchvision 0.23.0, CUDA toolkit 12.8, SageAttention 2.2.0, plus pinned Python dependencies in `requirements.txt` and `upstream/requirements.txt`. Cross-attention uses the supported PyTorch SDPA fallback. FlashAttention 2.8.3.post1 is optional (`INSTALL_FLASH_ATTN=1 bash scripts/build_attention.sh` on Blackwell). Godot 4.6.1 runs on the local client. No server display or local GPU inference is required.
 
 ```bash
-git clone --recurse-submodules https://github.com/Ventiflyaway/Game_Prototype.git
+git clone --branch prototype/godot-lingbot --recurse-submodules https://github.com/Ventiflyaway/Game_Prototype.git
 cd Game_Prototype
-export LINGBOT_DATA_ROOT=/path/on/data-disk/lingbot-demo
+export LINGBOT_DATA_ROOT=/root/autodl-tmp/lingbot-demo
 export CUDA_HOME=/usr/local/cuda-12.8
-export PYTHON=python3.12
+export PYTHON=/root/miniconda3/bin/python  # or another compatible Python 3.12
 bash scripts/inspect_env.sh
 bash scripts/setup_env.sh
 bash scripts/build_attention.sh
 source scripts/env.sh
-"$LINGBOT_DATA_ROOT/.venv/bin/python" scripts/download_models.py
+"$LINGBOT_DATA_ROOT/.venv/bin/python" scripts/download_ranges.py --modelscope --workers 16
 bash scripts/validate_baseline.sh
 bash scripts/start_demo.sh
 ```
 
-The setup reuses compatible preinstalled PyTorch or installs torch 2.8.0/cu128 and torchvision 0.23.0 **inside the data-disk venv**. It does not replace the system driver, CUDA or global Python packages. [DEPLOYMENT.md](DEPLOYMENT.md) includes the AutoDL download workaround, actual failures, secure Hugging Face login instructions and metric definitions.
+Setup creates an isolated data-disk venv that can reuse compatible base PyTorch. It changes no NVIDIA driver, system CUDA or global Python packages. `TORCH_CUDA_ARCH_LIST` defaults to the visible GPU capability and honors an explicit override. On sm_120 (RTX PRO 6000 Blackwell/5090), the attention script installs the upstream release's matching Python 3.12/PyTorch 2.8 CUDA SageAttention wheel and runs a real kernel smoke check. On sm_89 (4090), it builds SageAttention from the existing pinned source. FlashAttention remains optional, matching the existing working deployment's SDPA fallback.
 
-Do not run upstream's one-shot `setup.sh` on the 4090: it downloads RTX 5090/sm_120 binaries. This project builds SageAttention 2.2.0 for sm_89. Cross-attention uses upstream's supported PyTorch SDPA fallback; FlashAttention is optional and would also need a compatible build.
+Model assets need **18,729,186,555 bytes**, with at least 8 GiB additional reserve before download. Only the 1.3B DiT shards and shared VAE/T5/tokenizer assets are downloaded; no 14B DiT. Weights, venv, compiler/pip/HF caches and recordings stay on the data disk, outside Git. A resumable downloader with pinned SHA-256 manifest is available:
 
-## Streaming and metrics
-
-```mermaid
-flowchart LR
-    K[Browser keyboard / mouse] --> W[WebSocket input]
-    W --> I[Upstream InputState / SE3 poses]
-    I --> G[One warm LingBot pipeline]
-    G --> U[Upstream bounded RGB queue]
-    U --> J[CPU resize / JPEG producer]
-    J --> Q[16-frame bounded transport queue]
-    Q --> A[4 unacknowledged packets maximum]
-    A --> B[32-frame browser queue]
-    B --> C[requestAnimationFrame Canvas player]
-    B -->|receipt ACK| A
+```bash
+"$LINGBOT_DATA_ROOT/.venv/bin/python" scripts/download_ranges.py --modelscope --workers 16
 ```
 
-Inference, RGB copying, JPEG encoding, network I/O and display run separately. Slow clients discard old queued frames. Session IDs discard stale frames on reset. The model loads once per server process; a reset waits for the old GPU worker to exit before replacing its hooks.
+The optional `--modelscope` path uses the official Robbyant ModelScope repositories only after matching every selected LFS asset's published size and SHA-256 to the pinned Hugging Face manifest. Its per-file revisions are then fixed for download, and full file hashes are verified before use. Existing completed ranges can be resumed across these byte-identical sources. The default path remains Hugging Face; failed ranges use bounded retries and do not cancel unrelated successful downloads. Use 16 workers on this instance: a 128-worker trial caused connection timeouts. Smaller resumable ranges are available with `--segment-mib 4`; journals distinguish segment sizes. Blackwell kernel wheels use the same downloader and pinned GitHub release sizes/SHA-256 values in `validation/attention-wheels.json`.
 
-The model generates at its original approximately 832×464 output. The default network stream is **512×286 JPEG, quality 60** to fit this SSH connection. For a faster link set `STREAM_WIDTH=832 JPEG_QUALITY=80` before starting the server. This changes CPU transport encoding; the model's resolution and architecture stay the same.
+On the tested AutoDL instance, direct Hugging Face was unreachable and its mirror returned 403 for a pinned small file. Sourcing the already-provided `/etc/network_turbo` with output suppressed enabled the official endpoint, but large transfers remained slow; verified ModelScope assets provided a faster alternative. No proxy credentials are copied into this repository. Official PyPI downloads also timed out through that proxy, so installation used the instance's configured Aliyun PyPI mirror with a longer timeout, inside the isolated venv. On another server use your own working network. Public assets needed no Hugging Face token here; if authentication is needed, use interactive `hf auth login` with `HF_HOME` on the data disk.
 
-- **Playback FPS:** unique decoded frames actually drawn, measured in the browser over one-second windows.
-- **Generation FPS / ms per chunk:** native chunk-start intervals, measured by the live engine. A normal chunk contains 16 frames.
-- **Buffer:** decoded frames waiting in the browser, capped at 32. The status line also shows server queue and network credits.
-- **GPU allocated / peak / reserved:** real PyTorch counters in GiB. Reserved memory includes reusable allocator caches.
+GitHub kernel downloads also returned 503 on this route. The deployed SageAttention wheel was downloaded from the same official release on the local computer, checked against the manifest SHA-256 and transferred with `scp -P 26158` into `$LINGBOT_DATA_ROOT/build/attention-wheels/`. Running `scripts/build_attention.sh` verifies that cached file again before installation. FlashAttention was left optional; this deployment uses the supported SDPA cross-attention path. The matching wheel filename is `sageattention-2.2.0-cp312-cp312-linux_x86_64.whl`; its public source and digest are in the manifest above.
 
-The viewer draws the last available frame during a gap, while keyboard and UI events continue. Upstream's bounded rollout requests 361 frames (349 after chunk rounding), then automatically returns to the anchor image with the next seed. The rollout number appears in the view.
+## Validation and measured performance
 
-## Tests and source
+Current target: **NVIDIA RTX PRO 6000 Blackwell Server Edition**, 97,887 MiB reported VRAM, sm_120; driver 595.71.05, CUDA toolkit 12.8.93, Python 3.12.3. The container has a 120 GiB memory limit and 25 CPU cores of quota. Results from the old RTX 4090 are not measurements of this deployment.
+
+All results below were measured on this target on **2026-12-09**. The native client ran Godot 4.6.1 / OpenGL Compatibility on **Intel Iris Xe** in Windows. Automated input used the same Godot player-input path; viewport screenshots were inspected. The desktop was locked during part of the run, so this is an automated native-rendering test, not a claim of human manual playtesting.
+
+| Check | Actual result |
+| --- | --- |
+| Generated MP4 / full frame count | 45 frames, 832×464, H.264/yuv420p, nominal 16 FPS |
+| Initial cold generation | 439.927 s, including first compilation |
+| Warm generation benchmark | **19.54 FPS**; chunk interval p50 **819.0 ms**, p95 820.5 ms; last five of ten chunks |
+| Original headless interaction | 20 s; 378 presented frames; 8 taps, **zero lost**; visible-frame latency p50 2,193 ms |
+| Godot Linux headless soak | **150 s**, 2,481 real frames; 512×286 transport; all ten signed movement/look axes consumed by the model |
+| Godot Windows native soak | **150 s**, **2,487 real frames**; 256×142 transport; all ten signed axes consumed; zero JPEG decode errors |
+| Native render / presented video | **60 FPS median** render loop; **16.72 FPS median** unique video presentation (16.58 FPS aggregate) |
+| Native frame loop timing | p95 16.67 ms; maximum 142.61 ms, including diagnostic PNG capture |
+| Native key-to-conditioned-frame | p50 **1,367 ms** |
+| Native client buffer | Maximum sampled depth 10, hard capacity 12 |
+| Native GPU memory | Peak allocated **14.63 GiB**; peak reserved **91.88 GiB** |
+| First frame, fresh backend with compiler cache | 83.26 s headless / 84.52 s native; subsequent starts retain the loaded pipeline |
+| Stop / Reset / stale epoch / reconnect | Passed on real GPU video; model load count stayed **1**; idle GPU memory remained visible |
+| CPU checks | **32 Python tests** on Windows and Linux; **12 Godot protocol/lifecycle checks** |
+
+The initial 512-pixel WAN run stalled and disconnected after 104 presented frames. The successful native run used the lower-bandwidth profile, TCP no-delay, larger bounded socket queues and congestion-tolerant receipt waiting. The 512-pixel headless run used the server's loopback connection. Rendering, transport and generation numbers are intentionally reported separately. Frame hashes changed across 188 sampled native chunks; receipt drops kept the queues bounded rather than accumulating delay.
+
+See [structured results](validation/pro6000-results.json), [runtime versions](validation/pro6000-runtime.json), [native raw report](validation/pro6000-godot-native.json), [headless raw report](validation/pro6000-godot-headless.json), [lifecycle evidence](validation/pro6000-lifecycle.json), and the prefixed baseline/benchmark/headless logs in `validation/`. The model recordings stay under `$LINGBOT_DATA_ROOT/recordings/` and are excluded from Git.
+
+![Native Godot client with actual LingBot video](validation/pro6000-godot-native.png)
+
+Metric definitions:
+
+- **Render FPS:** Godot render/process loop, including repeated display of the last frame. A headless run does not measure real graphics presentation.
+- **Video presented FPS:** unique model frames uploaded by the Godot client per one-second window.
+- **Video generated FPS / chunk interval:** `16 / chunk_start_interval` and that interval in milliseconds, measured by the upstream live source.
+- **Frame-ready latency:** server GPU-chunk start to the decoded RGB group's host-ready timestamp, before JPEG/network delivery. It is displayed separately from chunk-start intervals and client input latency.
+- **Buffer depth:** images waiting in Godot and encoded packets waiting in Python; network credits are separate.
+- **GPU allocated / reserved / peak:** real PyTorch counters in GiB. These exclude other processes and are different from total device memory in `nvidia-smi`.
+- **Conditioned-frame latency:** same-client monotonic time from a key onset to the first presented frame whose reported control slot contains that input. It is a conditioning acknowledgement, not a vision-based proof of precise geometric motion.
+
+Run CPU protocol/lifecycle checks:
 
 ```bash
 source scripts/env.sh
 "$LINGBOT_DATA_ROOT/.venv/bin/python" -m pytest -q tests
+godot --headless --path godot --script res://tests/test_stream.gd
 ```
 
-CPU tests cover transport bounds, acknowledgements, reset, exclusive ownership, disconnect cleanup, input validation and download integrity. Actual inference evidence is stored under [validation/](validation/); the full environment freeze is a record of the inspected base image, not an installation requirements file. Model weights, caches and generated recordings are excluded from Git.
+On Windows, set `$env:PYTHONUTF8='1'` in PowerShell before running `python -m pytest -q tests`, so both parent and subprocess tracebacks in Unicode checkout paths decode consistently. Godot's 12 checks exercise envelope bounds, reset/stop invalidation, delayed-status rejection, bounded command queues, backlog trimming and thread shutdown; they do not supply demo/model video.
 
-The unchanged engine is the [kaarelkaarelson/lingbot-world-v2-realtime](https://github.com/kaarelkaarelson/lingbot-world-v2-realtime) submodule at `89e8b7f66aa835100aac2a7c96d1397021accd22`, derived from [Robbyant LingBot-World 2.0](https://github.com/Robbyant/lingbot-world-v2). The [1.3B checkpoint](https://huggingface.co/robbyant/lingbot-world-v2-1.3b-causal-fast) and shared 14B assets are downloaded separately; no 14B Transformer weights are needed.
+For a reproducible real-model client soak test, start the backend and tunnel first, then run the actual game with:
 
-## Academic attribution
+```powershell
+& 'C:\Tools\Godot_v4.6.1-stable_win64_console.exe' --path .\godot -- --smoke-test --duration=150 --report=C:/Temp/godot-live.json --screenshot=C:/Temp/godot-live.png
+```
 
-Read [AI_Usage_Log.md](AI_Usage_Log.md). Students should review and reproduce the integration and be able to explain the camera transformations, buffering and measurements themselves. The derived project follows **CC BY-NC-SA 4.0**; see [LICENSE.txt](LICENSE.txt). Upstream's `reference/wan` retains its Apache 2.0 notices. No trained weights are redistributed.
+The test uses Godot input events through the same player input path, cycles WASD/QE and mouse motion, and requires both signs of all five forward/strafe/vertical/yaw/pitch axes to appear in metadata consumed by real model chunks. It also checks changing RGB hashes, continued streaming, ownership and decode errors. It waits for actual GPU frames, records timings and exits nonzero on failure. `--duration` counts after the first real frame; loading has a 20-minute deadline. Screenshots include the final viewport and an `-initial.png` viewport. `--headless` is supported for protocol/decoding checks, but its FPS must not be reported as a GPU-rendering benchmark.
+
+Run the real-server lifecycle check with no other active controlling client:
+
+```bash
+python scripts/check_lifecycle.py --report /path/to/lifecycle.json
+```
+
+This starts and controls actual generation, verifies forward/yaw/pitch conditioning, Stop with retained GPU memory, Reset rejecting old-session input, and reconnect without another model load. It closes its own generation session afterward.
+
+## Known limitations
+
+- This milestone provides interactive exploration and a 2D compositing foundation. It has no puzzle objectives or geometric game state yet; pixel generation does not supply collision or reliable NPC positions.
+- Camera effects appear after chunk generation, transport and buffering. Smooth native UI/render FPS does not imply equally fast model video or immediate visual camera response.
+- Cold startup compiles several graph/KV-cache variants; UI status stays responsive but there is initially no video. Warm starts still perform model-source warm-up.
+- The reused live source uses finite 361-requested-frame rollouts (349 after chunk rounding), returning to its anchor with the next seed. Rollout IDs expose these resets. It is not an indefinitely persistent spatial world.
+- Old frames are deliberately dropped for bounded latency on slow connections. JPEG resizing/compression reduces fidelity. Holding the last image does not create additional generated frames.
+- The tested WAN profile is visibly low resolution. Larger transport frames need more bandwidth; model output remains 832×464.
+- PyTorch reserved memory reached 91.88 GiB on this 96 GB card while live allocated memory peaked at 14.63 GiB. Reserved allocator/cache memory is distinct from active tensors and may fall after Stop; sharing the GPU with another model has not been validated.
+- No interpolation, motion reprojection, depth, mesh, magic effects, runtime LLM/VLM or NPC logic is included. Prompt edits apply on Start in this minimal Godot client.
+- The backend supports one model owner and one active controlling client, with explicit takeover on Start. Reconnect is manual; open a fresh world after reconnecting.
+- This transport is intended for localhost/SSH. It has no public-internet account/auth service and should retain its loopback binding.
+
+## Attribution and AI disclosure
+
+See [AI_Usage_Log.md](AI_Usage_Log.md), [LICENSE.txt](LICENSE.txt), and the retained upstream notices. LingBot-derived work follows **CC BY-NC-SA 4.0** (noncommercial academic/research use). Godot is separately distributed under the MIT license; its binaries and model weights are not redistributed in this repository. The existing `starry` seed is an AI-created image, not LingBot text-to-image output. Students should reproduce and understand camera math, buffering and measurements before their course defense.
