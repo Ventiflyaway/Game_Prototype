@@ -11,6 +11,7 @@ const KEY_CODES := {KEY_W: "KeyW", KEY_A: "KeyA", KEY_S: "KeyS", KEY_D: "KeyD", 
 var stream: RefCounted
 var background: TextureRect
 var reticle: Control
+var companion: Control
 var video_texture: ImageTexture
 var status_label: Label
 var hud: Label
@@ -126,6 +127,10 @@ func _build_ui() -> void:
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
+	companion = Control.new()
+	companion.set_script(preload("res://npc/fairy_overlay.gd"))
+	companion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(companion)
 	reticle = Control.new()
 	reticle.set_script(preload("res://scripts/reticle.gd"))
 	reticle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -309,6 +314,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 	elif event is InputEventMouseMotion and captured:
 		mouse_delta += event.relative
+		companion.nudge_look(event.relative)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -372,6 +378,8 @@ func _process(delta: float) -> void:
 	background.pivot_offset = background.size * 0.5
 	background.scale = Vector2(1.0 / maxf(0.001, stretch.x), 1.0 / maxf(0.001, stretch.y)) if live_native else Vector2.ONE
 	reticle.visible = captured
+	companion.set_active(video_texture != null)
+	companion.set_player_motion(held.values(), captured)
 	if smoke: _smoke_tick()
 
 

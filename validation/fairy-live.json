@@ -1,0 +1,85 @@
+{
+	"check": "fairy-over-live-lingbot",
+	"decode_errors": 0,
+	"failure": "",
+	"headless": false,
+	"model_applied_camera": {
+		"api_pose": [],
+		"carried": {
+
+		},
+		"first": false,
+		"forward": 0.5,
+		"held": [
+			"KeyD",
+			"KeyW"
+		],
+		"input_mode": "hold",
+		"latched_taps": [],
+		"onset": {
+			"idx": 0.0,
+			"idx_vis": 0.0,
+			"seq": 509.0,
+			"slot": 0.0,
+			"slot_vis": 0.0
+		},
+		"onset_vis": null,
+		"pitch": 0.024833484858829,
+		"reset": false,
+		"roll": 0.0,
+		"seq": 535.0,
+		"slot_ms": 205.535658635199,
+		"slots": [
+			{
+				"forward": 0.5,
+				"pitch": 0.0222994557916016,
+				"roll": 0.0,
+				"strafe": 0.5,
+				"vertical": 0.0,
+				"yaw": 0.0445989115832031
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0202722325378196,
+				"roll": 0.0,
+				"strafe": 0.5,
+				"vertical": 0.0,
+				"yaw": 0.0405444650756392
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0283811255529474,
+				"roll": 0.0,
+				"strafe": 0.5,
+				"vertical": 0.0,
+				"yaw": 0.0567622511058949
+			},
+			{
+				"forward": 0.5,
+				"pitch": 0.0283811255529474,
+				"roll": 0.0,
+				"strafe": 0.5,
+				"vertical": 0.0,
+				"yaw": 0.0567622511058949
+			}
+		],
+		"strafe": 0.5,
+		"t0_ms": 1796814651780.04,
+		"t_sampled_ms": 1796814652602.25,
+		"time_scale": 1.0,
+		"vertical": 0.0,
+		"yaw": 0.049666969717658
+	},
+	"model_loads": 1.0,
+	"presented_frames": 62,
+	"process_p95_ms": 16.6666666666667,
+	"relative_offset": [
+		0.5,
+		0.419999986886978,
+		-2.65000009536743
+	],
+	"render_fps_at_finish": 60.0,
+	"session": 19,
+	"success": true,
+	"wings_continue_without_new_video": true
+}
