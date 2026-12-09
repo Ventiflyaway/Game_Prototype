@@ -22,6 +22,7 @@ var _decode_errors := 0
 var _last_receive_ms := 0
 var _quality_reply: Dictionary = {}
 var _event_reply: Dictionary = {}
+var _interaction_replies: Dictionary = {}
 var _min_quality_revision := 0
 var _received_bytes := 0
 
@@ -61,6 +62,7 @@ func snapshot() -> Dictionary:
 		"last_receive_ms": _last_receive_ms,
 		"quality_reply": _quality_reply.duplicate(), "received_bytes": _received_bytes,
 		"event_reply": _event_reply.duplicate(true),
+		"interaction_replies": _interaction_replies.duplicate(true),
 	}
 	_mutex.unlock()
 	return result
@@ -75,6 +77,13 @@ func pop_frame() -> Dictionary:
 	var frame: Dictionary = {} if _frames.is_empty() else _frames.pop_front()
 	_mutex.unlock()
 	return frame
+
+
+func discard_frames() -> void:
+	_mutex.lock()
+	_dropped += _frames.size()
+	_frames.clear()
+	_mutex.unlock()
 
 
 func _set_connection(state: String, detail: String = "") -> void:
@@ -110,6 +119,7 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 				_frames.clear()
 				_status = {"phase": "starting", "message": "Waiting for model"}
 				_event_reply.clear()
+				_interaction_replies.clear()
 		"status":
 			var reported := int(message.get("session", current_session))
 			# A status prepared before Reset may arrive after its session acknowledgement.
@@ -120,6 +130,7 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 				_session = reported
 				_frames.clear()
 				_event_reply.clear()
+				_interaction_replies.clear()
 		"quality":
 			_quality_reply = message
 			if not message.has("error"):
@@ -128,6 +139,8 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 		"reply":
 			if message.get("command", "") == "apply_event" and int(message.get("session", -2)) == current_session:
 				_event_reply = message
+			elif message.get("command", "") in ["pause", "resume"] and int(message.get("session", -2)) == current_session:
+				_interaction_replies[str(message["command"])] = message
 		"warning":
 			_error = str(message.get("message", "Server warning"))
 	_mutex.unlock()

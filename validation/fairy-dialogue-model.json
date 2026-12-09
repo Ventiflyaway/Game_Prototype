@@ -1,0 +1,13 @@
+{
+	"camera_relative_offset": [
+		0.0,
+		0.0299999993294477,
+		-1.45000004768372
+	],
+	"check": "local-procedural-fairy",
+	"headless": false,
+	"problems": [],
+	"solid_pixels": 106636,
+	"success": true,
+	"transparent_pixels": 813722
+}

@@ -1,7 +1,8 @@
 extends Control
 ## Transparent local 3D pass, composited over real neural video and below the HUD.
 
-@export var relative_offset := Vector3(0.50, 0.42, -2.65)
+@export var relative_offset := Vector3(1.65, -0.35, -2.65)
+@export var character_scale := 0.65
 var viewport: SubViewport
 var player_rig: Node3D
 var camera: Camera3D
@@ -40,6 +41,7 @@ func _ready() -> void:
 	camera.add_child(anchor)
 	fairy = preload("res://npc/fairy.tscn").instantiate()
 	anchor.add_child(fairy)
+	fairy.scale = Vector3.ONE * character_scale
 	fairy.set_process(false)
 	var environment_node := WorldEnvironment.new()
 	var environment := Environment.new()
@@ -86,3 +88,20 @@ func set_player_motion(keys: Array, captured: bool) -> void:
 
 func nudge_look(pixels: Vector2) -> void:
 	if active: fairy.nudge_look(pixels)
+
+
+func place_at_screen(point: Vector2, delta: float) -> void:
+	var height := 2.0 * 2.65 * tan(deg_to_rad(camera.fov) * 0.5)
+	var width := height * viewport.size.x / maxf(1, viewport.size.y)
+	var target := Vector3((point.x - 0.5) * width, (0.5 - point.y) * height, -2.65)
+	relative_offset = target
+	anchor.position = anchor.position.lerp(target, 1.0 - exp(-delta * 12)) if delta > 0 else target
+	anchor.basis = Basis.looking_at(anchor.position.normalized(), Vector3.UP)
+
+
+func screen_rect() -> Rect2:
+	var center := camera.unproject_position(fairy.visual.global_position)
+	var focal := viewport.size.y / (2.0 * tan(deg_to_rad(camera.fov) * 0.5))
+	var extent := Vector2(0.59, 0.37) * fairy.scale.x * focal / absf(anchor.position.z)
+	var ratio := size / Vector2(viewport.size)
+	return Rect2((center - extent) * ratio, extent * 2.0 * ratio)

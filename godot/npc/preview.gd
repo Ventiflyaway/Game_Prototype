@@ -14,6 +14,7 @@ func _ready() -> void:
 	model.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(model)
 	model.anchor.position = Vector3(0, 0.03, -1.45)
+	model.fairy.scale = Vector3.ONE
 	model.set_active(true)
 	var caption := Label.new()
 	caption.text = "MINT FAIRY / LOCAL 3D CHARACTER PREVIEW\nSphere meshes + toon materials + procedural wing animation"

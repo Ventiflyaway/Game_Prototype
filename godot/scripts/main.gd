@@ -3,6 +3,7 @@ extends Control
 
 signal frame_presented(metadata: Dictionary)
 signal session_changed(epoch: int)
+signal npc_message_submitted(text: String, world_session: int)
 
 const StreamClient = preload("res://scripts/stream_client.gd")
 const SCENES := ["lake", "wall", "stonehenge", "alley", "castle", "dragon", "starry"]
@@ -12,6 +13,20 @@ var stream: RefCounted
 var background: TextureRect
 var reticle: Control
 var companion: Control
+var world_dim: ColorRect
+var dialogue: Control
+var hud_card: PanelContainer
+var hud_body: VBoxContainer
+var hud_toggle: Button
+var controls_panel: PanelContainer
+var controls_body: VBoxContainer
+var controls_toggle: Button
+var hud_collapsed := false
+var settings_collapsed := false
+var dialogue_epoch := -1
+var dialogue_resume_needed := false
+var dialogue_command_id := 50000000
+var dialogue_pause_request := -1
 var video_texture: ImageTexture
 var status_label: Label
 var hud: Label
@@ -127,6 +142,12 @@ func _build_ui() -> void:
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
+	world_dim = ColorRect.new()
+	world_dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	world_dim.color = Color(0.06, 0.13, 0.11, 0.25)
+	world_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world_dim.visible = false
+	add_child(world_dim)
 	companion = Control.new()
 	companion.set_script(preload("res://npc/fairy_overlay.gd"))
 	companion.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -147,15 +168,21 @@ func _build_ui() -> void:
 	title_box.add_child(_label("NEURAL EXPLORATION  /  GODOT + LINGBOT 1.3B", 12))
 	status_label = _label("Connecting to the world server...", 14)
 	title_box.add_child(status_label)
-	var hud_card := _panel()
+	hud_card = _panel()
+	hud_card.custom_minimum_size.x = 308
 	hud_card.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	hud_card.offset_left = -330
 	hud_card.offset_right = -22
 	hud_card.offset_top = 22
 	add_child(hud_card)
-	var hud_box := VBoxContainer.new()
+	var hud_layout := VBoxContainer.new()
+	hud_layout.add_theme_constant_override("separation", 8)
+	hud_card.add_child(hud_layout)
+	hud_toggle = _fold_header(hud_layout, "参数 / HUD", func(): set_hud_collapsed(not hud_collapsed))
+	hud_body = VBoxContainer.new()
+	var hud_box := hud_body
 	hud_box.add_theme_constant_override("separation", 10)
-	hud_card.add_child(hud_box)
+	hud_layout.add_child(hud_box)
 	hud_box.add_child(_label("PIPELINE / LIVE TELEMETRY", 12, Color(0.55, 0.81, 0.8)))
 	hud = _label("Waiting for telemetry", 14)
 	hud_box.add_child(hud)
@@ -185,15 +212,21 @@ func _build_ui() -> void:
 	center_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(center_label)
 	var controls := _panel()
+	controls_panel = controls
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.offset_left = 22
-	controls.offset_top = -350
+	controls.offset_top = -400
 	controls.offset_bottom = -22
 	controls.offset_right = 945
 	add_child(controls)
-	var box := VBoxContainer.new()
+	var controls_layout := VBoxContainer.new()
+	controls_layout.add_theme_constant_override("separation", 8)
+	controls.add_child(controls_layout)
+	controls_toggle = _fold_header(controls_layout, "世界设置", func(): set_settings_collapsed(not settings_collapsed))
+	controls_body = VBoxContainer.new()
+	var box := controls_body
 	box.add_theme_constant_override("separation", 8)
-	controls.add_child(box)
+	controls_layout.add_child(box)
 	var connection_row := HBoxContainer.new()
 	connection_row.add_theme_constant_override("separation", 10)
 	box.add_child(connection_row)
@@ -238,6 +271,88 @@ func _build_ui() -> void:
 	)
 	box.add_child(_label("Click the world to look  /  WASD move  /  Q E elevation  /  Shift sprint  /  Esc release mouse", 13))
 	box.add_child(_label("Camera conditioning is applied at chunk boundaries; the UI runs independently.", 12, Color(0.57, 0.7, 0.77)))
+	dialogue = Control.new()
+	dialogue.set_script(preload("res://ui/npc_dialogue.gd"))
+	dialogue.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(dialogue)
+	# Input blocker is transparent; the dim layer sits behind the locally lit fairy.
+	dialogue.shade.color = Color(0, 0, 0, 0)
+	dialogue.opened.connect(_on_dialogue_opened)
+	dialogue.closed.connect(_on_dialogue_closed)
+	dialogue.hover_changed.connect(func(value: bool): companion.fairy.set_hovered(value))
+	dialogue.message_submitted.connect(func(text: String):
+		companion.fairy.set_expression("happy")
+		npc_message_submitted.emit(text, session)
+	)
+
+
+func _fold_header(parent: VBoxContainer, text: String, callback: Callable) -> Button:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	parent.add_child(row)
+	var caption := _label(text, 14, Color("cae6d7"))
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(caption)
+	var button := _button("收起 ▴", callback)
+	button.custom_minimum_size = Vector2(80, 28)
+	row.add_child(button)
+	return button
+
+
+func set_hud_collapsed(value: bool) -> void:
+	hud_collapsed = value
+	hud_body.visible = not value
+	hud_toggle.text = "展开 ▾" if value else "收起 ▴"
+	hud_card.reset_size.call_deferred()
+
+
+func set_settings_collapsed(value: bool) -> void:
+	settings_collapsed = value
+	controls_body.visible = not value
+	controls_toggle.text = "展开 ▾" if value else "收起 ▴"
+	_layout_settings.call_deferred()
+
+
+func _layout_settings() -> void:
+	controls_panel.offset_left = 22
+	controls_panel.offset_right = 286 if settings_collapsed else 945
+	controls_panel.offset_bottom = -22
+	controls_panel.offset_top = -80 if settings_collapsed else -400
+
+
+func _on_dialogue_opened() -> void:
+	_release_input()
+	dialogue_epoch = session
+	dialogue_pause_request = -1
+	hud_card.visible = false
+	controls_panel.visible = false
+	world_dim.visible = true
+	var server: Dictionary = cached_snapshot.get("server", {})
+	dialogue_resume_needed = cached_snapshot.get("connection", "") == "Connected" and server.get("owns_session", false) and not server.get("paused", false)
+	if dialogue_resume_needed:
+		dialogue_command_id += 1
+		dialogue_pause_request = dialogue_command_id
+		stream.send_command({"type": "command", "command": "pause", "request_id": dialogue_command_id, "session": session, "payload": {}})
+
+
+func _on_dialogue_closed() -> void:
+	var server: Dictionary = cached_snapshot.get("server", {})
+	if dialogue_resume_needed and dialogue_epoch == session and cached_snapshot.get("connection", "") == "Connected" and server.get("owns_session", false):
+		dialogue_command_id += 1
+		stream.send_command({"type": "command", "command": "resume", "request_id": dialogue_command_id, "session": session, "payload": {}})
+	if stream: stream.discard_frames()
+	dialogue_resume_needed = false
+	dialogue_epoch = -1
+	hud_card.visible = true
+	controls_panel.visible = true
+	world_dim.visible = false
+	companion.fairy.set_expression("quiet")
+	_release_input()
+
+
+func _cancel_dialogue() -> void:
+	dialogue_resume_needed = false
+	if dialogue and dialogue.active: dialogue.close_dialogue()
 
 
 func _connect_stream() -> void:
@@ -251,6 +366,7 @@ func _connect_stream() -> void:
 
 
 func _reconnect() -> void:
+	_cancel_dialogue()
 	_release_input()
 	if stream: stream.close()
 	video_texture = null
@@ -263,6 +379,7 @@ func _reconnect() -> void:
 
 func _start_world() -> void:
 	if not seed_picker.is_ready(): return
+	_cancel_dialogue()
 	_release_input()
 	var command := {"type": "start", "scene": SCENES[scene_picker.selected], "prompt": prompt_edit.text}
 	if not seed_picker.image_id.is_empty(): command["image_id"] = seed_picker.image_id
@@ -273,11 +390,13 @@ func _start_world() -> void:
 
 
 func _reset_world() -> void:
+	_cancel_dialogue()
 	_release_input()
 	stream.send_command({"type": "reset"})
 
 
 func _stop_world() -> void:
+	_cancel_dialogue()
 	_release_input()
 	stream.send_command({"type": "stop"})
 
@@ -285,7 +404,9 @@ func _stop_world() -> void:
 func _push_input() -> void:
 	if not stream: return
 	seq = (seq + 1) % 2147483647
-	var keys: Array = held.values() if captured else []
+	var input_locked: bool = dialogue != null and dialogue.active
+	var keys: Array = held.values() if captured and not input_locked else []
+	if input_locked: mouse_delta = Vector2.ZERO
 	stream.send_command({"type": "input", "keys": keys, "dx": clampf(mouse_delta.x, -1200, 1200), "dy": clampf(mouse_delta.y, -1200, 1200), "seq": seq})
 	if not keys.is_empty() or mouse_delta.length_squared() > 0.0:
 		input_ms[seq] = Time.get_ticks_msec()
@@ -302,6 +423,11 @@ func _release_input() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if dialogue and dialogue.active:
+		if event is InputEventKey and event.keycode == KEY_ESCAPE and event.pressed:
+			dialogue.close_dialogue()
+			get_viewport().set_input_as_handled()
+		return
 	if event is InputEventKey:
 		if event.keycode == KEY_ESCAPE and event.pressed:
 			_release_input()
@@ -318,7 +444,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if quality_panel.visible: return
+	if quality_panel.visible or (dialogue and dialogue.active): return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if cached_snapshot.get("server", {}).get("phase", "") == "streaming":
 			captured = true
@@ -341,6 +467,8 @@ func _process(delta: float) -> void:
 	var server: Dictionary = cached_snapshot.get("server", {})
 	var next_session := int(cached_snapshot.get("session", -1))
 	if next_session != session:
+		_cancel_dialogue()
+		dialogue.reset_conversation()
 		session = next_session
 		frame_metadata.clear()
 		background.texture = null
@@ -355,7 +483,7 @@ func _process(delta: float) -> void:
 	var rate := clampf(generation_fps if generation_fps > 0 else 16.0, 2.0, 16.0)
 	if int(cached_snapshot.get("buffer_depth", 0)) > 6: rate *= 1.15
 	playback_clock = minf(playback_clock + delta, 2.0 / rate)
-	if playback_clock >= 1.0 / rate:
+	if playback_clock >= 1.0 / rate and not dialogue.active:
 		var frame: Dictionary = stream.pop_frame()
 		if not frame.is_empty():
 			_present(frame)
@@ -377,9 +505,21 @@ func _process(delta: float) -> void:
 	var stretch := get_viewport().get_stretch_transform().get_scale()
 	background.pivot_offset = background.size * 0.5
 	background.scale = Vector2(1.0 / maxf(0.001, stretch.x), 1.0 / maxf(0.001, stretch.y)) if live_native else Vector2.ONE
-	reticle.visible = captured
+	reticle.visible = captured and not dialogue.active
 	companion.set_active(video_texture != null)
-	companion.set_player_motion(held.values(), captured)
+	companion.set_player_motion(held.values(), captured and not dialogue.active)
+	var npc_y := 0.64
+	if dialogue.active:
+		npc_y = (dialogue.card.position.y - 66) / maxf(1, size.y)
+	elif not hud_collapsed:
+		npc_y = maxf(npc_y, (hud_card.position.y + hud_card.size.y + 77) / maxf(1, size.y))
+	companion.place_at_screen(Vector2(0.875, minf(npc_y, 0.84)), delta)
+	dialogue.update_target(companion.screen_rect(), companion.active, not captured and not quality_panel.visible)
+	if dialogue.active:
+		var replies: Dictionary = cached_snapshot.get("interaction_replies", {})
+		var pause_reply: Dictionary = replies.get("pause", {})
+		if int(pause_reply.get("request_id", -1)) == dialogue_pause_request and pause_reply.has("error"):
+			dialogue.info.text = "世界暂停未确认；画面和视角仍保持锁定。Esc 返回探索"
 	if smoke: _smoke_tick()
 
 

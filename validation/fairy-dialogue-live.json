@@ -1,0 +1,24 @@
+{
+	"check": "fairy-dialogue-live",
+	"decode_errors": 0,
+	"failure": "",
+	"headless": false,
+	"local_messages": [
+		"这里有一片湖，周围是高高的山。",
+		"真不错"
+	],
+	"model_loads": 1.0,
+	"npc_screen_center": [
+		1120.0,
+		462.765563964844
+	],
+	"panels_folded": true,
+	"presented_frames": 21,
+	"process_p95_ms": 16.6666666666667,
+	"rapid_close_resumed": true,
+	"render_fps_at_finish": 60.0,
+	"reset_cleared_dialogue": true,
+	"success": true,
+	"typed_wasd_letters": "wd",
+	"view_frozen_and_controls_locked": true
+}

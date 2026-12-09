@@ -1,8 +1,8 @@
 # Godot + LingBot-World playable pipeline prototype
 
-A native **Godot 4** exploration client over real **LingBot-World 2.0 1.3B causal-fast** inference. WASD and mouse look condition the model's camera; generated frames form the background under an independent Godot HUD and a locally rendered mint-green fairy companion. This is the engine/neural-rendering foundation for the planned 2.5D puzzle game. NPC dialogue/AI, VLM, puzzles, collision and 3D reconstruction are deferred.
+A native **Godot 4** exploration client over real **LingBot-World 2.0 1.3B causal-fast** inference. WASD and mouse look condition the model's camera; generated frames form the background under a collapsible Godot HUD and a locally rendered mint-green fairy with a 2D dialogue interface. This is the engine/neural-rendering foundation for the planned 2.5D puzzle game. AI NPC replies, VLM, puzzles, collision and 3D reconstruction are deferred.
 
-Branch: `prototype/godot-fairy-companion` (based on `prototype/godot-live-events`). The existing Python model owner, camera adapter and WebSocket service are reused. The unchanged engine is pinned as the `upstream` submodule at `89e8b7f66aa835100aac2a7c96d1397021accd22`. The previous browser client remains available; its historical RTX 4090 measurements and instructions are in [BROWSER_DEMO.md](BROWSER_DEMO.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
+Branch: `prototype/godot-fairy-dialogue` (based on `prototype/godot-fairy-companion`). The existing Python model owner, camera adapter and WebSocket service are reused. The unchanged engine is pinned as the `upstream` submodule at `89e8b7f66aa835100aac2a7c96d1397021accd22`. The previous browser client remains available; its historical RTX 4090 measurements and instructions are in [BROWSER_DEMO.md](BROWSER_DEMO.md) and [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Run the deployed prototype
 
@@ -27,7 +27,7 @@ Enter the SSH password interactively. For later instances, replace host and port
 Install the standard **Godot 4.6.1** build (no .NET or plugins required) from the [official release](https://github.com/godotengine/godot-builds/releases/tag/4.6.1-stable). Clone this branch locally; a Godot-only client does not require the model weights, CUDA, Python or the submodule:
 
 ```powershell
-git clone --branch prototype/godot-fairy-companion https://github.com/Ventiflyaway/Game_Prototype.git
+git clone --branch prototype/godot-fairy-dialogue https://github.com/Ventiflyaway/Game_Prototype.git
 cd Game_Prototype
 powershell -ExecutionPolicy Bypass -File scripts/start_godot.ps1 -Godot 'C:\Tools\Godot_v4.6.1-stable_win64.exe'
 ```
@@ -78,11 +78,11 @@ Verified on the same PRO 6000 server and Windows native client on 2026-12-09: up
 
 ### 本地精灵 NPC / Mint fairy companion
 
-Start world 后，第一批真实视频帧到达时，右前方会出现一个淡绿色圆形精灵：球形身体、小手脚、椭圆眼睛、腮红、笑脸和两只奶白色小翅膀。翅膀持续扇动，角色会轻微悬浮、眨眼，并对移动和转向产生小幅摆动。打开对话输入框或释放鼠标会停止移动摆动；翅膀仍持续动画。它目前是视觉陪伴角色，没有对话、VLM、解谜或碰撞逻辑。
+Start world 后，第一批真实视频帧到达时，右前方会出现一个淡绿色圆形精灵。当前外观按用户参考图调整为闭眼弧线、柔和绿色渐变、小脚和两片浅色叶形翅膀；比初版缩小到 65%，靠近屏幕右侧。翅膀持续扇动，角色轻微悬浮，提交描述后会露出开心表情。释放鼠标后可悬停和点击它，进入下方 2D 对话界面。
 
-This is conventional local **3D rendering**, not a generated sprite or part of the neural video. `godot/npc/fairy.tscn` / `fairy.gd` build shared sphere meshes and a curved cylinder smile with toon materials and an inverted-hull outline. `fairy_overlay.gd` renders the character in its own transparent, 4× MSAA `SubViewport`, then composites it above neural video and below UI panels. The overlay ignores mouse input. The camera owns a fixed follow anchor at **(0.50, 0.42, −2.65)** in Godot camera space (right, above center, in front); parent-camera translation/rotation preserves that relative transform. Small hover/sway is confined to the child visual, without moving the anchor. The client does not infer or claim a geometric player pose from LingBot pixels; this is a camera-relative companion, without background depth occlusion or ground contact.
+This is conventional local **3D rendering**, not a generated sprite or part of the neural video. `godot/npc/fairy.tscn` / `fairy.gd` use shared sphere meshes, curved cylinder facial strokes, procedural closed leaf meshes, a soft body-gradient shader and an inverted-hull outline. `fairy_overlay.gd` renders into its own transparent, 4× MSAA `SubViewport`, composited above video and below UI. The render overlay ignores mouse input; a separate projected 2D hotspot handles interaction. The default layout targets about **87.5% screen width / 64% height**, at depth **−2.65**, and faces the player. It moves lower to avoid an expanded HUD and moves just above the dialogue card while talking. Normal player movement preserves the camera-relative follow position; hover/sway remains a small child transform. The client does not infer a geometric player pose or background depth from LingBot pixels.
 
-Animation runs on the local Godot frame loop independently of generation and JPEG arrival. The companion continues flapping while real inference is paused and the last real background frame is held. Its rendering/animation is disabled before the first video frame or after a world reset clears the video. Customize `relative_offset` in `fairy_overlay.gd`, and `body_color` / `flap_hz` in `fairy.gd`. The reusable 3D scene can also be instanced directly in a later geometric game world.
+Animation runs independently of generation/JPEG arrival and continues during dialogue. Rendering is disabled before the first video frame or after a reset clears video. Customize `character_scale`, `place_at_screen()` and the layout target in `main.gd`, or `body_color` / `flap_hz` in `fairy.gd`. The reusable 3D scene can also be instanced directly in a later geometric game world.
 
 独立查看角色（不需要 SSH 或 GPU 推理）：
 
@@ -91,6 +91,8 @@ Animation runs on the local Godot frame loop independently of generation and JPE
 ```
 
 This studio preview uses a plain background and is explicitly separate from the live game; it never supplies substitute model frames. [Studio render](validation/fairy-studio.png), [second wing pose](validation/fairy-wings.png), [transparent local render](validation/fairy-transparent.png), [in-game screenshot](validation/fairy-live.png).
+
+The images above retain the first companion milestone. Current reference-matched model: [studio](validation/fairy-dialogue-model-studio.png), [transparent](validation/fairy-dialogue-model-transparent.png), [second pose](validation/fairy-dialogue-model-wings.png).
 
 Validation on 2026-12-09: the native Windows / Intel Iris Xe character test checked camera-relative transforms after translating/rotating the rig, mirrored wing animation, input pass-through, released motion, alpha coverage and changing rendered pixels. The [live PRO 6000 integration check](validation/fairy-live.json) presented **62 actual model frames**, confirmed forward/strafe/look conditioning while the anchor stayed fixed, paused and drained real video to verify wings continued without new model frames, then resumed video. The same session used one model load, zero JPEG decode errors, render-loop **60 FPS** at completion and process p95 **16.67 ms**. These are short functional checks, not a long performance soak or human manual playtest. Local results: [fairy-local.json](validation/fairy-local.json).
 
@@ -101,6 +103,23 @@ godot --path godot --script res://tests/test_fairy.gd -- --capture-prefix=ABS_PR
 # Requires the actual backend and SSH tunnel; closes its test world afterward.
 godot --path godot --script res://tests/test_fairy_live.gd -- --report=ABS_JSON --screenshot=ABS_PNG
 ```
+
+### 折叠面板与精灵对话 / Dialogue UI
+
+右上角 **参数 / HUD** 和左下角 **世界设置** 各有 **收起 / 展开** 按钮。收起后保留可点击的标题栏；重新展开保留原来的图片、提示词和设置。对话期间暂时隐藏两框，退出时恢复之前的折叠状态。
+
+1. 按 **Esc** 释放鼠标，将指针移到小精灵身上，出现白色描边和“这里是什么样子的呢？”气泡。
+2. 点击精灵进入对话：背景变暗并立即定格，移动和转向锁定；翅膀与界面仍在本地动画。底部出现“小精灵”对话卡片。
+3. 点击输入框输入描述，按 **Enter** 或点击 **发送** 提交。W/A/S/D 可正常作为输入文字，不会控制玩家。空白输入不会提交。
+4. 按 **Esc** 或点 **返回探索** 关闭对话，恢复探索后点击背景重新捕获鼠标。
+
+Messages are local, bounded to the latest 50 strings (at most 1,000 characters each), cleared on world/session change and not saved to disk. `npc_message_submitted(text, world_session)` exposes a future integration hook. Submitting updates the visible local acknowledgement and fairy expression; **there is no AI NPC reply service yet**, and dialogue text is never sent as `apply_event` or used to alter the world.
+
+`godot/ui/npc_dialogue.gd` owns the projected hotspot, GUI hover signals, bubble, input card and submission path. The client immediately stops presenting new model frames and gates both keyboard/mouse handling and outgoing controls. It requests the existing backend Pause command for the current owned session. Closing resumes only a pause initiated by this dialogue, drops accumulated decoded frames, preserves pre-existing pauses, and does not recapture the mouse automatically. The backend pauses at a chunk boundary, so resuming can skip a small amount of generated video rather than restoring an exact neural state. Reset/Stop/Reconnect cancel the dialogue without resuming a different session. Pause/Resume replies are epoch-filtered and stored in two bounded worker slots; the scene tree itself is never paused.
+
+Validation: [17 local dialogue/input checks](godot/tests/test_dialogue.gd), the existing 36 Godot protocol/upload/event checks and local character rendering checks pass. A [native PRO 6000 check](validation/fairy-dialogue-live.json) used real model video and Godot mouse/key events to fold panels, hover/click the smaller fairy, verify frozen background bytes and neutral movement, type W/D normally, submit Chinese via Enter and Send, resume, rapidly open/close, and Reset while talking. One model load, zero JPEG decode errors, render-loop 60 FPS at completion and process p95 about 16.67 ms. This is a functional test, not a sustained throughput benchmark or a claim of manual playtesting.
+
+Screenshots: [normal / folded](validation/fairy-dialogue-normal.png), [hover](validation/fairy-dialogue-hover.png), [dialogue](validation/fairy-dialogue-open.png), [submitted](validation/fairy-dialogue-submitted.png). The background in each is actual LingBot output. Run `godot --headless --path godot --script res://tests/test_dialogue.gd`; the real-GPU test is `godot --path godot --script res://tests/test_dialogue_live.gd -- --capture-prefix=ABS_PREFIX --report=ABS_JSON`.
 
 ### Live text changes / 运行中文字改变世界
 
@@ -292,7 +311,7 @@ This starts and controls actual generation, verifies forward/yaw/pitch condition
 - Old frames are deliberately dropped for bounded latency on slow connections. JPEG resizing/compression reduces fidelity. Holding the last image does not create additional generated frames.
 - The tested WAN profile is visibly low resolution. Larger transport frames need more bandwidth; model output remains 832×464.
 - PyTorch reserved memory reached 91.88 GiB on this 96 GB card while live allocated memory peaked at 14.63 GiB. Reserved allocator/cache memory is distinct from active tensors and may fall after Stop; sharing the GPU with another model has not been validated.
-- No interpolation, motion reprojection, reconstructed depth/mesh, runtime LLM/VLM or NPC dialogue is included. The local fairy is camera-relative and cannot be occluded by objects in the neural background. The opening prompt applies on Start; the separate Live change input updates ongoing generation. Weather changes are neural video output, with no added engine rain/fog particles or shaders.
+- No interpolation, motion reprojection, reconstructed depth/mesh or runtime LLM/VLM is included. NPC dialogue currently has local input/submission UI without AI replies. The fairy is camera-relative and cannot be occluded by neural background objects. The opening prompt applies on Start; Live change updates ongoing generation. Weather changes are neural video output without engine rain/fog overlays.
 - The backend supports one model owner and one active controlling client, with explicit takeover on Start. Reconnect is manual; open a fresh world after reconnecting.
 - This transport is intended for localhost/SSH. It has no public-internet account/auth service and should retain its loopback binding.
 

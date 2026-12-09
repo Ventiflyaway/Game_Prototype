@@ -1,8 +1,8 @@
 extends Node3D
 ## All geometry/materials are local Godot primitives. No generated sprite/video.
 
-@export var body_color := Color("b8e9ac")
-@export var flap_hz := 3.5
+@export var body_color := Color("c9eaa5")
+@export var flap_hz := 2.7
 var phase := 0.0
 var wing_left: Node3D
 var wing_right: Node3D
@@ -11,6 +11,12 @@ var eyes: Array[Node3D] = []
 var walk := Vector3.ZERO
 var look_impulse := Vector2.ZERO
 var unit_sphere: SphereMesh
+var outline_material: StandardMaterial3D
+var wing_rim_material: StandardMaterial3D
+var outline_mesh: MeshInstance3D
+var mouth_line: Node3D
+var happy_mouth: MeshInstance3D
+var expression := "quiet"
 
 
 func _ready() -> void:
@@ -22,45 +28,63 @@ func _ready() -> void:
 	visual = Node3D.new()
 	visual.name = "FloatingBody"
 	add_child(visual)
-	var mint := _material(body_color)
-	var feet := _material(Color("72c7a5"))
-	var cream := _material(Color("fff9e6"))
-	var white := _material(Color("ffffff"), true)
-	var dark := _material(Color("173f38"), true)
-	var blush := _material(Color("f0b7ae"), true)
-	var outline := _material(Color("38725b"), true)
-	outline.cull_mode = BaseMaterial3D.CULL_FRONT
-	_sphere(visual, Vector3.ZERO, Vector3.ONE * 0.602, outline)
+	var shader := Shader.new()
+	shader.code = "shader_type spatial; render_mode unshaded; uniform vec4 top_color : source_color; uniform vec4 bottom_color : source_color; varying float height_mix; void vertex(){height_mix=clamp(VERTEX.y+0.5,0.0,1.0);} void fragment(){float shade=0.94+0.06*max(dot(normalize(NORMAL),normalize(vec3(-0.4,0.6,1.0))),0.0); ALBEDO=mix(bottom_color.rgb,top_color.rgb,height_mix)*shade;}"
+	var mint := ShaderMaterial.new()
+	mint.shader = shader
+	mint.set_shader_parameter("top_color", body_color)
+	mint.set_shader_parameter("bottom_color", Color("98c77f"))
+	var feet := _material(Color("8cbd83"), true)
+	var cream := _material(Color("f2ffe5"), true)
+	cream.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var dark := _material(Color("41664f"), true)
+	dark.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var blush := _material(Color("efb4a5"), true)
+	outline_material = _material(Color("90ba83"), true)
+	outline_material.cull_mode = BaseMaterial3D.CULL_FRONT
+	wing_rim_material = _material(Color("aed6a0"), true)
+	outline_mesh = _sphere(visual, Vector3.ZERO, Vector3.ONE * 0.594, outline_material)
 	_sphere(visual, Vector3.ZERO, Vector3.ONE * 0.58, mint)
 	for side in [-1.0, 1.0]:
-		_sphere(visual, Vector3(side * 0.262, -0.105, 0.035), Vector3(0.13, 0.15, 0.14), mint)
-		var foot := _sphere(visual, Vector3(side * 0.105, -0.273, 0.07), Vector3(0.19, 0.115, 0.23), feet)
+		var foot := _sphere(visual, Vector3(side * 0.105, -0.267, -0.025), Vector3(0.18, 0.08, 0.15), feet)
 		foot.rotation.z = side * -0.18
-		var eye := _face_anchor(side * 0.09, 0.055)
+		var eye := _face_anchor(side * 0.10, 0.055)
 		eyes.append(eye)
-		_sphere(eye, Vector3.ZERO, Vector3(0.062, 0.115, 0.025), dark)
-		_sphere(eye, Vector3(-0.009, 0.024, 0.014), Vector3(0.021, 0.032, 0.009), white)
-		_sphere(eye, Vector3(0.005, -0.022, 0.015), Vector3(0.018, 0.022, 0.007), _material(Color("69a7a1"), true))
+		var points := PackedVector3Array()
+		for i in range(13):
+			var t := i / 12.0
+			var x := lerpf(-0.049, 0.049, t)
+			points.append(Vector3(x, -0.024 * sin(t * PI), 0.009 - x * x / 0.58))
+		_tube(eye, points, 0.0075, dark)
 		_sphere(_face_anchor(side * 0.172, -0.035), Vector3.ZERO, Vector3(0.082, 0.035, 0.013), blush)
 		var wing := _wing(side, cream)
 		if side < 0: wing_left = wing
 		else: wing_right = wing
-	# A small U-shaped smile made from a curved tube, fitted to the sphere surface.
-	for i in range(14):
-		var a := _smile_point(i / 14.0)
-		var b := _smile_point((i + 1) / 14.0)
+	mouth_line = Node3D.new()
+	visual.add_child(mouth_line)
+	var smile := PackedVector3Array()
+	for i in range(15): smile.append(_smile_point(i / 14.0))
+	_tube(mouth_line, smile, 0.0055, dark)
+	happy_mouth = _sphere(_face_anchor(0, -0.065), Vector3(0, -0.008, 0.008), Vector3(0.07, 0.05, 0.014), blush)
+	happy_mouth.visible = false
+
+
+func _tube(parent: Node3D, points: PackedVector3Array, radius: float, material: Material) -> void:
+	for i in range(points.size() - 1):
+		var a := points[i]
+		var b := points[i + 1]
 		var mesh := CylinderMesh.new()
-		mesh.top_radius = 0.005
-		mesh.bottom_radius = 0.005
+		mesh.top_radius = radius
+		mesh.bottom_radius = radius
 		mesh.height = a.distance_to(b)
 		mesh.radial_segments = 8
 		var segment := MeshInstance3D.new()
 		segment.mesh = mesh
-		segment.material_override = dark
+		segment.material_override = material
 		segment.position = (a + b) * 0.5
 		segment.quaternion = Quaternion(Vector3.UP, (b - a).normalized())
-		visual.add_child(segment)
-	for t in [0.0, 1.0]: _sphere(visual, _smile_point(t), Vector3.ONE * 0.01, dark)
+		parent.add_child(segment)
+	for point in [points[0], points[-1]]: _sphere(parent, point, Vector3.ONE * radius * 2, material)
 
 
 func _material(tint: Color, unshaded: bool = false) -> StandardMaterial3D:
@@ -93,8 +117,8 @@ func _face_anchor(x: float, y: float) -> Node3D:
 
 
 func _smile_point(t: float) -> Vector3:
-	var x := lerpf(-0.048, 0.048, t)
-	var y := -0.055 - 0.032 * sin(t * PI)
+	var x := lerpf(-0.032, 0.032, t)
+	var y := -0.055 - 0.022 * sin(t * PI)
 	return Vector3(x, y, sqrt(0.29 * 0.29 - x * x - y * y) + 0.008)
 
 
@@ -103,11 +127,41 @@ func _wing(side: float, material: Material) -> Node3D:
 	pivot.name = "LeftWing" if side < 0 else "RightWing"
 	pivot.position = Vector3(side * 0.25, 0.06, -0.065)
 	visual.add_child(pivot)
-	_sphere(pivot, Vector3(side * 0.09, 0.02, 0), Vector3(0.24, 0.14, 0.055), material)
-	for i in range(3):
-		var feather := _sphere(pivot, Vector3(side * (0.13 + i * 0.045), 0.105 - i * 0.055, 0.005), Vector3(0.22, 0.085, 0.05), material)
-		feather.rotation.z = side * (0.62 - i * 0.32)
+	var edge := PackedVector3Array()
+	var root_point := Vector2.ZERO
+	var tip := Vector2(0.28, 0.27)
+	for i in range(25):
+		var p := root_point.bezier_interpolate(Vector2(0.21, -0.035), Vector2(0.30, 0.08), tip, i / 24.0)
+		edge.append(Vector3(side * p.x, p.y, 0))
+	for i in range(1, 25):
+		var p := tip.bezier_interpolate(Vector2(0.26, 0.34), Vector2(0.055, 0.18), root_point, i / 24.0)
+		edge.append(Vector3(side * p.x, p.y, 0))
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(edge.size() - 1):
+		for z in [0.025, -0.018]:
+			for point in [Vector3(side * 0.12, 0.12, z), edge[i], edge[i + 1]]:
+				surface.set_normal(Vector3(0, 0, 1 if z > 0 else -1))
+				surface.add_vertex(point)
+	var leaf := MeshInstance3D.new()
+	leaf.mesh = surface.commit()
+	leaf.material_override = material
+	pivot.add_child(leaf)
+	_tube(pivot, edge, 0.0045, wing_rim_material)
 	return pivot
+
+
+func set_hovered(value: bool) -> void:
+	outline_material.albedo_color = Color("fffef2") if value else Color("90ba83")
+	outline_mesh.scale = Vector3.ONE * (0.616 if value else 0.594)
+	wing_rim_material.albedo_color = Color("ffffff") if value else Color("aed6a0")
+
+
+func set_expression(value: String) -> void:
+	expression = value
+	for eye in eyes: eye.scale.y = -1.0 if value == "happy" else 1.0
+	mouth_line.visible = value != "happy"
+	happy_mouth.visible = value == "happy"
 
 
 func set_walk(value: Vector3) -> void:
@@ -121,14 +175,9 @@ func nudge_look(pixels: Vector2) -> void:
 func _process(delta: float) -> void:
 	phase += delta
 	var flap := sin(phase * TAU * flap_hz)
-	wing_left.rotation = Vector3(0, -0.3 * cos(phase * TAU * flap_hz), -(0.25 + 0.65 * flap))
-	wing_right.rotation = Vector3(0, 0.3 * cos(phase * TAU * flap_hz), 0.25 + 0.65 * flap)
+	wing_left.rotation = Vector3(0, -0.18 * cos(phase * TAU * flap_hz), -(0.08 + 0.3 * flap))
+	wing_right.rotation = Vector3(0, 0.18 * cos(phase * TAU * flap_hz), 0.08 + 0.3 * flap)
 	var hover := 0.025 * sin(phase * TAU * 0.8)
 	visual.position = Vector3(-walk.x * 0.01 - look_impulse.x, hover + walk.z * 0.008 + look_impulse.y, 0)
 	visual.rotation = Vector3(0.12 + walk.z * 0.04, -0.18 - walk.x * 0.08, 0.035 * sin(phase * 2.1) - walk.x * 0.05)
 	look_impulse = look_impulse.lerp(Vector2.ZERO, 1.0 - exp(-delta * 7.0))
-	# Short, occasional blinks, without a texture/animation asset.
-	var blink_time := fmod(phase, 4.6)
-	var openness := 1.0
-	if blink_time > 4.42: openness = maxf(0.08, absf(blink_time - 4.51) / 0.09)
-	for eye in eyes: eye.scale.y = openness
