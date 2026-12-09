@@ -1,0 +1,8338 @@
+{
+	"applied_axes": {
+		"forward": true,
+		"forward_negative": true,
+		"forward_positive": true,
+		"pitch": true,
+		"pitch_negative": true,
+		"pitch_positive": true,
+		"strafe": true,
+		"strafe_negative": true,
+		"strafe_positive": true,
+		"vertical": true,
+		"vertical_negative": true,
+		"vertical_positive": true,
+		"yaw": true,
+		"yaw_negative": true,
+		"yaw_positive": true
+	},
+	"check": "godot-live-lingbot",
+	"chunks": [
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 728.0,
+				"slot_ms": 205.200106371194,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803244651.13,
+				"t_sampled_ms": 1796803245471.94,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 6.0,
+			"chunk_ms": 820.798275992274,
+			"client_decode_ms": 0.187,
+			"client_queue_wait_ms": 14,
+			"client_receive_ms": 25776,
+			"frame_id": 96.0,
+			"frame_ready_ms": 558.804204687476,
+			"generation_fps": 19.4932183314559,
+			"gpu_allocated_gib": 10.1032500267029,
+			"gpu_peak_allocated_gib": 14.4354319572449,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3470.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 25790,
+			"rgb_sha256": "64780b9272f20fa7a9c85f7f1587c88d0fb65b057ca8b1031a3229964537d489",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 751.0,
+				"slot_ms": 205.410044640303,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803245471.93,
+				"t_sampled_ms": 1796803246293.58,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 7.0,
+			"chunk_ms": 821.632506325841,
+			"client_decode_ms": 0.323,
+			"client_queue_wait_ms": 2,
+			"client_receive_ms": 26976,
+			"frame_id": 112.0,
+			"frame_ready_ms": 559.009967371821,
+			"generation_fps": 19.4734262298707,
+			"gpu_allocated_gib": 10.1053471565247,
+			"gpu_peak_allocated_gib": 14.4373850822449,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3452.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 26978,
+			"rgb_sha256": "61f55f028a56fc8089717eb72bbf20537c9edd2e21b4e36f1d3fba8346f94de3",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 758.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 776.0,
+				"slot_ms": 205.824682023376,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803246293.57,
+				"t_sampled_ms": 1796803247116.92,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 8.0,
+			"chunk_ms": 823.305897414684,
+			"client_decode_ms": 0.219,
+			"client_queue_wait_ms": 58,
+			"client_receive_ms": 27870,
+			"frame_id": 128.0,
+			"frame_ready_ms": 560.838524252176,
+			"generation_fps": 19.4338459741909,
+			"gpu_allocated_gib": 10.1081175804138,
+			"gpu_peak_allocated_gib": 14.4399790763855,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3382.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 27928,
+			"rgb_sha256": "108f0d7f0002a31861772e3b116187d7413183b1f13bdadd696896849c38c1c5",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 796.0,
+				"slot_ms": 205.297767184675,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803247116.87,
+				"t_sampled_ms": 1796803247938.09,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 9.0,
+			"chunk_ms": 821.194093674421,
+			"client_decode_ms": 0.257,
+			"client_queue_wait_ms": 206,
+			"client_receive_ms": 28505,
+			"frame_id": 144.0,
+			"frame_ready_ms": 560.319300740957,
+			"generation_fps": 19.4838225496828,
+			"gpu_allocated_gib": 10.1091094017029,
+			"gpu_peak_allocated_gib": 14.4416117668152,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3406.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 28711,
+			"rgb_sha256": "4aef914747f7509270ef8d885112af73ab426111a63fce066f9edf38aab5db69",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 817.0,
+				"slot_ms": 205.893259961158,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803247938.06,
+				"t_sampled_ms": 1796803248761.67,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 10.0,
+			"chunk_ms": 823.5496096313,
+			"client_decode_ms": 0.181,
+			"client_queue_wait_ms": 248,
+			"client_receive_ms": 29363,
+			"frame_id": 160.0,
+			"frame_ready_ms": 558.270672336221,
+			"generation_fps": 19.4280949354868,
+			"gpu_allocated_gib": 10.1113829612732,
+			"gpu_peak_allocated_gib": 14.4438853263855,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3449.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 29611,
+			"rgb_sha256": "c7189d003b188b200cf792971c5b66af742e7fb9d15e9d0108d5f99b083bed90",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 835.0,
+				"slot_ms": 205.822601914406,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803248761.63,
+				"t_sampled_ms": 1796803249584.95,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 11.0,
+			"chunk_ms": 823.311345651746,
+			"client_decode_ms": 0.181,
+			"client_queue_wait_ms": 54,
+			"client_receive_ms": 30208,
+			"frame_id": 176.0,
+			"frame_ready_ms": 556.39055930078,
+			"generation_fps": 19.4337173713234,
+			"gpu_allocated_gib": 10.1136565208435,
+			"gpu_peak_allocated_gib": 14.4461588859558,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3514.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 30262,
+			"rgb_sha256": "50f155c6c2d32c1f251157fbf4f8931113ad9bd1d59aaec2fd0acdb939ec18c5",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 851.0,
+				"slot_ms": 205.516273155808,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803249584.92,
+				"t_sampled_ms": 1796803250407.02,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 12.0,
+			"chunk_ms": 822.046926245093,
+			"client_decode_ms": 0.225,
+			"client_queue_wait_ms": 143,
+			"client_receive_ms": 30968,
+			"frame_id": 192.0,
+			"frame_ready_ms": 559.865782037377,
+			"generation_fps": 19.4636090582858,
+			"gpu_allocated_gib": 10.1159300804138,
+			"gpu_peak_allocated_gib": 14.4484324455261,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3654.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 31111,
+			"rgb_sha256": "5348eb46ae31bea2427df0f251576d1bd94e1021fca23db7ec9b477259aeb91f",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 867.0,
+				"slot_ms": 205.713398754597,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803250406.99,
+				"t_sampled_ms": 1796803251229.87,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 13.0,
+			"chunk_ms": 822.842760011554,
+			"client_decode_ms": 0.207,
+			"client_queue_wait_ms": 85,
+			"client_receive_ms": 32026,
+			"frame_id": 208.0,
+			"frame_ready_ms": 559.629490599036,
+			"generation_fps": 19.4447843227974,
+			"gpu_allocated_gib": 10.1182036399841,
+			"gpu_peak_allocated_gib": 14.4507060050964,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3851.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 32111,
+			"rgb_sha256": "5f1bd38897f3fee6c63259da89b26bf0ccba715233b964a97ceb77848e0957b6",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 883.0,
+				"slot_ms": 205.44651011005,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803251229.84,
+				"t_sampled_ms": 1796803252051.65,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 14.0,
+			"chunk_ms": 821.801630780101,
+			"client_decode_ms": 0.199,
+			"client_queue_wait_ms": 8,
+			"client_receive_ms": 32620,
+			"frame_id": 224.0,
+			"frame_ready_ms": 561.439832672477,
+			"generation_fps": 19.4694186537594,
+			"gpu_allocated_gib": 10.1204771995544,
+			"gpu_peak_allocated_gib": 14.4529795646667,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 4056.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 32628,
+			"rgb_sha256": "a209a4520118dbca92726e8ea3a1eddcd594ac5b64ebdea1efd19fda1ac56b11",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 898.0,
+				"slot_ms": 205.708421301097,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803252051.63,
+				"t_sampled_ms": 1796803252874.49,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 15.0,
+			"chunk_ms": 822.836993262172,
+			"client_decode_ms": 0.212,
+			"client_queue_wait_ms": 306,
+			"client_receive_ms": 33305,
+			"frame_id": 240.0,
+			"frame_ready_ms": 557.336293160915,
+			"generation_fps": 19.4449205991181,
+			"gpu_allocated_gib": 10.1227507591248,
+			"gpu_peak_allocated_gib": 14.4552531242371,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 4182.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 33611,
+			"rgb_sha256": "a6c1dac8c6cd1fb8a234523c78383a22b615a299235faf33bf18a0c80ccb803c",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 914.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 923.0,
+				"slot_ms": 205.815356224775,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803252874.46,
+				"t_sampled_ms": 1796803253697.76,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 16.0,
+			"chunk_ms": 823.248540982604,
+			"client_decode_ms": 0.352,
+			"client_queue_wait_ms": 1,
+			"client_receive_ms": 34660,
+			"frame_id": 256.0,
+			"frame_ready_ms": 558.31390991807,
+			"generation_fps": 19.4351999469114,
+			"gpu_allocated_gib": 10.1250243186951,
+			"gpu_peak_allocated_gib": 14.4575266838074,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 4239.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 34661,
+			"rgb_sha256": "7ec0794e4b431b73afc803a1425384e26f8fb4c803a272e3ea235431590af4e5",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 940.0,
+				"slot_ms": 205.675857607275,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803253697.72,
+				"t_sampled_ms": 1796803254520.45,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 17.0,
+			"chunk_ms": 822.675170376897,
+			"client_decode_ms": 0.19,
+			"client_queue_wait_ms": 4,
+			"client_receive_ms": 35257,
+			"frame_id": 272.0,
+			"frame_ready_ms": 559.838596731424,
+			"generation_fps": 19.4487454783275,
+			"gpu_allocated_gib": 10.1272978782654,
+			"gpu_peak_allocated_gib": 14.4598002433777,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3991.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 35261,
+			"rgb_sha256": "7d370bfcba9c20d6e5d1918afb398c6164bf44052ccdaf56a9c8fe4373f7bc7a",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 956.0,
+				"slot_ms": 205.837297718972,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803254520.43,
+				"t_sampled_ms": 1796803255343.81,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 18.0,
+			"chunk_ms": 823.393588885665,
+			"client_decode_ms": 0.19,
+			"client_queue_wait_ms": 50,
+			"client_receive_ms": 35961,
+			"frame_id": 288.0,
+			"frame_ready_ms": 556.916195899248,
+			"generation_fps": 19.4317762683257,
+			"gpu_allocated_gib": 10.1295714378357,
+			"gpu_peak_allocated_gib": 14.462073802948,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3706.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 36011,
+			"rgb_sha256": "505a71ba58b8c8fd7c4b52a4ed4d2973a537150ef21b84c55f5f8589b3d9566f",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 974.0,
+				"slot_ms": 205.915003083646,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803255343.78,
+				"t_sampled_ms": 1796803256167.47,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 19.0,
+			"chunk_ms": 823.656955733895,
+			"client_decode_ms": 0.312,
+			"client_queue_wait_ms": 11,
+			"client_receive_ms": 37150,
+			"frame_id": 304.0,
+			"frame_ready_ms": 557.755576446652,
+			"generation_fps": 19.4255628980194,
+			"gpu_allocated_gib": 10.131844997406,
+			"gpu_peak_allocated_gib": 14.4643473625183,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3440.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 37161,
+			"rgb_sha256": "78aa6f5c10ffada3bce56b24ce4cdb55c90ac1bd1db35765743f5a6f45d422a8",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 990.0,
+				"slot_ms": 205.679394304752,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803256167.44,
+				"t_sampled_ms": 1796803256990.18,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 20.0,
+			"chunk_ms": 822.721110656857,
+			"client_decode_ms": 0.19,
+			"client_queue_wait_ms": 7,
+			"client_receive_ms": 37787,
+			"frame_id": 320.0,
+			"frame_ready_ms": 560.472263023257,
+			"generation_fps": 19.4476594714163,
+			"gpu_allocated_gib": 10.1341185569763,
+			"gpu_peak_allocated_gib": 14.4666209220886,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3281.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 37794,
+			"rgb_sha256": "e239673ff6d8dc3477e008b16c24b0523d61eec9233ab1c1ccc4320a374f144a",
+			"rollout": 0.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1005.0,
+				"slot_ms": 206.74222195521,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803256990.15,
+				"t_sampled_ms": 1796803257817.15,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 21.0,
+			"chunk_ms": 826.964510604739,
+			"client_decode_ms": 0.302,
+			"client_queue_wait_ms": 15,
+			"client_receive_ms": 38713,
+			"frame_id": 336.0,
+			"frame_ready_ms": 559.305023401976,
+			"generation_fps": 19.3478677679887,
+			"gpu_allocated_gib": 2.04911279678345,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 50.939453125,
+			"index": 0.0,
+			"jpeg_bytes": 3162.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 38728,
+			"rgb_sha256": "757c9ab1eedbf668f32082ff87010b5cccf34631dd15242cb1ab3655cebbcee7",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": true,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1021.0,
+				"slot_ms": 214.210076257586,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803257817.12,
+				"t_sampled_ms": 1796803258673.99,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 22.0,
+			"chunk_ms": 856.859423220158,
+			"client_decode_ms": 0.355,
+			"client_queue_wait_ms": 17,
+			"client_receive_ms": 39694,
+			"frame_id": 353.0,
+			"frame_ready_ms": 364.048993214965,
+			"generation_fps": 18.6728412694238,
+			"gpu_allocated_gib": 10.0877470970154,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 59.72265625,
+			"index": 1.0,
+			"jpeg_bytes": 3881.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 39711,
+			"rgb_sha256": "3cc862047226ea12e8e7339d95fe3e526746b4280c8b06d7b2d6bd706ef8ce79",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1033.0,
+				"slot_ms": 128.822085447609,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803258673.96,
+				"t_sampled_ms": 1796803259189.28,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 23.0,
+			"chunk_ms": 515.260968357325,
+			"client_decode_ms": 0.25,
+			"client_queue_wait_ms": 6,
+			"client_receive_ms": 39938,
+			"frame_id": 368.0,
+			"frame_ready_ms": 389.957740902901,
+			"generation_fps": 31.0522259254543,
+			"gpu_allocated_gib": 10.0918822288513,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3692.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 39944,
+			"rgb_sha256": "b1a3699d7059038fb18b2ad6e0fb0b6f840203ba51ba1cf02ce9999dbea5a679",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1045.0,
+				"slot_ms": 156.462008133531,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803259189.25,
+				"t_sampled_ms": 1796803259815.13,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 24.0,
+			"chunk_ms": 625.864649191499,
+			"client_decode_ms": 0.188,
+			"client_queue_wait_ms": 32,
+			"client_receive_ms": 40412,
+			"frame_id": 384.0,
+			"frame_ready_ms": 449.96352866292,
+			"generation_fps": 25.564632897335,
+			"gpu_allocated_gib": 10.0941557884216,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3689.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 40444,
+			"rgb_sha256": "653ea5000a44d53f5f29dd21bfac74aa4a9d1f873589aa20518a8bbf8a179fba",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 1061.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1067.0,
+				"slot_ms": 174.371751956642,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803259815.1,
+				"t_sampled_ms": 1796803260512.64,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 25.0,
+			"chunk_ms": 697.490179911256,
+			"client_decode_ms": 0.297,
+			"client_queue_wait_ms": 6,
+			"client_receive_ms": 41872,
+			"frame_id": 400.0,
+			"frame_ready_ms": 512.752201408148,
+			"generation_fps": 22.9393910635928,
+			"gpu_allocated_gib": 10.0964293479919,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3672.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 41878,
+			"rgb_sha256": "bafba04e521846630d9e70e5094984960234c7f179f5502e827a7f1d1d92c041",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1082.0,
+				"slot_ms": 193.193016108125,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803260512.59,
+				"t_sampled_ms": 1796803261285.38,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 26.0,
+			"chunk_ms": 772.771775722504,
+			"client_decode_ms": 0.203,
+			"client_queue_wait_ms": 5,
+			"client_receive_ms": 42239,
+			"frame_id": 416.0,
+			"frame_ready_ms": 559.051224961877,
+			"generation_fps": 20.7046899261309,
+			"gpu_allocated_gib": 10.0987029075623,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3538.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 42244,
+			"rgb_sha256": "afaf33016c9e2956c1f3b4e8f8dc52c6a3a7fe0f4afc5a83d75744e7c808c390",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1095.0,
+				"slot_ms": 205.476927105337,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803261285.36,
+				"t_sampled_ms": 1796803262107.29,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 27.0,
+			"chunk_ms": 821.887068450451,
+			"client_decode_ms": 0.527,
+			"client_queue_wait_ms": 0,
+			"client_receive_ms": 43377,
+			"frame_id": 432.0,
+			"frame_ready_ms": 561.207378283143,
+			"generation_fps": 19.4673947482416,
+			"gpu_allocated_gib": 10.1009764671326,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3416.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 43377,
+			"rgb_sha256": "ead58056357f5b03b982bf429c00a880f4b60515bf3dde165640a396f8bd1dbf",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1116.0,
+				"slot_ms": 206.931669730693,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803262107.27,
+				"t_sampled_ms": 1796803262935.02,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 28.0,
+			"chunk_ms": 827.741894870996,
+			"client_decode_ms": 0.212,
+			"client_queue_wait_ms": 28,
+			"client_receive_ms": 43550,
+			"frame_id": 448.0,
+			"frame_ready_ms": 556.905852630734,
+			"generation_fps": 19.3296969733465,
+			"gpu_allocated_gib": 10.1032500267029,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3205.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 43578,
+			"rgb_sha256": "cf454366fe88ed3945ff465fe33f70250f05a22a6885740e06f120e0808c6d38",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1132.0,
+				"slot_ms": 206.008794251829,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803262934.99,
+				"t_sampled_ms": 1796803263759.05,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 29.0,
+			"chunk_ms": 824.039923027158,
+			"client_decode_ms": 0.181,
+			"client_queue_wait_ms": 17,
+			"client_receive_ms": 44894,
+			"frame_id": 464.0,
+			"frame_ready_ms": 558.248985558748,
+			"generation_fps": 19.4165349916823,
+			"gpu_allocated_gib": 10.1055235862732,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 3053.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 44911,
+			"rgb_sha256": "7aa96c54f5119b09590af2df8bfcf86d527af88a1fd1df174917229c58154935",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1146.0,
+				"slot_ms": 206.067489925772,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803263759.03,
+				"t_sampled_ms": 1796803264583.32,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 30.0,
+			"chunk_ms": 824.269607663155,
+			"client_decode_ms": 0.227,
+			"client_queue_wait_ms": 10,
+			"client_receive_ms": 45451,
+			"frame_id": 480.0,
+			"frame_ready_ms": 558.825680986047,
+			"generation_fps": 19.411124529219,
+			"gpu_allocated_gib": 10.1077971458435,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2942.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 45461,
+			"rgb_sha256": "e84795ebdcaeb89fec5d7968c073df64e893e0966b07729b6fe991be18c0f50c",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1165.0,
+				"slot_ms": 206.189699005336,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803264583.3,
+				"t_sampled_ms": 1796803265408.08,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 31.0,
+			"chunk_ms": 824.761498719454,
+			"client_decode_ms": 0.314,
+			"client_queue_wait_ms": 312,
+			"client_receive_ms": 45999,
+			"frame_id": 496.0,
+			"frame_ready_ms": 561.646753922105,
+			"generation_fps": 19.399547656919,
+			"gpu_allocated_gib": 10.1100707054138,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2821.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 46311,
+			"rgb_sha256": "48667bf87761eaad35e068e332be27ecd248ebe3c73b84a54d810b56d26d9273",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1181.0,
+				"slot_ms": 206.410794518888,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803265408.06,
+				"t_sampled_ms": 1796803266233.73,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 32.0,
+			"chunk_ms": 825.638607144356,
+			"client_decode_ms": 0.192,
+			"client_queue_wait_ms": 360,
+			"client_receive_ms": 46817,
+			"frame_id": 512.0,
+			"frame_ready_ms": 559.680666774511,
+			"generation_fps": 19.3789387530452,
+			"gpu_allocated_gib": 10.1123442649841,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2755.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 47177,
+			"rgb_sha256": "dcf7055325ca7dab3bfd1c4d1c2486a1ef14e894aa86951889bbd62a02dd0f18",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1198.0,
+				"slot_ms": 206.478329841048,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803266233.7,
+				"t_sampled_ms": 1796803267059.65,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 33.0,
+			"chunk_ms": 825.90489089489,
+			"client_decode_ms": 0.274,
+			"client_queue_wait_ms": 225,
+			"client_receive_ms": 47769,
+			"frame_id": 528.0,
+			"frame_ready_ms": 557.898100465536,
+			"generation_fps": 19.3726907013029,
+			"gpu_allocated_gib": 10.1146178245544,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2702.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 47994,
+			"rgb_sha256": "ad3932d44f9072271a8b197998900874cbcbd2644aeab4147128c9320cd686fe",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 1208.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1221.0,
+				"slot_ms": 205.957677680999,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803267059.61,
+				"t_sampled_ms": 1796803267883.48,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 34.0,
+			"chunk_ms": 823.840968310833,
+			"client_decode_ms": 0.275,
+			"client_queue_wait_ms": 216,
+			"client_receive_ms": 48578,
+			"frame_id": 544.0,
+			"frame_ready_ms": 558.551488444209,
+			"generation_fps": 19.4212240170645,
+			"gpu_allocated_gib": 10.1168913841248,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2648.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 48794,
+			"rgb_sha256": "6d33b8ed4e0143380a9f2a7e09194d09371df6945fec8d3418c225990340c1ec",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1238.0,
+				"slot_ms": 206.3202788122,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803267883.44,
+				"t_sampled_ms": 1796803268708.75,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 35.0,
+			"chunk_ms": 825.265996158123,
+			"client_decode_ms": 0.212,
+			"client_queue_wait_ms": 370,
+			"client_receive_ms": 49191,
+			"frame_id": 560.0,
+			"frame_ready_ms": 557.092435657978,
+			"generation_fps": 19.3876884234721,
+			"gpu_allocated_gib": 10.1191649436951,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2602.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 49561,
+			"rgb_sha256": "6e9c9e4fe87267f9df4122e8d9b6a394918e56263e4c1cc85a5364e1c6018896",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1254.0,
+				"slot_ms": 206.141971983016,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803268708.73,
+				"t_sampled_ms": 1796803269533.32,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 36.0,
+			"chunk_ms": 824.582299217582,
+			"client_decode_ms": 0.182,
+			"client_queue_wait_ms": 191,
+			"client_receive_ms": 50120,
+			"frame_id": 576.0,
+			"frame_ready_ms": 561.607060953975,
+			"generation_fps": 19.4037635966499,
+			"gpu_allocated_gib": 10.1214385032654,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2566.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 50311,
+			"rgb_sha256": "2adaf83c4f932e7529a088cdf33cee6a3892be7a6541b2b3f06834984b590ea4",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1271.0,
+				"slot_ms": 206.522587221116,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803269533.29,
+				"t_sampled_ms": 1796803270359.42,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 37.0,
+			"chunk_ms": 826.085448265076,
+			"client_decode_ms": 0.165,
+			"client_queue_wait_ms": 312,
+			"client_receive_ms": 50832,
+			"frame_id": 592.0,
+			"frame_ready_ms": 561.702016741037,
+			"generation_fps": 19.3684564152568,
+			"gpu_allocated_gib": 10.1237120628357,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2568.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 51144,
+			"rgb_sha256": "b461a7ae56cd2dfba359d22aa2b171a0e788308084c74fee9d3b3046346888b7",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1288.0,
+				"slot_ms": 207.08179473877,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803270359.38,
+				"t_sampled_ms": 1796803271187.74,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 38.0,
+			"chunk_ms": 828.291095793247,
+			"client_decode_ms": 0.305,
+			"client_queue_wait_ms": 1,
+			"client_receive_ms": 52576,
+			"frame_id": 608.0,
+			"frame_ready_ms": 558.67438390851,
+			"generation_fps": 19.3168803591652,
+			"gpu_allocated_gib": 10.125985622406,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2522.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 52577,
+			"rgb_sha256": "85b65fa281a4712ead1e8a743487333544fa38c856638a537d42b5872f75ad6b",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1304.0,
+				"slot_ms": 206.731508951634,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803271187.71,
+				"t_sampled_ms": 1796803272014.67,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 39.0,
+			"chunk_ms": 826.944330707192,
+			"client_decode_ms": 0.28,
+			"client_queue_wait_ms": 9,
+			"client_receive_ms": 52851,
+			"frame_id": 624.0,
+			"frame_ready_ms": 559.899035841227,
+			"generation_fps": 19.348339913422,
+			"gpu_allocated_gib": 10.1282591819763,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2467.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 52860,
+			"rgb_sha256": "1240d6ce6d89ffd1f92abcf5b16f5177d87d40bdfa605073c5c9b8c5991bfe71",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1320.0,
+				"slot_ms": 206.599949393421,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803272014.64,
+				"t_sampled_ms": 1796803272841.1,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 40.0,
+			"chunk_ms": 826.331524178386,
+			"client_decode_ms": 0.235,
+			"client_queue_wait_ms": 119,
+			"client_receive_ms": 53608,
+			"frame_id": 640.0,
+			"frame_ready_ms": 561.168583109975,
+			"generation_fps": 19.3626886205372,
+			"gpu_allocated_gib": 10.1305327415466,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2412.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 53727,
+			"rgb_sha256": "ee9a371f330f99ce0860365723a2644bc62f4cca5711df772735d768fff80ec1",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyA"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1338.0,
+				"slot_ms": 206.399119924754,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": -0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": -0.5,
+				"t0_ms": 1796803272841.04,
+				"t_sampled_ms": 1796803273666.66,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 41.0,
+			"chunk_ms": 825.653770938516,
+			"client_decode_ms": 0.169,
+			"client_queue_wait_ms": 110,
+			"client_receive_ms": 54367,
+			"frame_id": 656.0,
+			"frame_ready_ms": 561.494721099734,
+			"generation_fps": 19.3785828432818,
+			"gpu_allocated_gib": 10.1328063011169,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2388.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 54477,
+			"rgb_sha256": "db19f7e013ad858f5765fd6dd9557784da7caa1388943be95fb528f805c1ce91",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 1355.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1357.0,
+				"slot_ms": 206.342264078557,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803273666.63,
+				"t_sampled_ms": 1796803274492.04,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 42.0,
+			"chunk_ms": 825.335096567869,
+			"client_decode_ms": 0.155,
+			"client_queue_wait_ms": 137,
+			"client_receive_ms": 55323,
+			"frame_id": 672.0,
+			"frame_ready_ms": 561.49635091424,
+			"generation_fps": 19.3860652073752,
+			"gpu_allocated_gib": 10.1350798606873,
+			"gpu_peak_allocated_gib": 14.4688944816589,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2320.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 55460,
+			"rgb_sha256": "17c7bfb14e1908a4ecfa3b24010c4a80a0b8761df522897c61e989a5121ba9db",
+			"rollout": 1.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1375.0,
+				"slot_ms": 207.568985875696,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803274492.0,
+				"t_sampled_ms": 1796803275322.32,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 43.0,
+			"chunk_ms": 830.32763376832,
+			"client_decode_ms": 0.193,
+			"client_queue_wait_ms": 2,
+			"client_receive_ms": 56192,
+			"frame_id": 688.0,
+			"frame_ready_ms": 562.429388985038,
+			"generation_fps": 19.2695020005372,
+			"gpu_allocated_gib": 2.04464960098267,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 60.69140625,
+			"index": 0.0,
+			"jpeg_bytes": 2373.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 56194,
+			"rgb_sha256": "5462dd02dc814446949e683532d1f8cfbde740b963bbffe3d8d519473d5b3469",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1404.0,
+				"slot_ms": 129.993988201022,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803276186.44,
+				"t_sampled_ms": 1796803276706.44,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 45.0,
+			"chunk_ms": 519.878409802914,
+			"client_decode_ms": 0.208,
+			"client_queue_wait_ms": 22,
+			"client_receive_ms": 57088,
+			"frame_id": 720.0,
+			"frame_ready_ms": 392.894817516208,
+			"generation_fps": 30.7764271381564,
+			"gpu_allocated_gib": 10.0918822288513,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3574.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 57110,
+			"rgb_sha256": "b6dd5d0f3ffa3588b2fad0fe8bd4e2947f9d7ea7a09001896f179daf9d32033b",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1414.0,
+				"slot_ms": 157.500274479389,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803276706.41,
+				"t_sampled_ms": 1796803277336.45,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 46.0,
+			"chunk_ms": 630.06279990077,
+			"client_decode_ms": 0.201,
+			"client_queue_wait_ms": 14,
+			"client_receive_ms": 57996,
+			"frame_id": 736.0,
+			"frame_ready_ms": 450.588922947645,
+			"generation_fps": 25.3942940331025,
+			"gpu_allocated_gib": 10.0941557884216,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3534.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 58010,
+			"rgb_sha256": "3da56ded2daa4fcc4ed4ce13f46717582f8133a0a8c27235d0eb7e63eb381d16",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1430.0,
+				"slot_ms": 175.34618312493,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803277336.41,
+				"t_sampled_ms": 1796803278037.83,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 47.0,
+			"chunk_ms": 701.380459591746,
+			"client_decode_ms": 0.254,
+			"client_queue_wait_ms": 13,
+			"client_receive_ms": 58681,
+			"frame_id": 752.0,
+			"frame_ready_ms": 512.443587183952,
+			"generation_fps": 22.8121553447799,
+			"gpu_allocated_gib": 10.0964293479919,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3426.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 58694,
+			"rgb_sha256": "fb6a91ec64e15afbbc51f186d257be847d0d473a7de739087c2855a7ea777b85",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1447.0,
+				"slot_ms": 193.247551564127,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803278037.8,
+				"t_sampled_ms": 1796803278810.82,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 48.0,
+			"chunk_ms": 772.997047752142,
+			"client_decode_ms": 0.334,
+			"client_queue_wait_ms": 351,
+			"client_receive_ms": 59176,
+			"frame_id": 768.0,
+			"frame_ready_ms": 557.329503819346,
+			"generation_fps": 20.6986560253078,
+			"gpu_allocated_gib": 10.0987029075623,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3355.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 59527,
+			"rgb_sha256": "4ea2532a4db4fbb8bb674598d2c62a6106780fd6fb9f601ce0230c5d7e6a0a5f",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1462.0,
+				"slot_ms": 206.685004290193,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803278810.79,
+				"t_sampled_ms": 1796803279637.56,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 49.0,
+			"chunk_ms": 826.75358094275,
+			"client_decode_ms": 0.324,
+			"client_queue_wait_ms": 211,
+			"client_receive_ms": 60316,
+			"frame_id": 784.0,
+			"frame_ready_ms": 557.430347427726,
+			"generation_fps": 19.3528039899811,
+			"gpu_allocated_gib": 10.1009764671326,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3262.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 60527,
+			"rgb_sha256": "764cb22561f8b96974685461e409efd9e48fddcd06d9a6f75d6a55fd37ca0b70",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyE"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1480.0,
+				"slot_ms": 206.341103184968,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803279637.53,
+				"t_sampled_ms": 1796803280462.92,
+				"time_scale": 1.0,
+				"vertical": 0.5,
+				"yaw": 0.0
+			},
+			"chunk": 50.0,
+			"chunk_ms": 825.338110327721,
+			"client_decode_ms": 0.179,
+			"client_queue_wait_ms": 244,
+			"client_receive_ms": 61033,
+			"frame_id": 800.0,
+			"frame_ready_ms": 562.54006922245,
+			"generation_fps": 19.3859944182716,
+			"gpu_allocated_gib": 10.1032500267029,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3167.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 61277,
+			"rgb_sha256": "46e01610ee3682c3268d01c0dd2224e80fdd6875803f7eeb1dbef3a1e22329f5",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 1502.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1504.0,
+				"slot_ms": 206.880045123398,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803280462.89,
+				"t_sampled_ms": 1796803281290.47,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 51.0,
+			"chunk_ms": 827.537911012769,
+			"client_decode_ms": 0.179,
+			"client_queue_wait_ms": 120,
+			"client_receive_ms": 61973,
+			"frame_id": 816.0,
+			"frame_ready_ms": 564.57849778235,
+			"generation_fps": 19.3344616446861,
+			"gpu_allocated_gib": 10.1055235862732,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3171.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 62093,
+			"rgb_sha256": "ce0a89702ed2ea033be0752ad03082408db5520bd9af1cf10ad1e3806a00632a",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1520.0,
+				"slot_ms": 207.768915221095,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803281290.41,
+				"t_sampled_ms": 1796803282121.52,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 52.0,
+			"chunk_ms": 831.068817526102,
+			"client_decode_ms": 0.149,
+			"client_queue_wait_ms": 149,
+			"client_receive_ms": 62761,
+			"frame_id": 832.0,
+			"frame_ready_ms": 558.14572237432,
+			"generation_fps": 19.2523166103479,
+			"gpu_allocated_gib": 10.1077971458435,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3312.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 62910,
+			"rgb_sha256": "a646fd25bfc5f3a3a238319aa6577ae984eae08e800ddb3755b87d21a62b1227",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1537.0,
+				"slot_ms": 206.37445198372,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803282121.49,
+				"t_sampled_ms": 1796803282947.02,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 53.0,
+			"chunk_ms": 825.507275760174,
+			"client_decode_ms": 0.16,
+			"client_queue_wait_ms": 29,
+			"client_receive_ms": 63531,
+			"frame_id": 848.0,
+			"frame_ready_ms": 559.944896027446,
+			"generation_fps": 19.3820217820204,
+			"gpu_allocated_gib": 10.1100707054138,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3433.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 63560,
+			"rgb_sha256": "f44cfdfcabff4fe0fdd3a17627cc1be73eb05eeae14786c718c1c5e23a8132b4",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1550.0,
+				"slot_ms": 207.08200475201,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803282946.99,
+				"t_sampled_ms": 1796803283775.34,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 54.0,
+			"chunk_ms": 828.325156122446,
+			"client_decode_ms": 0.269,
+			"client_queue_wait_ms": 83,
+			"client_receive_ms": 64494,
+			"frame_id": 864.0,
+			"frame_ready_ms": 557.636952027678,
+			"generation_fps": 19.3160860584015,
+			"gpu_allocated_gib": 10.1123442649841,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3497.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 64577,
+			"rgb_sha256": "c7f061266fe3ed012343e50bec88bdd6b5339d6e1bc54b57b733ec7686a99959",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1569.0,
+				"slot_ms": 206.704573705792,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803283775.32,
+				"t_sampled_ms": 1796803284602.17,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 55.0,
+			"chunk_ms": 826.798170804977,
+			"client_decode_ms": 0.191,
+			"client_queue_wait_ms": 178,
+			"client_receive_ms": 65199,
+			"frame_id": 880.0,
+			"frame_ready_ms": 561.248255893588,
+			"generation_fps": 19.3517602783546,
+			"gpu_allocated_gib": 10.1146178245544,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3556.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 65377,
+			"rgb_sha256": "2dafef725761455dd71ee6241e6e670d00f8a5f3c30448fd9d2f63809e13e9a7",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1586.0,
+				"slot_ms": 206.955963280052,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803284602.13,
+				"t_sampled_ms": 1796803285429.99,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 56.0,
+			"chunk_ms": 827.833218500018,
+			"client_decode_ms": 0.403,
+			"client_queue_wait_ms": 36,
+			"client_receive_ms": 66291,
+			"frame_id": 896.0,
+			"frame_ready_ms": 563.173595815897,
+			"generation_fps": 19.3275645896295,
+			"gpu_allocated_gib": 10.1168913841248,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3666.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 66327,
+			"rgb_sha256": "d2ef78c0e4f09952ffd9ac6f394d801ecae3e47e6fffd59fe488f1cdccc1bdc3",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1603.0,
+				"slot_ms": 207.884702365845,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803285429.96,
+				"t_sampled_ms": 1796803286261.52,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 57.0,
+			"chunk_ms": 831.553310155869,
+			"client_decode_ms": 0.336,
+			"client_queue_wait_ms": 9,
+			"client_receive_ms": 67401,
+			"frame_id": 912.0,
+			"frame_ready_ms": 562.066983431578,
+			"generation_fps": 19.2410995237346,
+			"gpu_allocated_gib": 10.1191649436951,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3585.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 67410,
+			"rgb_sha256": "51bd7dbe8f7e2ae91189b443069569c5b76b1ff5962ef983115a623b22ef3853",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1620.0,
+				"slot_ms": 206.901206634939,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803286261.5,
+				"t_sampled_ms": 1796803287089.13,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 58.0,
+			"chunk_ms": 827.603304758668,
+			"client_decode_ms": 0.249,
+			"client_queue_wait_ms": 111,
+			"client_receive_ms": 67765,
+			"frame_id": 928.0,
+			"frame_ready_ms": 559.003395959735,
+			"generation_fps": 19.3329339165286,
+			"gpu_allocated_gib": 10.1214385032654,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3433.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 67876,
+			"rgb_sha256": "32ccb8f5e1fd9115edaf3d7c8056fd382ad692f4a14674a059631808fc2ed43c",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyQ"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1636.0,
+				"slot_ms": 206.465160939842,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": -0.5,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803287089.1,
+				"t_sampled_ms": 1796803287914.99,
+				"time_scale": 1.0,
+				"vertical": -0.5,
+				"yaw": 0.0
+			},
+			"chunk": 59.0,
+			"chunk_ms": 825.855216011405,
+			"client_decode_ms": 0.152,
+			"client_queue_wait_ms": 336,
+			"client_receive_ms": 68508,
+			"frame_id": 944.0,
+			"frame_ready_ms": 560.385746881366,
+			"generation_fps": 19.3738559614293,
+			"gpu_allocated_gib": 10.1237120628357,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3238.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 68844,
+			"rgb_sha256": "35b9438297a873d11a7cbb6f59f4af015ba12c80807abd3c0505a1134e183eaf",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0118232577486798,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1657.0,
+				"slot_ms": 206.161439418793,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.00909481378256233,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0202106983653843
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0272844408658264,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0606320950961529
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0109137763463306,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0242528380384612
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803287914.96,
+				"t_sampled_ms": 1796803288739.63,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0262739078749996
+			},
+			"chunk": 60.0,
+			"chunk_ms": 824.661293998361,
+			"client_decode_ms": 0.2,
+			"client_queue_wait_ms": 271,
+			"client_receive_ms": 69355,
+			"frame_id": 960.0,
+			"frame_ready_ms": 561.813611537218,
+			"generation_fps": 19.4019048989485,
+			"gpu_allocated_gib": 10.125985622406,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3048.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 69626,
+			"rgb_sha256": "1bf9823fb4bf458cd989b023dcb759ef0430038e0ba0cb838d983456288c5a39",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0258468471953692,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1676.0,
+				"slot_ms": 206.74667134881,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0272072075740729,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0604604655467984
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0272072075740729,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0604604655467984
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0217657660592583,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0483683724374388
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0272072075740729,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0604604655467984
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803288739.61,
+				"t_sampled_ms": 1796803289566.61,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0574374422694585
+			},
+			"chunk": 61.0,
+			"chunk_ms": 826.997527852654,
+			"client_decode_ms": 0.184,
+			"client_queue_wait_ms": 288,
+			"client_receive_ms": 70272,
+			"frame_id": 976.0,
+			"frame_ready_ms": 563.999470323324,
+			"generation_fps": 19.3470953190693,
+			"gpu_allocated_gib": 10.1282591819763,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3034.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 70560,
+			"rgb_sha256": "2ad7ded8bf6e9afecfd9ea5f04c057073972118a410e12916e94ffc7c4876792",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0203886424852269,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1691.0,
+				"slot_ms": 206.916654948145,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0163109139881815,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0362464780898355
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0163109139881815,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0362464780898355
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.032621827976363,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.072492956179671
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0163109139881815,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0362464780898355
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803289566.59,
+				"t_sampled_ms": 1796803290394.28,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0453080976122944
+			},
+			"chunk": 62.0,
+			"chunk_ms": 827.647626399994,
+			"client_decode_ms": 0.178,
+			"client_queue_wait_ms": 8,
+			"client_receive_ms": 71402,
+			"frame_id": 992.0,
+			"frame_ready_ms": 561.051247641444,
+			"generation_fps": 19.3318986119672,
+			"gpu_allocated_gib": 10.1305327415466,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 3002.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 71410,
+			"rgb_sha256": "91c9f6e7de98d7a128e207614b2345f405f1254b311326b3c87db25aa092a63a",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0231894132021711,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1708.0,
+				"slot_ms": 206.182434223592,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0218253300726317,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0485007369209523
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0109126650363158,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0242503684604761
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0272816625907896,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0606259211511904
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0327379951089475,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0727511053814284
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803290394.26,
+				"t_sampled_ms": 1796803291219.01,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0515320329785118
+			},
+			"chunk": 63.0,
+			"chunk_ms": 824.73435997963,
+			"client_decode_ms": 0.191,
+			"client_queue_wait_ms": 3,
+			"client_receive_ms": 71973,
+			"frame_id": 1008.0,
+			"frame_ready_ms": 565.498076379299,
+			"generation_fps": 19.4001860191628,
+			"gpu_allocated_gib": 10.1328063011169,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 2950.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 71976,
+			"rgb_sha256": "9b6eecac38bc4af61486aad8a941c536f97b0208f52b0ff7db1277086cba9a38",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0243569996723928,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1726.0,
+				"slot_ms": 207.845781929791,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0270633329693253,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.060140744180329
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.00541266659386505,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0120281488360658
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0324759995631903,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0721688930163948
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0324759995631903,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0721688930163948
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803291218.99,
+				"t_sampled_ms": 1796803292050.4,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0541266697622961
+			},
+			"chunk": 64.0,
+			"chunk_ms": 831.379979848862,
+			"client_decode_ms": 0.16,
+			"client_queue_wait_ms": 251,
+			"client_receive_ms": 72659,
+			"frame_id": 1024.0,
+			"frame_ready_ms": 561.883311718702,
+			"generation_fps": 19.2451110055701,
+			"gpu_allocated_gib": 10.1350798606873,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 2975.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 72910,
+			"rgb_sha256": "ed8fd903d3c16cbd6929c13a9a4ebc8b1b288c9361b93f062ab219a00c38e8f5",
+			"rollout": 2.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0204178870388245,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1741.0,
+				"slot_ms": 206.620288081467,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0108895397540397,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0241989789406768
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0163343096310596,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0362984684110152
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0381133891391391,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0846964262923688
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0163343096310596,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0362984684110152
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803292050.37,
+				"t_sampled_ms": 1796803292876.87,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.045373085513769
+			},
+			"chunk": 65.0,
+			"chunk_ms": 826.492808759212,
+			"client_decode_ms": 0.147,
+			"client_queue_wait_ms": 30,
+			"client_receive_ms": 73830,
+			"frame_id": 1040.0,
+			"frame_ready_ms": 561.404639855027,
+			"generation_fps": 19.3589101204889,
+			"gpu_allocated_gib": 2.04911279678345,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 70.443359375,
+			"index": 0.0,
+			"jpeg_bytes": 2985.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 73860,
+			"rgb_sha256": "9c7ca2b638ddc2311dc54fc759a5054e515d67b282683709ab754d334cd470d8",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": true,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0221928558801219,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1758.0,
+				"slot_ms": 215.440936852247,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0208873937695265,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0464164338779226
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0261092422119081,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0580205423474033
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0261092422119081,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0580205423474033
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0156655453271449,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.034812325408442
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803292876.86,
+				"t_sampled_ms": 1796803293738.64,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0493174609952928
+			},
+			"chunk": 66.0,
+			"chunk_ms": 861.771939322352,
+			"client_decode_ms": 0.158,
+			"client_queue_wait_ms": 314,
+			"client_receive_ms": 74096,
+			"frame_id": 1056.0,
+			"frame_ready_ms": 291.140023618937,
+			"generation_fps": 18.5663970592747,
+			"gpu_allocated_gib": 10.0877470970154,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 79.2265625,
+			"index": 0.0,
+			"jpeg_bytes": 3903.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 74410,
+			"rgb_sha256": "b46a6859ea2c8ebb48afb51767692cd4a84c80dacc61604d6121274aad1e14b1",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0238423523017704,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1769.0,
+				"slot_ms": 129.758580122143,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0260098388746586,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0577996460267997
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.00866994629155288,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0192665486755999
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0173398925831058,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0385330973511998
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0433497314577644,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0963327433779996
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803293738.62,
+				"t_sampled_ms": 1796803294257.68,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0529830088578998
+			},
+			"chunk": 67.0,
+			"chunk_ms": 519.010519608855,
+			"client_decode_ms": 0.27,
+			"client_queue_wait_ms": 372,
+			"client_receive_ms": 74672,
+			"frame_id": 1072.0,
+			"frame_ready_ms": 390.520729124546,
+			"generation_fps": 30.8278915272434,
+			"gpu_allocated_gib": 10.0918822288513,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3646.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 75044,
+			"rgb_sha256": "33d103dd56506d31d0570c50564dfe2e231844d139b80103bda66624dc5b4ee8",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": -0.0232789764927469,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1782.0,
+				"slot_ms": 157.062306534499,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0286510479910731,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.063669000033458
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0214882859933048,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0477517500250935
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0143255239955366,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.031834500016729
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0286510479910731,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.063669000033458
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803294257.65,
+				"t_sampled_ms": 1796803294885.93,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0517310625271846
+			},
+			"chunk": 68.0,
+			"chunk_ms": 628.206687048078,
+			"client_decode_ms": 0.157,
+			"client_queue_wait_ms": 364,
+			"client_receive_ms": 75379,
+			"frame_id": 1088.0,
+			"frame_ready_ms": 450.731633231044,
+			"generation_fps": 25.4693245549223,
+			"gpu_allocated_gib": 10.0941557884216,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3551.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 75743,
+			"rgb_sha256": "19aa48095f98750db3bf1a4061e9410c779f19b70196161e6d6fe9dfd385f41c",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.00053376968310844,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1801.0,
+				"slot_ms": 175.637546461076,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": -0.0192157077435,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0427015757798811
+					},
+					{
+						"forward": 0.0,
+						"pitch": -0.0170806290110662,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0379569562487832
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0192157077435,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0427015757798811
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0192157077435,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0427015757798811
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803294885.9,
+				"t_sampled_ms": 1796803295588.48,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.00118615488277447
+			},
+			"chunk": 69.0,
+			"chunk_ms": 702.586229890585,
+			"client_decode_ms": 0.457,
+			"client_queue_wait_ms": 343,
+			"client_receive_ms": 76300,
+			"frame_id": 1104.0,
+			"frame_ready_ms": 513.567604124546,
+			"generation_fps": 22.7730053896612,
+			"gpu_allocated_gib": 10.0964293479919,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3531.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 76643,
+			"rgb_sha256": "f15a5ec3bcc7ef76a73f6ba52fd924c3d2fc2d35295d6bc05d2310e984878ac7",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0232555140118821,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1817.0,
+				"slot_ms": 193.502482026815,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0232555140118821,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0516789236771351
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.011627757005941,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0258394618385676
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0290693925148526,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0645986545964189
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0290693925148526,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0645986545964189
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803295588.45,
+				"t_sampled_ms": 1796803296362.49,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0516789236771351
+			},
+			"chunk": 70.0,
+			"chunk_ms": 773.948047310114,
+			"client_decode_ms": 0.189,
+			"client_queue_wait_ms": 11,
+			"client_receive_ms": 77382,
+			"frame_id": 1120.0,
+			"frame_ready_ms": 562.69970536232,
+			"generation_fps": 20.6732222603424,
+			"gpu_allocated_gib": 10.0987029075623,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3446.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 77393,
+			"rgb_sha256": "59c72cc2ad6eb45993af6b376c5257c694684821b8bd52a2fa6bc7814b4103c8",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0231063972839024,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1834.0,
+				"slot_ms": 206.923199817538,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.027183996804591,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0604088860554172
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0163103980827546,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0362453316332503
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.027183996804591,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0604088860554172
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0217471974436728,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0483271088443338
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803296362.46,
+				"t_sampled_ms": 1796803297190.18,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0513475531471046
+			},
+			"chunk": 71.0,
+			"chunk_ms": 827.750084921718,
+			"client_decode_ms": 0.199,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 78481,
+			"frame_id": 1136.0,
+			"frame_ready_ms": 561.52106449008,
+			"generation_fps": 19.3295057185203,
+			"gpu_allocated_gib": 10.1009764671326,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3395.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 78493,
+			"rgb_sha256": "79fcf833e37268fca2f82987c9146fc3d8ce6db253fc1805108b4ca2570fe24b",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0217979521105239,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1850.0,
+				"slot_ms": 206.441396847367,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0217979521105239,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0484398970008593
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.00544948802763096,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0121099742502148
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0435959042210477,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0968797940017187
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0163484640828929,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0363299227506445
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803297190.16,
+				"t_sampled_ms": 1796803298015.95,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0484398970008593
+			},
+			"chunk": 72.0,
+			"chunk_ms": 825.752327218652,
+			"client_decode_ms": 0.254,
+			"client_queue_wait_ms": 4,
+			"client_receive_ms": 78689,
+			"frame_id": 1152.0,
+			"frame_ready_ms": 561.965299770236,
+			"generation_fps": 19.3762699451204,
+			"gpu_allocated_gib": 10.1032500267029,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3361.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 78693,
+			"rgb_sha256": "aff0ab5734617c78ac65c0ae4b04735daee18974c04a1f75e0aa4b293d3f8cca",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0230525372574589,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1867.0,
+				"slot_ms": 207.406655885279,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.00542412641351973,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0120536151037641
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0650895169622368,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.144643381245169
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0216965056540789,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0482144604150563
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803298015.92,
+				"t_sampled_ms": 1796803298845.58,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0512278641909973
+			},
+			"chunk": 73.0,
+			"chunk_ms": 829.644452780485,
+			"client_decode_ms": 0.268,
+			"client_queue_wait_ms": 251,
+			"client_receive_ms": 79392,
+			"frame_id": 1168.0,
+			"frame_ready_ms": 561.429798603058,
+			"generation_fps": 19.2853697103347,
+			"gpu_allocated_gib": 10.1055235862732,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3324.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 79643,
+			"rgb_sha256": "16a4c09637df67f72ba4b985c80187ab92b4e5118bf7fad488b12ee69fb238f9",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0217844317734077,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1883.0,
+				"slot_ms": 206.569523084909,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0163383238300558,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0363073888538591
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0326766476601116,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0726147777077182
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0163383238300558,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0363073888538591
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0217844317734077,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0484098518051454
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803298845.55,
+				"t_sampled_ms": 1796803299671.85,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0484098518051454
+			},
+			"chunk": 74.0,
+			"chunk_ms": 826.288223266602,
+			"client_decode_ms": 0.189,
+			"client_queue_wait_ms": 18,
+			"client_receive_ms": 80742,
+			"frame_id": 1184.0,
+			"frame_ready_ms": 560.238728299737,
+			"generation_fps": 19.3637033053025,
+			"gpu_allocated_gib": 10.1077971458435,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3341.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 80760,
+			"rgb_sha256": "6d6a88046cc8d0cbcc20a0c393b001df5a90b71adde7e60b169c867ff690e4a5",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0190347130928152,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1897.0,
+				"slot_ms": 206.85889525339,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0271924472754503,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0604276648808756
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0163154683652702,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0362565989285253
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0217539578203602,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0483421319047005
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0108769789101801,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0241710659523502
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803299671.83,
+				"t_sampled_ms": 1796803300499.28,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0422993654166129
+			},
+			"chunk": 75.0,
+			"chunk_ms": 827.439012005925,
+			"client_decode_ms": 0.244,
+			"client_queue_wait_ms": 17,
+			"client_receive_ms": 81176,
+			"frame_id": 1200.0,
+			"frame_ready_ms": 559.993343427777,
+			"generation_fps": 19.3367725812346,
+			"gpu_allocated_gib": 10.1100707054138,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3322.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 81193,
+			"rgb_sha256": "5c7da74fc1855dc1c1818b43dbe6eaac9d649dae56f822d3606ce1436ee8c48c",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0257873838481525,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1916.0,
+				"slot_ms": 207.223410252482,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0380024604078037,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0844499179830982
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0162867687462016,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0361928219927564
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0271446145770026,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0603213699879273
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0217156916616021,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0482570959903419
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803300499.26,
+				"t_sampled_ms": 1796803301328.18,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0573053014885309
+			},
+			"chunk": 76.0,
+			"chunk_ms": 828.882059082389,
+			"client_decode_ms": 0.176,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 82381,
+			"frame_id": 1216.0,
+			"frame_ready_ms": 558.875264599919,
+			"generation_fps": 19.3031081137318,
+			"gpu_allocated_gib": 10.1123442649841,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3333.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 82393,
+			"rgb_sha256": "8027fb5296171685a617e070142100393ba29c588866a26ca74a9efd490225c3",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0231117224583415,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1933.0,
+				"slot_ms": 206.875522620976,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0217522093725567,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0483382464648626
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0163141570294176,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.036253684848647
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0326283140588351,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0725073696972939
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0217522093725567,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0483382464648626
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803301328.16,
+				"t_sampled_ms": 1796803302155.68,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.0513593868689165
+			},
+			"chunk": 77.0,
+			"chunk_ms": 827.500537037849,
+			"client_decode_ms": 0.271,
+			"client_queue_wait_ms": 17,
+			"client_receive_ms": 83042,
+			"frame_id": 1232.0,
+			"frame_ready_ms": 561.27249263227,
+			"generation_fps": 19.3353348836173,
+			"gpu_allocated_gib": 10.1146178245544,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3335.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 83059,
+			"rgb_sha256": "4c5f6269c98343176e1933c0216409b29f6035a5b0cd3fb5579bf09dcfd75bee",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 1941.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.00181199483193338,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1955.0,
+				"slot_ms": 206.954220309854,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.00724797932773355,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": -0.0161066216883262
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803302155.66,
+				"t_sampled_ms": 1796803302983.52,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": -0.00402665542208155
+			},
+			"chunk": 78.0,
+			"chunk_ms": 827.83504575491,
+			"client_decode_ms": 0.186,
+			"client_queue_wait_ms": 7,
+			"client_receive_ms": 84152,
+			"frame_id": 1248.0,
+			"frame_ready_ms": 559.816256165504,
+			"generation_fps": 19.3275219284894,
+			"gpu_allocated_gib": 10.1168913841248,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3324.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 84159,
+			"rgb_sha256": "6f6aa29af92d2c1d8ff1ca552866dbdbe8059c709562364adad65d65534fa018",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1972.0,
+				"slot_ms": 207.188363187015,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803302983.47,
+				"t_sampled_ms": 1796803303812.26,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 79.0,
+			"chunk_ms": 828.729758039117,
+			"client_decode_ms": 0.183,
+			"client_queue_wait_ms": 17,
+			"client_receive_ms": 84792,
+			"frame_id": 1264.0,
+			"frame_ready_ms": 562.109472230077,
+			"generation_fps": 19.3066555711214,
+			"gpu_allocated_gib": 10.1191649436951,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3303.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 84809,
+			"rgb_sha256": "12e90522b07b50d0bf1f57b3aac5469485216d8bb5f17a12925b1f3f9b9fb4ed",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 1988.0,
+				"slot_ms": 207.026157993823,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803303812.23,
+				"t_sampled_ms": 1796803304640.36,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 80.0,
+			"chunk_ms": 828.12886312604,
+			"client_decode_ms": 0.15,
+			"client_queue_wait_ms": 117,
+			"client_receive_ms": 85242,
+			"frame_id": 1280.0,
+			"frame_ready_ms": 560.507213696837,
+			"generation_fps": 19.3206645878793,
+			"gpu_allocated_gib": 10.1214385032654,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3293.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 85359,
+			"rgb_sha256": "52479e6832cd215efc88742646d12d1979feef29e29bfe07f71f09707d887914",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2006.0,
+				"slot_ms": 206.581163685769,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803304640.33,
+				"t_sampled_ms": 1796803305466.69,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 81.0,
+			"chunk_ms": 826.310252770782,
+			"client_decode_ms": 0.234,
+			"client_queue_wait_ms": 93,
+			"client_receive_ms": 86083,
+			"frame_id": 1296.0,
+			"frame_ready_ms": 564.743395894766,
+			"generation_fps": 19.3631870672654,
+			"gpu_allocated_gib": 10.1237120628357,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3298.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 86176,
+			"rgb_sha256": "daccef391bcf611a45f3ddf61e920af9fa58437239a79ecc8c92cda4054f5208",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2022.0,
+				"slot_ms": 207.386997062713,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803305466.66,
+				"t_sampled_ms": 1796803306296.23,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 82.0,
+			"chunk_ms": 829.566804692149,
+			"client_decode_ms": 0.193,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 87397,
+			"frame_id": 1312.0,
+			"frame_ready_ms": 558.104667812586,
+			"generation_fps": 19.2871748357115,
+			"gpu_allocated_gib": 10.125985622406,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3374.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 87409,
+			"rgb_sha256": "3d7d59d3f8a2658199935bab6fee7a84a3a9f450073086ef1c75526b174426a8",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2040.0,
+				"slot_ms": 206.546276807785,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803306296.2,
+				"t_sampled_ms": 1796803307122.41,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 83.0,
+			"chunk_ms": 826.187882572412,
+			"client_decode_ms": 0.279,
+			"client_queue_wait_ms": 1,
+			"client_receive_ms": 88275,
+			"frame_id": 1328.0,
+			"frame_ready_ms": 558.233516290784,
+			"generation_fps": 19.3660550311904,
+			"gpu_allocated_gib": 10.1282591819763,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3412.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 88276,
+			"rgb_sha256": "752dc894fa51d186432dc726fef8f9edbe02856562994f80c773c82a9b054b7c",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2055.0,
+				"slot_ms": 207.584057934582,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803307122.39,
+				"t_sampled_ms": 1796803307952.75,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 84.0,
+			"chunk_ms": 830.337481573224,
+			"client_decode_ms": 0.303,
+			"client_queue_wait_ms": 9,
+			"client_receive_ms": 89250,
+			"frame_id": 1344.0,
+			"frame_ready_ms": 559.529412537813,
+			"generation_fps": 19.2692734641885,
+			"gpu_allocated_gib": 10.1305327415466,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3518.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 89259,
+			"rgb_sha256": "ceeccd057086ab50fd5f527c12a881d840eb52de986084b0003b523d4fffc1f1",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.5,
+				"held": [
+					"KeyW"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2072.0,
+				"slot_ms": 206.993194762617,
+				"slots": [
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803307952.73,
+				"t_sampled_ms": 1796803308780.72,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 85.0,
+			"chunk_ms": 827.958660200238,
+			"client_decode_ms": 0.227,
+			"client_queue_wait_ms": 5,
+			"client_receive_ms": 89588,
+			"frame_id": 1360.0,
+			"frame_ready_ms": 558.855699375272,
+			"generation_fps": 19.3246363243914,
+			"gpu_allocated_gib": 10.1328063011169,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3717.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 89593,
+			"rgb_sha256": "f69997f2f3d958edef1b4b05a57233720db8f5cbbb521f43bec84f1186ed8155",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 2088.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2095.0,
+				"slot_ms": 206.952807493508,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803308780.7,
+				"t_sampled_ms": 1796803309608.55,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 86.0,
+			"chunk_ms": 827.811393886805,
+			"client_decode_ms": 0.203,
+			"client_queue_wait_ms": 1,
+			"client_receive_ms": 90991,
+			"frame_id": 1376.0,
+			"frame_ready_ms": 560.848528519273,
+			"generation_fps": 19.3280741460631,
+			"gpu_allocated_gib": 10.1350798606873,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3895.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 90992,
+			"rgb_sha256": "9fdd029d0fd334764e0639736c03fdd69322ca5f2cba9cafa49cf292fb577b06",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2113.0,
+				"slot_ms": 206.810416653752,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803309608.51,
+				"t_sampled_ms": 1796803310435.78,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 87.0,
+			"chunk_ms": 827.253481373191,
+			"client_decode_ms": 0.187,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 91280,
+			"frame_id": 1392.0,
+			"frame_ready_ms": 560.543373227119,
+			"generation_fps": 19.3411092975287,
+			"gpu_allocated_gib": 9.07211303710938,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 0.0,
+			"jpeg_bytes": 3844.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 91292,
+			"rgb_sha256": "b6439eb8dc073105740de1fe422d9191e1136eff917b259c89f9093a2e63b71c",
+			"rollout": 3.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2113.0,
+				"slot_ms": 206.810416653752,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803309608.51,
+				"t_sampled_ms": 1796803310435.78,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 87.0,
+			"chunk_ms": 827.253481373191,
+			"client_decode_ms": 0.273,
+			"client_queue_wait_ms": 15,
+			"client_receive_ms": 91327,
+			"frame_id": 1393.0,
+			"frame_ready_ms": 560.543373227119,
+			"generation_fps": 19.3411092975287,
+			"gpu_allocated_gib": 2.04911279678345,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 80.1953125,
+			"index": 1.0,
+			"jpeg_bytes": 3871.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 91342,
+			"rgb_sha256": "a6bc997283094bab68fb9f89544f14f3ce6e53711f24f847d1e62f25791effc9",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": true,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2127.0,
+				"slot_ms": 215.713240206242,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803310435.75,
+				"t_sampled_ms": 1796803311298.63,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 88.0,
+			"chunk_ms": 862.861605361104,
+			"client_decode_ms": 0.199,
+			"client_queue_wait_ms": 2,
+			"client_receive_ms": 91807,
+			"frame_id": 1408.0,
+			"frame_ready_ms": 291.325271129608,
+			"generation_fps": 18.5429504576276,
+			"gpu_allocated_gib": 10.0877470970154,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 88.978515625,
+			"index": 0.0,
+			"jpeg_bytes": 3896.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 91809,
+			"rgb_sha256": "f9f121f467a586c9d5cb0c15839a1557df455745171b2ddc339e9bbffd6ca99a",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2140.0,
+				"slot_ms": 129.571278579533,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803311298.6,
+				"t_sampled_ms": 1796803311816.91,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 89.0,
+			"chunk_ms": 518.278917297721,
+			"client_decode_ms": 0.311,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 92480,
+			"frame_id": 1424.0,
+			"frame_ready_ms": 390.486657619476,
+			"generation_fps": 30.87140816652,
+			"gpu_allocated_gib": 10.0918822288513,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3693.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 92492,
+			"rgb_sha256": "93854605a7160d01c1668c1dcbc1ce3634f33ae93b9da77722f35cc432976c3a",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2150.0,
+				"slot_ms": 157.174157444388,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803311816.89,
+				"t_sampled_ms": 1796803312445.61,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 90.0,
+			"chunk_ms": 628.69599275291,
+			"client_decode_ms": 0.189,
+			"client_queue_wait_ms": 6,
+			"client_receive_ms": 93036,
+			"frame_id": 1440.0,
+			"frame_ready_ms": 454.430885612965,
+			"generation_fps": 25.4495021193627,
+			"gpu_allocated_gib": 10.0941557884216,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3704.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 93042,
+			"rgb_sha256": "b38f405878af5158cd43e5eb1b9c994edf5d3f5ddaa84ebcd66d0436d0d6d95b",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2167.0,
+				"slot_ms": 176.223232410848,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803312445.59,
+				"t_sampled_ms": 1796803313150.52,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 91.0,
+			"chunk_ms": 704.87043634057,
+			"client_decode_ms": 0.212,
+			"client_queue_wait_ms": 4,
+			"client_receive_ms": 93772,
+			"frame_id": 1456.0,
+			"frame_ready_ms": 513.865999877453,
+			"generation_fps": 22.6992070813271,
+			"gpu_allocated_gib": 10.0964293479919,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3686.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 93776,
+			"rgb_sha256": "1176713b3510f17ea0c595448afa809557ae17d89e797ff473a13bb096eabca1",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2180.0,
+				"slot_ms": 194.452776573598,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803313150.48,
+				"t_sampled_ms": 1796803313928.31,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 92.0,
+			"chunk_ms": 777.830140665174,
+			"client_decode_ms": 0.282,
+			"client_queue_wait_ms": 12,
+			"client_receive_ms": 94747,
+			"frame_id": 1472.0,
+			"frame_ready_ms": 557.533813640475,
+			"generation_fps": 20.5700437197218,
+			"gpu_allocated_gib": 10.0987029075623,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3627.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 94759,
+			"rgb_sha256": "99a09ba1b0fe5eaee087f5c71a4375dc6302178405237682f0eb5ef09b07bf29",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2199.0,
+				"slot_ms": 206.742997281253,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803313928.29,
+				"t_sampled_ms": 1796803314755.29,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 93.0,
+			"chunk_ms": 826.971771195531,
+			"client_decode_ms": 0.167,
+			"client_queue_wait_ms": 245,
+			"client_receive_ms": 95364,
+			"frame_id": 1488.0,
+			"frame_ready_ms": 560.804599896073,
+			"generation_fps": 19.3476978988887,
+			"gpu_allocated_gib": 10.1009764671326,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3610.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 95609,
+			"rgb_sha256": "0bd6bfce6e64f8aae10b75df451e77a5963b1ac924c969557aee7fdb888a6c99",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": 0.0,
+				"held": [
+					"KeyD"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2215.0,
+				"slot_ms": 206.498029176146,
+				"slots": [
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": 0.0,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.5,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.5,
+				"t0_ms": 1796803314755.26,
+				"t_sampled_ms": 1796803315581.28,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 94.0,
+			"chunk_ms": 825.943224132061,
+			"client_decode_ms": 0.312,
+			"client_queue_wait_ms": 289,
+			"client_receive_ms": 95937,
+			"frame_id": 1504.0,
+			"frame_ready_ms": 562.613260000944,
+			"generation_fps": 19.3717915862964,
+			"gpu_allocated_gib": 10.1032500267029,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3520.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 96226,
+			"rgb_sha256": "d98de9c65eabb6037ba4949cbf3384219029447219d8bb8b2c53dd5de26b13da",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": {
+					"idx": 0.0,
+					"idx_vis": 0.0,
+					"seq": 2235.0,
+					"slot": 0.0,
+					"slot_vis": 0.0
+				},
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2239.0,
+				"slot_ms": 207.17918779701,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803315581.25,
+				"t_sampled_ms": 1796803316410.01,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 95.0,
+			"chunk_ms": 828.765319660306,
+			"client_decode_ms": 0.212,
+			"client_queue_wait_ms": 9,
+			"client_receive_ms": 97233,
+			"frame_id": 1520.0,
+			"frame_ready_ms": 559.303844347596,
+			"generation_fps": 19.305827138807,
+			"gpu_allocated_gib": 10.1055235862732,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3367.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 97242,
+			"rgb_sha256": "fc79581cdfcb620e57d859a718f26c3c6af2244c3288e6aa5ccb373f45af7312",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2255.0,
+				"slot_ms": 207.083531655371,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803316409.97,
+				"t_sampled_ms": 1796803317238.34,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 96.0,
+			"chunk_ms": 828.296260908246,
+			"client_decode_ms": 0.257,
+			"client_queue_wait_ms": 55,
+			"client_receive_ms": 97970,
+			"frame_id": 1536.0,
+			"frame_ready_ms": 562.478817999363,
+			"generation_fps": 19.3167599023755,
+			"gpu_allocated_gib": 10.1077971458435,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3386.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 98025,
+			"rgb_sha256": "a824e0fa0b9803949227fbafaa1604291cffd871281776cf4af483c89ea0fa70",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2272.0,
+				"slot_ms": 206.929733045399,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803317238.31,
+				"t_sampled_ms": 1796803318066.05,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 97.0,
+			"chunk_ms": 827.676365152001,
+			"client_decode_ms": 0.185,
+			"client_queue_wait_ms": 14,
+			"client_receive_ms": 99028,
+			"frame_id": 1552.0,
+			"frame_ready_ms": 564.256697893143,
+			"generation_fps": 19.3312273657369,
+			"gpu_allocated_gib": 10.1100707054138,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3372.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 99042,
+			"rgb_sha256": "ac530d2bf60c3baede1c8912bb19b5b2a9bfce7feffd9093c15c4a8f1d79e90c",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		},
+		{
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2286.0,
+				"slot_ms": 207.377769984305,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803318066.02,
+				"t_sampled_ms": 1796803318895.56,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"chunk": 98.0,
+			"chunk_ms": 829.581445083022,
+			"client_decode_ms": 0.181,
+			"client_queue_wait_ms": 15,
+			"client_receive_ms": 100460,
+			"frame_id": 1568.0,
+			"frame_ready_ms": 562.593976035714,
+			"generation_fps": 19.2868344571024,
+			"gpu_allocated_gib": 10.1123442649841,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"index": 0.0,
+			"jpeg_bytes": 3406.0,
+			"model_height": 464.0,
+			"model_width": 832.0,
+			"presented_at_ms": 100475,
+			"rgb_sha256": "ff81291786e47cda3a9a948b5ffb39e067df4cfe52304a0ceaabfe6fb246b8e2",
+			"rollout": 4.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0
+		}
+	],
+	"custom_seed": true,
+	"display_server": "Windows",
+	"failure": "",
+	"final_snapshot": {
+		"buffer_depth": 0,
+		"connection": "Connected",
+		"decode_errors": 0,
+		"dropped": 19,
+		"error": "",
+		"last_receive_ms": 100638,
+		"received": 956,
+		"server": {
+			"active_prompt": "Explore this scene naturally with coherent camera motion and preserve its appearance.",
+			"applied": {
+				"api_pose": [],
+				"carried": {
+
+				},
+				"first": false,
+				"forward": -0.5,
+				"held": [
+					"KeyS"
+				],
+				"input_mode": "hold",
+				"latched_taps": [],
+				"onset": null,
+				"onset_vis": null,
+				"pitch": 0.0,
+				"reset": false,
+				"roll": 0.0,
+				"seq": 2305.0,
+				"slot_ms": 207.098624669015,
+				"slots": [
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					},
+					{
+						"forward": -0.5,
+						"pitch": 0.0,
+						"roll": 0.0,
+						"strafe": 0.0,
+						"vertical": 0.0,
+						"yaw": 0.0
+					}
+				],
+				"strafe": 0.0,
+				"t0_ms": 1796803318895.54,
+				"t_sampled_ms": 1796803319723.96,
+				"time_scale": 1.0,
+				"vertical": 0.0,
+				"yaw": 0.0
+			},
+			"camera_pose_active": false,
+			"chunk": 99.0,
+			"chunk_ms": 828.358620405197,
+			"frame_id": 1591.0,
+			"frame_ready_ms": 644.970273599029,
+			"generation_fps": 19.3153057212992,
+			"gpu_allocated_gib": 10.1146178245544,
+			"gpu_peak_allocated_gib": 14.4695353507996,
+			"gpu_reserved_gib": 89.947265625,
+			"height": 464.0,
+			"index": 7.0,
+			"input_seq": 2319.0,
+			"jpeg_bytes": 3181.0,
+			"jpeg_quality": 40.0,
+			"message": "Live model inference",
+			"model_height": 464.0,
+			"model_loads": 1.0,
+			"model_width": 832.0,
+			"network_inflight": 4.0,
+			"owns_session": true,
+			"paused": false,
+			"phase": "streaming",
+			"prompt_sha256": "d6b95051ddd2857db2d317a12c7604eb16b0e5245f38e79a44129ffefaaeab6d",
+			"received_keys": [
+				"KeyS"
+			],
+			"rollout": 4.0,
+			"seed_sha256": "24ed896815276b6c4076bed2b50bbbeb73f9812533b24d385c116fb5b944b98c",
+			"seed_source": "upload",
+			"server_buffer": 15.0,
+			"session": 12.0,
+			"source_dropped_groups": 0.0,
+			"startup_seconds": 19.5900281518698,
+			"transport_dropped": 2532.0,
+			"type": "status",
+			"warm_chunks": 6.0,
+			"warm_progress": 7.0,
+			"width": 832.0
+		},
+		"session": 12
+	},
+	"first_frame_seconds": 25.26,
+	"fps_samples": [
+		{
+			"buffer_depth": 0,
+			"playback_fps": 6.94025596324969,
+			"process_p95_ms": 20.0,
+			"render_fps": 53.0,
+			"time_ms": 26545
+		},
+		{
+			"buffer_depth": 1,
+			"playback_fps": 14.7545579288535,
+			"process_p95_ms": 16.6666666666667,
+			"render_fps": 60.0,
+			"time_ms": 27561
+		},
+		{
+			"buffer_depth": 7,
+			"playback_fps": 15.7380351587706,
+			"process_p95_ms": 16.6666666666667,
+			"render_fps": 60.0,
+			"time_ms": 28578
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 29594
+		},
+		{
+			"buffer_depth": 1,
+			"playback_fps": 14.7546885481977,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 30611
+		},
+		{
+			"buffer_depth": 3,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 31627
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 32644
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 33661
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 14.7546885481977,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 34677
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 13.7710426449845,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 35694
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 9.83645903213178,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 36711
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 10.820104935345,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 37727
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 12.7873967417713,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 38744
+		},
+		{
+			"buffer_depth": 1,
+			"playback_fps": 6.88552132249225,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 39761
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 7.86916722570543,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 40777
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 3.93458361285271,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 41794
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 8.85281312891861,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 42810
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 7.86916722570543,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 43827
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 6.88552132249225,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 44844
+		},
+		{
+			"buffer_depth": 4,
+			"playback_fps": 12.7873967417713,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 45860
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 46877
+		},
+		{
+			"buffer_depth": 3,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 47893
+		},
+		{
+			"buffer_depth": 7,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 48910
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 49927
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 50943
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 51960
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 5.90187541927907,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 52977
+		},
+		{
+			"buffer_depth": 3,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 53993
+		},
+		{
+			"buffer_depth": 5,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 55010
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 56026
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 9.83645903213178,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 57043
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 8.85281312891861,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 58060
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 59077
+		},
+		{
+			"buffer_depth": 5,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 60093
+		},
+		{
+			"buffer_depth": 3,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 61110
+		},
+		{
+			"buffer_depth": 3,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 62126
+		},
+		{
+			"buffer_depth": 1,
+			"playback_fps": 12.7873967417713,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 63143
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 13.7710426449845,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 64159
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 65176
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 66193
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 8.85281312891861,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 67209
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 15.7383344514109,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 68226
+		},
+		{
+			"buffer_depth": 9,
+			"playback_fps": 17.7056262578372,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 69243
+		},
+		{
+			"buffer_depth": 4,
+			"playback_fps": 17.7056262578372,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 70259
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 9.83645903213178,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 71276
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 14.7546885481977,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 72293
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 73309
+		},
+		{
+			"buffer_depth": 5,
+			"playback_fps": 14.7546885481977,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 74326
+		},
+		{
+			"buffer_depth": 7,
+			"playback_fps": 17.7056262578372,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 75342
+		},
+		{
+			"buffer_depth": 5,
+			"playback_fps": 17.7056262578372,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 76359
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 12.7873967417713,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 77376
+		},
+		{
+			"buffer_depth": 1,
+			"playback_fps": 4.91822951606589,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 78392
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 79409
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 14.7546885481977,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 80426
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 81442
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 7.86916722570543,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 82459
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 8.85281312891861,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 83475
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 5.90187541927907,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 84492
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 85509
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 9.83645903213178,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 86525
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 6.88552132249225,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 87542
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 6.88552132249225,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 88558
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 7.86916722570543,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 89575
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 4.91822951606589,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 90592
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 91608
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 10.820104935345,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 92625
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 93642
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 13.7710426449845,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 94658
+		},
+		{
+			"buffer_depth": 6,
+			"playback_fps": 17.7056262578372,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 95675
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 16.721980354624,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 96692
+		},
+		{
+			"buffer_depth": 2,
+			"playback_fps": 11.8037508385581,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 97708
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 10.820104935345,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 98725
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 7.86916722570543,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 99741
+		},
+		{
+			"buffer_depth": 0,
+			"playback_fps": 4.91822951606589,
+			"process_p95_ms": 16.666,
+			"render_fps": 60.0,
+			"time_ms": 100758
+		}
+	],
+	"godot": {
+		"build": "official",
+		"hash": "14d19694e0c88a3f9e82d899a0400f27a24c176e",
+		"hex": 263681,
+		"major": 4,
+		"minor": 6,
+		"patch": 1,
+		"status": "stable",
+		"string": "4.6.1-stable (official)",
+		"timestamp": 0
+	},
+	"headless": false,
+	"key_onset_to_conditioned_frame_p50_ms": 1984.0,
+	"latency_samples_ms": [
+		1984.0,
+		1850.0,
+		2067.0,
+		1984.0,
+		1650.0,
+		1283.0,
+		2350.0,
+		2184.0,
+		1434.0
+	],
+	"normalized_seed_sha256": "24ed896815276b6c4076bed2b50bbbeb73f9812533b24d385c116fb5b944b98c",
+	"phases": [
+		"idle",
+		"starting",
+		"warming",
+		"streaming"
+	],
+	"present_interval_p50_ms": 66.645,
+	"presented_frames": 937,
+	"process_max_ms": 125.992,
+	"process_p50_ms": 16.666,
+	"process_p95_ms": 16.666,
+	"requested_live_seconds": 75.0,
+	"scene": "lake",
+	"seed_name": "starry-lake.jpg",
+	"success": true,
+	"unique_sampled_pixel_hashes": 93
+}

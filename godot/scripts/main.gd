@@ -21,6 +21,8 @@ var start_button: Button
 var reset_button: Button
 var stop_button: Button
 var prompt_edit: LineEdit
+var seed_picker: HBoxContainer
+var image_arg := ""
 var held: Dictionary = {}
 var mouse_delta := Vector2.ZERO
 var captured := false
@@ -67,12 +69,14 @@ func _ready() -> void:
 		if argument == "--smoke-test": smoke = true
 		elif argument.begins_with("--server="): server_arg = argument.trim_prefix("--server=")
 		elif argument.begins_with("--scene="): scene_arg = argument.trim_prefix("--scene=")
+		elif argument.begins_with("--image="): image_arg = argument.trim_prefix("--image=")
 		elif argument.begins_with("--duration="): smoke_duration = maxf(30.0, argument.trim_prefix("--duration=").to_float())
 		elif argument.begins_with("--report="): report_path = argument.trim_prefix("--report=")
 		elif argument.begins_with("--screenshot="): screenshot_path = argument.trim_prefix("--screenshot=")
 	Engine.max_fps = 60
 	_build_ui()
 	_connect_stream()
+	if not image_arg.is_empty(): seed_picker.select_file(image_arg)
 	if smoke:
 		start_requested = true
 		captured = true
@@ -157,7 +161,7 @@ func _build_ui() -> void:
 	var controls := _panel()
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.offset_left = 22
-	controls.offset_top = -200
+	controls.offset_top = -274
 	controls.offset_bottom = -22
 	controls.offset_right = 945
 	add_child(controls)
@@ -173,6 +177,12 @@ func _build_ui() -> void:
 	endpoint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	connection_row.add_child(endpoint)
 	connection_row.add_child(_button("Reconnect", _reconnect))
+	seed_picker = HBoxContainer.new()
+	seed_picker.set_script(preload("res://scripts/seed_image_picker.gd"))
+	box.add_child(seed_picker)
+	seed_picker.upload_failed.connect(func(message: String):
+		if smoke: _finish_smoke("Seed image: " + message)
+	)
 	var world_row := HBoxContainer.new()
 	world_row.add_theme_constant_override("separation", 10)
 	box.add_child(world_row)
@@ -199,6 +209,7 @@ func _build_ui() -> void:
 
 func _connect_stream() -> void:
 	connect_started = Time.get_ticks_msec()
+	seed_picker.set_server(endpoint.text.strip_edges())
 	stream = StreamClient.new()
 	var result: Error = stream.start(endpoint.text.strip_edges())
 	if result != OK:
@@ -217,8 +228,11 @@ func _reconnect() -> void:
 
 
 func _start_world() -> void:
+	if not seed_picker.is_ready(): return
 	_release_input()
-	stream.send_command({"type": "start", "scene": SCENES[scene_picker.selected], "prompt": prompt_edit.text})
+	var command := {"type": "start", "scene": SCENES[scene_picker.selected], "prompt": prompt_edit.text}
+	if not seed_picker.image_id.is_empty(): command["image_id"] = seed_picker.image_id
+	stream.send_command(command)
 	center_label.text = "Preparing live neural world...\nModel loading and compilation may take several minutes."
 	start_requested = false
 	if smoke: captured = true
@@ -413,10 +427,10 @@ func _update_hud(server: Dictionary) -> void:
 		int(cached_snapshot.get("dropped", 0)), int(server.get("transport_dropped", 0)), session, int(metrics.get("rollout", 0)),
 		"mouse captured" if captured else "click world"]
 	var connected := state == "Connected"
-	start_button.disabled = not connected
+	start_button.disabled = not connected or not seed_picker.is_ready()
 	reset_button.disabled = not connected or session < 0 or not server.get("owns_session", false)
 	stop_button.disabled = reset_button.disabled
-	if start_requested and connected: _start_world()
+	if start_requested and connected and seed_picker.is_ready(): _start_world()
 
 
 func _percentile(values: Array[float], fraction: float) -> float:
@@ -468,6 +482,9 @@ func _smoke_tick() -> void:
 			for direction in ["_positive", "_negative"]:
 				if not smoke_checks.get(axis + direction, false): missing.append(axis + direction)
 		var problems: Array[String] = []
+		if not seed_picker.image_id.is_empty():
+			if server.get("seed_source", "") != "upload": problems.append("Model did not consume the custom upload")
+			if server.get("seed_sha256", "") != seed_picker.seed_sha256: problems.append("Model seed does not match the normalized preview")
 		if not missing.is_empty(): problems.append("Missing model-applied axes: %s" % ", ".join(missing))
 		if sampled_pixel_hashes.size() < 2: problems.append("Model pixels did not change")
 		if presented_total < smoke_duration * 2: problems.append("Less than two actual presented frames per second on average")
@@ -485,6 +502,8 @@ func _finish_smoke(failure: String) -> void:
 		"check": "godot-live-lingbot", "success": failure.is_empty(), "failure": failure,
 		"godot": Engine.get_version_info(), "display_server": DisplayServer.get_name(),
 		"headless": DisplayServer.get_name() == "headless", "scene": SCENES[scene_picker.selected],
+		"custom_seed": not seed_picker.image_id.is_empty(), "seed_name": seed_picker.source_name,
+		"normalized_seed_sha256": seed_picker.seed_sha256,
 		"requested_live_seconds": smoke_duration, "first_frame_seconds": first_frame_seconds,
 		"presented_frames": presented_total, "applied_axes": smoke_checks, "phases": phases,
 		"unique_sampled_pixel_hashes": sampled_pixel_hashes.size(),

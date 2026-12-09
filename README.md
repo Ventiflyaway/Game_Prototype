@@ -54,6 +54,26 @@ On Linux/macOS: `GODOT=/path/to/godot bash scripts/start_godot.sh`. Override the
 
 One client owns the active generation session. Starting a world in another Godot/browser client transfers ownership. Closing the owning client stops generation. Closing a different idle client does not. The old browser at [localhost](http://127.0.0.1:8765/legacy) remains useful for diagnostics.
 
+### 用自己的图片生成世界 / Custom seed images
+
+在 Godot 客户端点击 **Choose image...**，选择本机 PNG/JPG。等缩略图和 `cropped seed ready` 出现后，点击 **Start world**。可在旁边输入提示词描述希望探索的环境；留空会使用保持原图外观的默认提示词。生成画面出现后，点击画面，用 WASD 和鼠标探索。
+
+**Use preset** 清除图片选择，下一次 Start 使用场景下拉框中的预设。**Reset** 始终重启上一次已启动的世界及其图片、提示词；修改图片后使用 **Start world** 应用。图片只作为神经视频的初始参考，模型无法保证后续细节完全一致，也不会恢复可碰撞的三维场景。
+
+Images must be PNG/JPEG, nonempty and at most **8 MiB**, at least **64×64**, and at most **16 megapixels**. The existing server corrects EXIF orientation, composites transparency over a dark background and center-crops to **832×480**; the thumbnail is that actual normalized input. Inference then uses the pipeline's **832×464** aligned output. Prefer landscape images with useful space around the subject. Uploaded images are stored on the remote data disk in `$LINGBOT_DATA_ROOT/uploads`, outside Git and model weights.
+
+The native picker sends raw bytes to `POST /api/images`, then fetches the normalized JPEG preview, using a threaded `HTTPRequest` with a 60-second timeout. Start stays disabled until both operations succeed; errors remain visible until another selection or **Use preset**. Uploading does not stop an existing world or block its renderer. Reconnecting to the same endpoint retains the image; changing endpoints clears its server-specific token. Upload/preview requests are canceled when selection changes. Video continues through the independent bounded stream worker.
+
+For repeatable runs, `--image=ABSOLUTE_PATH` uses the same selection/upload path:
+
+```powershell
+& 'C:\Tools\Godot_v4.6.1-stable_win64.exe' --path .\godot -- '--image=C:/Pictures/my-world.jpg'
+```
+
+Click Start after the preview is ready. Combining `--image` with the existing `--smoke-test` flag automatically starts and also verifies that the GPU consumed the exact SHA-256 of the preview seed. Run the picker failure/cancellation checks with `godot --headless --path godot --script res://tests/test_seed_picker.gd`.
+
+Verified on the same PRO 6000 server and Windows native client on 2026-12-09: uploaded the existing `starry-lake.jpg` through this picker path, matched the preview SHA-256 to the model's `seed_source=upload`, and presented **937 actual frames in 75 seconds** with both signs of all five camera axes. First frame took **25.26 s** including upload/preview and warm start; median render FPS was **60**, median video presentation **12.79 FPS**, and process p95 **16.666 ms**. The model remained loaded once. This is a separate WAN run from the baseline measurements below. Evidence: [report](validation/pro6000-godot-custom-seed.json), [initial viewport](validation/pro6000-godot-custom-seed-initial.png), [final viewport](validation/pro6000-godot-custom-seed.png). All 32 Python tests and 24 combined Godot checks passed; file selection was exercised through the shared programmatic path, with no claim of manual desktop-dialog testing.
+
 ## Architecture
 
 ```mermaid
