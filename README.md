@@ -90,6 +90,19 @@ Verified on the same PRO 6000 server and Windows native client on 2026-12-09: up
 
 Run the real-GPU/native text check with `godot --path godot --script res://tests/test_events_live.gd -- --report=ABS_JSON --capture-prefix=ABS_PATH_PREFIX`. It exercises the three short Chinese instructions and a free-text request, checks acknowledgement and actual frame revision/hash, captures original model PNGs, verifies unchanged session/model and continued movement. It needs the live backend and tunnel; captures are for visual inspection and do not constitute an automated semantic weather-success test. CPU UI/state checks: `godot --headless --path godot --script res://tests/test_events.gd`.
 
+Target validation on 2026-12-09 (PRO 6000 + Windows native client, low-bandwidth 256/JPEG40 transport): **557 actual presented frames**, unchanged world session **3**, **one model load**, zero JPEG decode errors, render loop **60 FPS** at completion and process p95 **16.67 ms**. Measured Apply → first presented frame with the exact condition revision/hash:
+
+| Input | Acknowledgement | First matching frame |
+| --- | --- | --- |
+| 下雨 | 228 ms | 3,895 ms |
+| 雨停 | 367 ms | 4,700 ms |
+| 起雾 | 124 ms | 3,941 ms |
+| Free text: birds over the lake, fog lifting | 806 ms | 3,807 ms |
+
+Original-frame inspection: the rain sample has rain-like streaks and water splashes, but the sky remains largely blue rather than becoming a full storm. The dry sample loses those streaks; fog visibly obscures distant scenery, and the free-text sample reduces the haze, although a clearly resolved flock of white birds is not verified in that still. This is partial visual instruction following, not deterministic weather/object control. Short English requests generally make interpretation easier; arbitrary Chinese text is passed through except for the documented short templates. Long inputs remain subject to the model's tokenizer/text window. The underlying finite rollouts can still return toward their image anchor even while the text condition persists.
+
+Evidence: [native event report](validation/pro6000-godot-events.json), [before](validation/pro6000-godot-events-before.png), [rain](validation/pro6000-godot-events-rain.png), [dry](validation/pro6000-godot-events-dry.png), [fog](validation/pro6000-godot-events-fog.png), [free text](validation/pro6000-godot-events-free.png), [UI](validation/pro6000-godot-events-rain-ui.png). Original PNG downloads share the SSH route and temporarily lower video delivery; the render-loop figure is not a claim of 60 unique video frames/s. A separate [lifecycle check](validation/pro6000-events-lifecycle.json) verified real camera input, live text adoption, Stop, Reset restoring the opening condition at revision zero, stale-event rejection and reconnect without a second model load. Automation exercised the actual UI callbacks/input path; no human manual-playtesting claim is made.
+
 ### Live image quality and original-frame inspection
 
 点击右上角 **Image quality / original frame** 打开画质面板。HUD 和面板显示模型输出尺寸、实际收到的视频尺寸、该帧的 JPEG 质量参数、窗口像素尺寸及视频接收带宽。JPEG 参数不是画面清晰度百分比；目标参数与已经收到的帧分别显示，网络积压时不会把新目标误报成当前画质。
@@ -223,9 +236,10 @@ source scripts/env.sh
 "$LINGBOT_DATA_ROOT/.venv/bin/python" -m pytest -q tests
 godot --headless --path godot --script res://tests/test_stream.gd
 godot --headless --path godot --script res://tests/test_seed_picker.gd
+godot --headless --path godot --script res://tests/test_events.gd
 ```
 
-On Windows, set `$env:PYTHONUTF8='1'` in PowerShell before running `python -m pytest -q tests`, so both parent and subprocess tracebacks in Unicode checkout paths decode consistently. Current checks: **41 Python tests** on Windows/Linux; **14 Godot protocol/lifecycle checks** plus **12 image-picker checks**. They exercise envelope bounds, reset/stop invalidation, delayed-status rejection, bounded queues, quality replies, thread shutdown and upload readiness; they do not supply demo/model video. The baseline table above retains the original milestone's counts.
+On Windows, set `$env:PYTHONUTF8='1'` in PowerShell before running `python -m pytest -q tests`, so both parent and subprocess tracebacks in Unicode checkout paths decode consistently. Current checks: **54 Python tests** on Windows/Linux; **14 Godot protocol/lifecycle checks**, **12 image-picker checks** and **10 event checks** (36 combined). They exercise envelope bounds, reset/stop invalidation, delayed replies, bounded queues, quality/event replies, thread shutdown, upload readiness, text encoding failure/supersession and exact condition tracking; they do not supply demo/model video. The baseline table above retains the original milestone's counts.
 
 For a reproducible real-model client soak test, start the backend and tunnel first, then run the actual game with:
 
@@ -241,7 +255,7 @@ Run the real-server lifecycle check with no other active controlling client:
 python scripts/check_lifecycle.py --report /path/to/lifecycle.json
 ```
 
-This starts and controls actual generation, verifies forward/yaw/pitch conditioning, Stop with retained GPU memory, Reset rejecting old-session input, and reconnect without another model load. It closes its own generation session afterward.
+This starts and controls actual generation, verifies forward/yaw/pitch conditioning and a live text update, Stop with retained GPU memory, Reset restoring the opening prompt and rejecting old-session input/events, and reconnect without another model load. It closes its own generation session afterward.
 
 ## Known limitations
 

@@ -1,0 +1,110 @@
+{
+  "check": "real-lingbot-lifecycle",
+  "success": true,
+  "actual_camera_conditioning": {
+    "forward": 0.5,
+    "strafe": 0.0,
+    "vertical": 0.0,
+    "pitch": 0.12186371858251102,
+    "yaw": 0.24372743716502204,
+    "roll": 0.0,
+    "seq": 1,
+    "reset": false,
+    "first": false,
+    "t_sampled_ms": 1796807020556.7751,
+    "t0_ms": 1796807019736.15,
+    "slot_ms": 205.1471946761012,
+    "onset": {
+      "seq": 1,
+      "slot": 0,
+      "slot_vis": 0,
+      "idx": 0,
+      "idx_vis": 0
+    },
+    "onset_vis": null,
+    "input_mode": "hold",
+    "held": [
+      "KeyW"
+    ],
+    "carried": {},
+    "slots": [
+      {
+        "forward": 0.5,
+        "strafe": 0.0,
+        "vertical": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "roll": 0.0
+      },
+      {
+        "forward": 0.5,
+        "strafe": 0.0,
+        "vertical": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "roll": 0.0
+      },
+      {
+        "forward": 0.5,
+        "strafe": 0.0,
+        "vertical": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0,
+        "roll": 0.0
+      },
+      {
+        "forward": 0.5,
+        "strafe": 0.0,
+        "vertical": 0.0,
+        "pitch": 0.4874548743300441,
+        "yaw": 0.9749097486600882,
+        "roll": 0.0
+      }
+    ],
+    "latched_taps": [],
+    "api_pose": [],
+    "time_scale": 1.0
+  },
+  "event_before_stop": {
+    "revision": 1,
+    "frame_id": 144,
+    "conditioning_sha256": "49a1c85dd4a9d89093f838e0411eebd143c9483ad566906320471fd010da6273"
+  },
+  "stopped_status": {
+    "type": "status",
+    "phase": "idle",
+    "message": "Stopped; model remains loaded",
+    "session": 7,
+    "model_loads": 1,
+    "server_buffer": 0,
+    "transport_dropped": 2460,
+    "stream_width": 256,
+    "jpeg_quality": 40,
+    "quality_revision": 0,
+    "desired_prompt_revision": 0,
+    "applied_prompt_revision": 0,
+    "prompt_encoding_revision": -1,
+    "prompt_error_revision": -1,
+    "prompt_error": "",
+    "prompt_updates": 0,
+    "event_text": "",
+    "weather": "",
+    "active_prompt": "",
+    "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "paused": false,
+    "camera_pose_active": false,
+    "received_keys": [],
+    "input_seq": 0,
+    "gpu_allocated_gib": 10.278932094573975,
+    "gpu_reserved_gib": 67.359375,
+    "gpu_peak_allocated_gib": 14.611114025115967,
+    "network_inflight": 0,
+    "owns_session": true
+  },
+  "reset_cleared_event": true,
+  "stale_event_rejected": true,
+  "reset_session": 8,
+  "reset_frame_id": 96,
+  "reconnected_session": 10,
+  "model_loads": 1
+}

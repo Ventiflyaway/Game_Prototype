@@ -31,11 +31,20 @@ async def run(url):
         await until(ws, lambda m: m.get('type') == 'hello')
         await ws.send(json.dumps(dict(type='start', scene='lake', prompt='')))
         first = (await until(ws, lambda m: m.get('type') == 'session'))['session']
-        await until(ws, lambda m: m.get('type') == 'frame' and m['session'] == first)
+        initial = await until(ws, lambda m: m.get('type') == 'frame' and m['session'] == first)
         await ws.send(json.dumps(dict(type='input', session=first, keys=['KeyW'], dx=240, dy=-120, seq=1)))
         applied = await until(ws, lambda m: m.get('type') == 'frame' and m.get('applied', {}).get('forward', 0) > 0
                               and m['applied'].get('yaw', 0) > 0 and m['applied'].get('pitch', 0) > 0)
         result['actual_camera_conditioning'] = applied['applied']
+        await ws.send(json.dumps(dict(type='command', command='apply_event', request_id=1,
+                                     session=first, payload={'text': '下雨'})))
+        accepted = await until(ws, lambda m: m.get('type') == 'reply' and m.get('request_id') == 1)
+        assert 'error' not in accepted, accepted
+        revision = accepted['result']['prompt_revision']
+        changed = await until(ws, lambda m: m.get('type') == 'frame' and m.get('prompt_revision') == revision)
+        assert changed['conditioning_sha256'] == accepted['result']['prompt_sha256']
+        result['event_before_stop'] = dict(revision=revision, frame_id=changed['frame_id'],
+                                          conditioning_sha256=changed['conditioning_sha256'])
         await ws.send(json.dumps(dict(type='input', session=first, keys=[], dx=0, dy=0, seq=2)))
         await ws.send(json.dumps(dict(type='stop', session=first)))
         stopped = await until(ws, lambda m: m.get('type') == 'status' and m.get('phase') == 'idle')
@@ -48,6 +57,14 @@ async def run(url):
         await ws.send(json.dumps(dict(type='input', session=first, keys=['KeyW'], dx=0, dy=0, seq=3)))
         fresh = await until(ws, lambda m: m.get('type') == 'frame' and m['session'] == reset)
         assert fresh['applied']['forward'] == 0, 'Old-session input leaked into Reset'
+        assert fresh['prompt_revision'] == 0, 'Reset retained a previous live change'
+        assert fresh['conditioning_sha256'] == initial['conditioning_sha256'], 'Reset did not restore the opening prompt'
+        await ws.send(json.dumps(dict(type='command', command='apply_event', request_id=2,
+                                     session=first, payload={'text': '起雾'})))
+        stale = await until(ws, lambda m: m.get('type') == 'reply' and m.get('request_id') == 2)
+        assert 'error' in stale, 'An old-world change affected the Reset world'
+        result['reset_cleared_event'] = True
+        result['stale_event_rejected'] = True
         result['reset_session'] = reset
         result['reset_frame_id'] = fresh['frame_id']
     async with websockets.connect(url, max_size=4*1024**2) as ws:
@@ -68,4 +85,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     result = asyncio.run(run(args.url))
     args.report.write_text(json.dumps(result, indent=2), encoding='utf-8')
-    print('Real camera / Stop / Reset / stale input / reconnect PASSED')
+    print('Real camera / live event / Stop / Reset / stale input+event / reconnect PASSED')

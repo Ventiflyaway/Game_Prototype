@@ -45,8 +45,11 @@ func photo(name: String, revision: int) -> Dictionary:
 	if not prefix.is_empty():
 		viewer.save_original(prefix + "-" + name + ".png")
 		if DisplayServer.get_name() != "headless":
-			await RenderingServer.frame_post_draw
-			root.get_texture().get_image().save_png(prefix + "-" + name + "-ui.png")
+			# A minimized/occluded Windows viewport may not emit frame_post_draw.
+			RenderingServer.force_draw(false)
+			var viewport_image := root.get_texture().get_image()
+			if viewport_image == null or viewport_image.save_png(prefix + "-" + name + "-ui.png") != OK:
+				failure = "Could not save the native event viewport"
 	return meta
 
 func run() -> void:
