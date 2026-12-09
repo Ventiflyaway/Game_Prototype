@@ -165,9 +165,9 @@ def create_app(engine_factory=Engine, upload_root=None):
                             if name == 'reset':
                                 pending.clear()
                                 credit.set()
-                            await send({'type': 'reply', 'request_id': request_id, 'command': name, 'result': result})
+                            await send({'type': 'reply', 'session': engine.session, 'request_id': request_id, 'command': name, 'result': result})
                         except (ValueError, TypeError, KeyError) as exc:
-                            await send({'type': 'reply', 'request_id': request_id, 'command': name, 'error': str(exc)})
+                            await send({'type': 'reply', 'session': engine.session, 'request_id': request_id, 'command': name, 'error': str(exc)})
                     elif kind == 'quality':
                         try:
                             if app.state.owner is not ws or message.get('session') != engine.session:

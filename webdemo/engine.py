@@ -14,6 +14,7 @@ import threading
 import time
 
 from .quality import FrameTransport
+from .events import WorldPrompts
 
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,8 +91,8 @@ class Engine:
         self.pipe = None
         self.model_loads = 0
         self.paused = threading.Event()
-        self.desired_prompt = ''
-        self.prompt_updates = 0
+        self.prompts = WorldPrompts()
+        self.prompt_chunks = {}
         self.controller_pose = []
         self.controller_rotation = 5.0
         self.state = {'phase': 'idle', 'message': 'Ready to start', 'session': 0}
@@ -108,6 +109,7 @@ class Engine:
             snapshot = dict(self.state, session=self.session, model_loads=self.model_loads,
                         server_buffer=self.frames.queue.qsize(), transport_dropped=self.frames.dropped,
                         **self.transport.settings(),
+                        **self.prompts.snapshot(),
                         paused=self.paused.is_set(), camera_pose_active=bool(self.controller_pose),
                         received_keys=self.received_keys if time.monotonic()-self.last_input < 1.5 else [],
                         input_seq=getattr(self.control, 'seq', 0))
@@ -142,8 +144,8 @@ class Engine:
             self.transport.clear(session)
             self.cancel.set()
             self.paused.clear()
-            self.desired_prompt = prompt.strip()
-            self.prompt_updates = 0
+            self.prompts = WorldPrompts(prompt.strip())
+            self.prompt_chunks.clear()
             self.controller_pose = []
             if self.control:
                 self.control.release_all()
@@ -157,6 +159,8 @@ class Engine:
         with self.lock:
             self.session += 1
             self.transport.clear(self.session)
+            self.prompts = WorldPrompts()
+            self.prompt_chunks.clear()
             self.cancel.set()
             self.paused.clear()
             self.controller_pose = []
@@ -194,7 +198,20 @@ class Engine:
 
     def update_prompt(self, prompt):
         with self.lock:
-            self.desired_prompt = prompt
+            self.prompts.replace(prompt)
+
+    def apply_event(self, text, session):
+        with self.lock:
+            if session != self.session or self.state.get('phase') != 'streaming':
+                raise ValueError('Wait for live video in this world before applying a change')
+            return dict(self.prompts.apply(text), session=self.session)
+
+    def record_prompt_chunk(self, session, chunk, condition):
+        with self.lock:
+            if session == self.session:
+                self.prompt_chunks[chunk] = dict(condition)
+                while len(self.prompt_chunks) > 128:
+                    self.prompt_chunks.pop(next(iter(self.prompt_chunks)))
 
     def set_paused(self, paused):
         with self.lock:
@@ -265,6 +282,7 @@ class Engine:
                     if session != self.session:
                         continue
                     self.control = control
+                    self.prompts.set_base(prompt)
                     if time.monotonic()-self.last_input < 1.5:
                         control.update(self.received_keys)
                         control.set_camera(self.controller_pose, self.controller_rotation)
@@ -277,12 +295,20 @@ class Engine:
                           seed_sha256=hashlib.sha256(Path(seed_path).read_bytes()).hexdigest())
                 from .prompt_updates import LivePromptModel
                 original_model = self.pipe.model
-                self.pipe.model = LivePromptModel(original_model, self.pipe, self, session, prompt)
+                prompt_model = LivePromptModel(original_model, self.pipe, self, session, prompt)
+                self.pipe.model = prompt_model
+                owner = self
+
+                class PromptSource(LiveSource):
+                    def _sink(source_self, chunk_id, *args, **kwargs):
+                        owner.record_prompt_chunk(session, source_self._chunk_base + chunk_id,
+                                                  prompt_model.condition_for(chunk_id))
+                        return super()._sink(chunk_id, *args, **kwargs)
                 # LiveSource calls this through chunk_gate on the generation thread.
                 def pause_gate():
                     while self.paused.is_set() and not self.cancel.wait(.1) and session == self.session:
                         pass
-                source = LiveSource(self.pipe, image, str(path), prompt, frame_num=361, chunk_size=4, seed=seed,
+                source = PromptSource(self.pipe, image, str(path), prompt, frame_num=361, chunk_size=4, seed=seed,
                                     width=width, height=height, loop=True, control=control,
                                     max_chunks_queued=2, pool_chunks=4)
                 source.throttle = pause_gate
@@ -307,6 +333,8 @@ class Engine:
                             interval = last.get('s_per_chunk')
                             interval = interval if interval and math.isfinite(interval) and interval > 0 else None
                             applied = next((s for c, s in reversed(control.consumed) if c == frame.chunk), {})
+                            with self.lock:
+                                condition = dict(self.prompt_chunks.get(frame.chunk, {'prompt_revision': -1}))
                             metadata = {
                                 'session': session, 'chunk': frame.chunk, 'index': frame.idx,
                                 'frame_id': frame.frame_id, 'rollout': source.rollouts,
@@ -319,6 +347,7 @@ class Engine:
                                 'source_dropped_groups': source.dropped_chunks,
                                 'model_width': width, 'model_height': height,
                                 'applied': applied,
+                                **condition,
                             }
                             jpeg, metadata = self.transport.encode(Image.fromarray(frame.rgb), metadata)
                             if self.cancel.is_set() or session != self.session:

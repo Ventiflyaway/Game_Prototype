@@ -21,6 +21,7 @@ var _dropped := 0
 var _decode_errors := 0
 var _last_receive_ms := 0
 var _quality_reply: Dictionary = {}
+var _event_reply: Dictionary = {}
 var _min_quality_revision := 0
 var _received_bytes := 0
 
@@ -59,6 +60,7 @@ func snapshot() -> Dictionary:
 		"dropped": _dropped, "decode_errors": _decode_errors,
 		"last_receive_ms": _last_receive_ms,
 		"quality_reply": _quality_reply.duplicate(), "received_bytes": _received_bytes,
+		"event_reply": _event_reply.duplicate(true),
 	}
 	_mutex.unlock()
 	return result
@@ -107,6 +109,7 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 				_session = current_session
 				_frames.clear()
 				_status = {"phase": "starting", "message": "Waiting for model"}
+				_event_reply.clear()
 		"status":
 			var reported := int(message.get("session", current_session))
 			# A status prepared before Reset may arrive after its session acknowledgement.
@@ -116,11 +119,15 @@ func _text(packet: PackedByteArray, current_session: int) -> int:
 				current_session = reported
 				_session = reported
 				_frames.clear()
+				_event_reply.clear()
 		"quality":
 			_quality_reply = message
 			if not message.has("error"):
 				_min_quality_revision = int(message.get("quality_revision", 0))
 				_frames.clear()
+		"reply":
+			if message.get("command", "") == "apply_event" and int(message.get("session", -2)) == current_session:
+				_event_reply = message
 		"warning":
 			_error = str(message.get("message", "Server warning"))
 	_mutex.unlock()

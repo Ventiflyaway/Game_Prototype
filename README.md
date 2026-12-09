@@ -76,6 +76,20 @@ Verified on the same PRO 6000 server and Windows native client on 2026-12-09: up
 
 ## Architecture
 
+### Live text changes / 运行中文字改变世界
+
+**Start world** 并等到视频出现后，在下方 **Live change** 输入框输入变化描述，点击 **Apply change** 或按回车。无需重新点击 Start。输入框获得焦点时会释放鼠标和移动按键，结束编辑后点击画面继续探索。
+
+- 支持自由文本，最多 2,000 字符。`下雨` / `雨停` / `起雾`（以及 `rain` / `stop rain` / `fog`）会转换为英文天气模板，其余文字原样作为最新变化要求送给模型，无额外 LLM 或翻译服务。常见模板替换旧天气条件，基础场景主体描述保留；自由文本替换上一次自由变化要求，可覆盖原有天气，但模型的理解与场景保持能力需要实测。
+- 状态依次区分：发送/等待确认、已接受等待生成块、正在编码、模型已采用、正在显示对应条件的画面。最后一项只证明对应文本条件进入了生成视频，不是“雨已经出现”的视觉判定。
+- Apply 不更换 session、初始图片或相机，不重载模型。新的条件在生成块边界生效，刷新文本注意力 K/V，保留视频历史和相机状态。CPU 文本编码可能暂缓视频生成，UI 保持运行。网络和已有帧缓冲会进一步增加画面到达时间。
+- 连续提交时仅保留最新待处理条件；已开始的 CPU 编码完成后如已被替代，会丢弃其结果。普通文本编码失败会显示错误并继续旧条件，允许重新提交。只有当前控制该世界的客户端可以 Apply。
+- Start / Reset 创建新世界并清除这些运行中指令；Reset 使用上次 Start 的图片和开局提示词。重连或控制权变化会清除客户端的待处理状态，避免旧请求被误认成新世界的更新。重复相同文字仍会获得新的更新编号。
+
+`webdemo/events.py` maintains one pending versioned condition and weather templates. The existing `command/reply` envelope carries `apply_event` with text, request ID and world session. `LivePromptModel` performs encoding and text-cache updates only on the generation thread, rechecks session/version after encoding, and latches the actual condition at forward time. A local `PromptSource` subclass records that tag at the real frame sink, keyed by global chunk ID (bounded to 128 entries). JPEG encoding reads this immutable tag rather than the latest requested text, so queued older frames cannot claim a newer condition. No pinned upstream files, weights or inference resolution are changed.
+
+Run the real-GPU/native text check with `godot --path godot --script res://tests/test_events_live.gd -- --report=ABS_JSON --capture-prefix=ABS_PATH_PREFIX`. It exercises the three short Chinese instructions and a free-text request, checks acknowledgement and actual frame revision/hash, captures original model PNGs, verifies unchanged session/model and continued movement. It needs the live backend and tunnel; captures are for visual inspection and do not constitute an automated semantic weather-success test. CPU UI/state checks: `godot --headless --path godot --script res://tests/test_events.gd`.
+
 ### Live image quality and original-frame inspection
 
 点击右上角 **Image quality / original frame** 打开画质面板。HUD 和面板显示模型输出尺寸、实际收到的视频尺寸、该帧的 JPEG 质量参数、窗口像素尺寸及视频接收带宽。JPEG 参数不是画面清晰度百分比；目标参数与已经收到的帧分别显示，网络积压时不会把新目标误报成当前画质。
@@ -238,7 +252,7 @@ This starts and controls actual generation, verifies forward/yaw/pitch condition
 - Old frames are deliberately dropped for bounded latency on slow connections. JPEG resizing/compression reduces fidelity. Holding the last image does not create additional generated frames.
 - The tested WAN profile is visibly low resolution. Larger transport frames need more bandwidth; model output remains 832×464.
 - PyTorch reserved memory reached 91.88 GiB on this 96 GB card while live allocated memory peaked at 14.63 GiB. Reserved allocator/cache memory is distinct from active tensors and may fall after Stop; sharing the GPU with another model has not been validated.
-- No interpolation, motion reprojection, depth, mesh, magic effects, runtime LLM/VLM or NPC logic is included. Prompt edits apply on Start in this minimal Godot client.
+- No interpolation, motion reprojection, depth, mesh, runtime LLM/VLM or NPC logic is included. The opening prompt applies on Start; the separate Live change input updates ongoing generation. Weather changes are neural video output, with no added engine rain/fog particles or shaders.
 - The backend supports one model owner and one active controlling client, with explicit takeover on Start. Reconnect is manual; open a fresh world after reconnecting.
 - This transport is intended for localhost/SSH. It has no public-internet account/auth service and should retain its loopback binding.
 

@@ -47,6 +47,10 @@ class ControllerSession:
             if owns:
                 engine.update_prompt(self.prompt)
             return dict(type='prompt_accepted')
+        if name == 'apply_event':
+            if not owns:
+                raise ValueError('Start a world in this client to apply a live change')
+            return engine.apply_event(payload.get('text'), engine.session)
         if name == 'set_seed':
             seed = payload.get('seed')
             if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed < 2**32:

@@ -10,6 +10,7 @@ from webdemo.uploads import UploadStore
 from webdemo.engine import LatestFrames
 from webdemo.controls import ResponsiveInputState
 from webdemo.prompt_updates import LivePromptModel
+from webdemo.events import WorldPrompts
 
 
 class Engine:
@@ -101,15 +102,16 @@ def test_live_prompt_refreshes_cross_attention_once_per_chunk():
         def __init__(self): self._t5_cache={}; self.encodes=[]
         def _encode_prompts(self, p): self.encodes += p; return [['encoded:'+p[0]]]
     class Owner:
-        session=7; lock=threading.RLock(); desired_prompt='initial'; prompt_updates=0
+        session=7; lock=threading.RLock()
+        def __init__(self): self.prompts = WorldPrompts('initial')
         def _set(self, session, **kwargs): pass
     base, pipe, owner = Model(), Pipe(), Owner()
     model = LivePromptModel(base, pipe, owner, 7, 'initial')
     cache=[]
     model(current_start=0, context=['initial'], crossattn_cache=cache)
-    owner.desired_prompt='mist'
+    owner.prompts.replace('mist')
     assert model(current_start=4, context=['initial'], crossattn_cache=cache)['context'] == ['encoded:mist']
-    owner.desired_prompt='wind'
+    owner.prompts.replace('wind')
     model(current_start=4, context=['initial'], crossattn_cache=cache)
     assert pipe.encodes == ['mist']  # no mid-chunk conditioning switch
     model(current_start=8, context=['initial'], crossattn_cache=cache)

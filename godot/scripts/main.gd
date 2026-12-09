@@ -26,6 +26,7 @@ var image_arg := ""
 var quality_panel: Window
 var quality_summary: Label
 var live_native := false
+var event_controls: VBoxContainer
 var held: Dictionary = {}
 var mouse_delta := Vector2.ZERO
 var captured := false
@@ -181,7 +182,7 @@ func _build_ui() -> void:
 	var controls := _panel()
 	controls.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	controls.offset_left = 22
-	controls.offset_top = -274
+	controls.offset_top = -350
 	controls.offset_bottom = -22
 	controls.offset_right = 945
 	add_child(controls)
@@ -223,6 +224,13 @@ func _build_ui() -> void:
 	world_row.add_child(reset_button)
 	stop_button = _button("Stop", _stop_world)
 	world_row.add_child(stop_button)
+	event_controls = VBoxContainer.new()
+	event_controls.set_script(preload("res://scripts/event_controls.gd"))
+	box.add_child(event_controls)
+	event_controls.editing.connect(_release_input)
+	event_controls.submitted.connect(func(text: String, request_id: int):
+		stream.send_command({"type": "command", "command": "apply_event", "request_id": request_id, "session": session, "payload": {"text": text}})
+	)
 	box.add_child(_label("Click the world to look  /  WASD move  /  Q E elevation  /  Shift sprint  /  Esc release mouse", 13))
 	box.add_child(_label("Camera conditioning is applied at chunk boundaries; the UI runs independently.", 12, Color(0.57, 0.7, 0.77)))
 
@@ -355,6 +363,7 @@ func _process(delta: float) -> void:
 		window_process_intervals.clear()
 		if fps_rows.size() > 3600: fps_rows.pop_front()
 	_update_hud(server)
+	event_controls.observe(connected_server_url, cached_snapshot, frame_metadata)
 	var display_size := Vector2(get_window().size)
 	quality_panel.observe(connected_server_url, cached_snapshot, frame_metadata, display_size, playback_fps)
 	quality_summary.text = "Model      %d x %d\nReceived   %d x %d / JPEG %d\nWindow     %d x %d\nVideo receive  %.2f Mbps" % [int(server.get("model_width", server.get("width", 0))), int(server.get("model_height", server.get("height", 0))), int(frame_metadata.get("received_width", 0)), int(frame_metadata.get("received_height", 0)), int(frame_metadata.get("jpeg_quality", 0)), int(display_size.x), int(display_size.y), quality_panel.bandwidth_mbps]
